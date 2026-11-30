@@ -99,3 +99,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-11-27 17:58:26,inicio,,,,,"tramo de la tarde · USTEC · 6 lotes por estrategia (≈3 MNQ) · equity 51,289.46 · FTMO fase 1 · meta del día +7,252 · freno en equity 46,689 · cuenta demo · trabaja hasta las 12:58 NY"
 2026-11-27 17:58:26,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 24.7
 2026-11-27 17:58:26,filtro,,,,,medio día de bolsa (cierra 13:00): no opera; la simulación de 8 años no incluye medios días
+2026-11-30 14:48:16,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-11-30 14:48:16,sombra,,,,,"ayer cerró en el 96% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-11-30 14:48:16,tamaño,,,,,volatilidad 14 días 2.82% vs normal 1.46% → peso 0.52 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
+2026-11-30 14:48:16,inicio,,,,,"tramo de la mañana · USTEC · 6 lotes por estrategia (≈3 MNQ) · equity 51,289.46 · FTMO fase 1 · meta del día +7,252 · freno en equity 46,689 · cuenta demo · trabaja hasta las 12:50 NY"
+2026-11-30 14:48:16,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 23.6
