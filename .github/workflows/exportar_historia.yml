@@ -1,7 +1,9 @@
 name: Exportar historia USTEC
 
-# Baja la historia de velas de 5 min de USTEC (no opera).
+# Baja la historia de velas de 5 min de USTEC (no opera). Cada sábado también mide la apertura de NY (horario 23/5).
 on:
+  schedule:
+    - cron: '17 15 * * 6'          # sábado ~9:17 CDMX, con la bolsa cerrada
   workflow_dispatch:
     inputs:
       madrugada:
@@ -75,10 +77,16 @@ jobs:
           MADRUGADA: ${{ inputs.madrugada }}
         run: python exportar_historia.py
 
+      - name: Medir la apertura (23/5)
+        if: inputs.madrugada != true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python medir_apertura.py
+
       - name: Guardar en el repositorio
         shell: bash
         run: |
           git config user.name "bot-nasdaq"
           git config user.email "bot-nasdaq@users.noreply.github.com"
-          git add historia_ustec_m5.csv extra/ustec_m5_madrugada.csv 2>/dev/null || git add historia_ustec_m5.csv
-          git diff --cached --quiet || (git commit -m "Historia USTEC 5 min" && git pull -q --rebase && git push)
+          git add historia_ustec_m5.csv medicion_apertura.csv medicion_apertura.md extra/ustec_m5_madrugada.csv 2>/dev/null || git add historia_ustec_m5.csv medicion_apertura.csv medicion_apertura.md
+          git diff --cached --quiet || (git commit -m "Historia USTEC 5 min y medición de la apertura" && git pull -q --rebase && git push)
