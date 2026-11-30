@@ -3,8 +3,8 @@
   "fase": 1,
   "inicio": "2026-11-25",
   "base": 100000.0,
-  "cierre_prev": 95975.8,
-  "dias": 1,
+  "cierre_prev": 94951.9,
+  "dias": 2,
   "listo": false,
   "login": "c853d2bbec3c",
   "etapa": "reto"
@@ -20,6 +20,7 @@
   "obj": 110000.0,
   "salidas_srv": [
    570166389
-  ]
+  ],
+  "resumido": "2026-11-30"
  }
 }
