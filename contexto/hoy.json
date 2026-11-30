@@ -1,21 +1,27 @@
 {
  "fecha": "2026-11-30",
- "generado_ny": "2026-11-30 09:45",
+ "generado_ny": "2026-11-30 12:50",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
+  "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+  "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+  "Anthropic delays next AI model pretraining until January, Amodei says in new safety post",
   "Bill Ackman sees a ‘bull run’ to end 2026",
   "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
   "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
-  "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
-  "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft",
-  "Jensen Huang faces Congress this week. The embattled CEO is in for a rough ride",
-  "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump",
-  "Medicare open enrollment ends Dec. 7. What to check before choosing a 2027 plan"
+  "Mike Khouw: Costco has returned more than 700% in the past 10 years. I’m buying it into next week’s earnings",
+  "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump"
  ],
  "trump": [
+  {
+   "hora": "Mon, 30 Nov 2026 15:15:22 +0000",
+   "texto": "A ‘Silent War’ Grips Iran as Its Economy Strains Under U.S. Blockade:   https://www.  wsj.com/world/middle-east/a-si  lent-war-grips-iran-as-its-economy-strains-under-u-s-blockade-36bfa5d4",
+   "enlace": "https://www.trumpstruth.org/statuses/43785",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Mon, 30 Nov 2026 03:19:39 +0000",
    "texto": "Spain has a chance to be great again. Liberal “leadership” under Sanchez, a DISASTER, has been soundly defeated. Congratulations to Alberto Núñez Feijoo, a strong Conservative, on this very big and important win! President DONALD J. TRUMP",
@@ -129,33 +135,27 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/43766",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:21:40 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43767",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27033.75,
+  "precio": 27114.5,
   "cierre_anterior": 26765.0,
-  "cambio": 0.010041098449467656
+  "cambio": 0.01305809826265647
  },
  "sp_futuro": {
-  "precio": 7348.0,
+  "precio": 7355.0,
   "cierre_anterior": 7308.25,
-  "cambio": 0.0054390585981596296
+  "cambio": 0.006396880238087155
  },
  "vix": {
-  "precio": 23.6,
+  "precio": 22.48,
   "cierre_anterior": 23.809999465942383,
-  "cambio": -0.008819801371384384
+  "cambio": -0.05585886164528486
  },
  "vix9d": {
-  "precio": 24.1,
+  "precio": 23.41,
   "cierre_anterior": 24.100000381469727,
-  "cambio": -1.5828619082114415e-08
+  "cambio": -0.028630720769625473
  },
  "dealers": {
   "fecha": "2026-11-27",
@@ -179,12 +179,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.010041098449467656,
-  "vix": 23.6,
+  "gap_nasdaq_futuro": 0.01305809826265647,
+  "vix": 22.48,
   "vix9d_vix": 1.012,
   "dix_pct": 0.14,
   "gex_pct": 0.24,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 1
+  "trump_posts_de_mercado": 2
  }
 }
