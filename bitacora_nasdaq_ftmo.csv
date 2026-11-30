@@ -45,3 +45,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-11-30 15:00:06,pendiente,Rango 30 min,venta,6.0,26888.12,"venta si rompe abajo del rango de 30 min (26,888.13–27,055.73) · stop 27,055.73 · orden 595271129"
 2026-11-30 15:10:10,cancela,Rango 30 min,compra,6.0,27055.74,orden pendiente cancelada: se llenó la del otro lado
 2026-11-30 15:10:10,entrada,Rango 30 min,venta,6.0,26885.93,"se llenó la orden pendiente del rango de 30 min (26,888.13–27,055.73) · deslizamiento +2.20 pts · stop 27,055.73 · posición 595271129"
+2026-11-30 16:18:04,salida,Rango 30 min,compra,6.0,27056.58,"la cerró el servidor por stop · resultado -1,023.90 USD · deal 570166389"
