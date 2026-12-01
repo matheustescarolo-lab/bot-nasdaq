@@ -1163,6 +1163,12 @@ class TestBotLogica(unittest.TestCase):
             with patch.dict(os.environ, {'FTMO_ACTIVO': v}):
                 self.assertEqual(vigia.ftmo_activo(), esperado)
 
+    def test_resumen_avisa_sin_contexto(self):
+        # AUDIT_018 A1: «SIN CONTEXTO del día» también debe salir en el resumen.
+        bot_nasdaq.log('aviso', detalle='SIN CONTEXTO del día (no llegó contexto/hoy.json): sin filtro de Fed por contexto ni gigantes')
+        hoy = bot_nasdaq._fecha_ny_log(list(csv.DictReader(open(bot_nasdaq.BITACORA, encoding='utf-8')))[-1]['hora_UTC'])
+        self.assertIn('todo el contexto', bot_nasdaq.errores_del_dia(hoy)[1])
+
 
 if __name__ == '__main__':
     unittest.main()

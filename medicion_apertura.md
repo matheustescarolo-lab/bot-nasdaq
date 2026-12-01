@@ -6,7 +6,7 @@ Actualizado: 2026-11-24 · base: 342 días (2025-07-15 → 2026-11-24) · despu�
 |---|---|---|---|---|
 | Rango de apertura (% del precio) | 0.67 | 1.18 | 100% | — |
 | Rango de apertura / ATR 14 días | 0.50 | 0.61 | 96% | — |
-| Volumen 9:30–10:00 (% de la sesión 9:30–16:00) | 8.99 | 7.77 | 0% | — |
+| Ticks 9:30–10:00 (% de la sesión; informativo, no alerta) | 8.99 | 7.77 | 0% | — |
 | Gap de apertura / ATR 14 días | 0.47 | 0.68 | 99% | — |
 
-**Alerta:** ninguna (se activa con ≥ 20 sesiones después del 23/5 y percentil < 5%).
+**Alerta:** ninguna (se activa con el rango/ATR, ≥ 20 sesiones después del 23/5 y percentil < 5%).

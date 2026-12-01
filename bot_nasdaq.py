@@ -1141,6 +1141,8 @@ def errores_del_dia(hoy):
                 det = f.get('detalle') or ''
                 if f['evento'] == 'aviso' and det.startswith('contexto incompleto (') and ')' in det:
                     ctx_inc.append(det.split('(', 1)[1].split(')', 1)[0])
+                elif f['evento'] == 'aviso' and det.startswith('SIN CONTEXTO'):      # AUDIT_018 A1: no llegó el contexto completo
+                    ctx_inc.append('todo el contexto')
     except Exception:
         pass
     return errores, sorted(set(ctx_inc))
