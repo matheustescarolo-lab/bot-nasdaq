@@ -1642,6 +1642,9 @@ def main():
         log('contexto', detalle=f"{evs} · reportaron ayer: {m.get('gigantes_reportaron_ayer_tras_cierre')} · hoy: "
                                 f"{m.get('gigantes_reportan_hoy_antes')} / {m.get('gigantes_reportan_hoy_tras_cierre')} · VIX {m.get('vix')}"
                                 + (' · DÍA DE DECISIÓN DE LA FED: no opera el rango de 30 min' if m.get('decision_fed') else ''))
+        for fuente, err in (CONTEXTO.get('errores') or {}).items():      # una fuente caída no debe verse como «sin eventos»
+            if fuente in ('calendario', 'reportes_ayer', 'reportes_hoy', 'reportes', 'vix', 'vix9d', 'fondos'):
+                log('aviso', detalle=f'contexto incompleto ({fuente}): {err}'[:300])
     else:
         log('aviso', detalle='SIN CONTEXTO del día (no llegó contexto/hoy.json): sin filtro de Fed por contexto ni gigantes')
     no_opera = str(hoy) in MEDIO_DIA

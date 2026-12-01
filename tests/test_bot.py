@@ -5,7 +5,7 @@ import sys
 import csv, types
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pandas as pd
@@ -1078,6 +1078,29 @@ class TestBotLogica(unittest.TestCase):
         for capa in ('cot', 'vix9d', 'nfp', 'cierre_ayer'):
             self.assertIn(f"'{capa}' in CAPAS_SOMBRA", src)
         bot_nasdaq.CONTEXTO = {}
+
+    def test_vigia_no_duplica_ftmo_cuando_tickmill_lo_va_a_lanzar(self):
+        # 30-nov y 1-dic: a las 12:50 NY terminó el FTMO de la mañana y el vigía lo relanzó segundos antes que `lanzar_ftmo`.
+        import vigia
+        NY = vigia.NY
+        ahora = dt.datetime(2026, 11, 30, 12, 50, tzinfo=NY)
+        tk = lambda st, t, titulo='Bot Nasdaq (demo)': dict(status=st, conclusion=None, created_at=t, updated_at=t, display_title=titulo)
+        self.assertTrue(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T17:40:10Z')]))       # tramo de la tarde recién creado
+        self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T14:45:00Z')]))      # el de la mañana, viejo
+        self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T17:40:10Z', 'Bot Nasdaq (relanzado por el vigia)')]))
+        self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('completed', '2026-11-30T17:40:10Z')]))
+
+    def test_contexto_avisa_si_la_fuente_de_reportes_falla(self):
+        import contexto
+        with patch.object(contexto, 'bajar', return_value=b'{"status": {"rCode": 400}}'):
+            with self.assertRaises(ValueError):
+                contexto.reportes(dt.date(2026, 12, 1))
+        contexto.REPORTES_FILAS.clear()
+        datos = b'{"data": {"rows": [{"symbol": "AVGO", "time": "time-after-hours"}, {"symbol": "XYZ"}]}}'
+        with patch.object(contexto, 'bajar', return_value=datos):
+            r = contexto.reportes(dt.date(2026, 12, 10))
+        self.assertEqual([x['simbolo'] for x in r], ['AVGO'])
+        self.assertEqual(contexto.REPORTES_FILAS['2026-12-10'], 2)
 
 
 if __name__ == '__main__':

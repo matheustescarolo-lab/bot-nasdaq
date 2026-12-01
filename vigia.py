@@ -87,7 +87,18 @@ def avisar_issue(texto, marca):
     gh('api', '-X', 'POST', f'repos/{REPO}/issues/{n}/comments', '-f', f"body={'@' + dueno + chr(10) + chr(10) if dueno else ''}{texto} {marca}")
 
 
-def vigilar_ftmo(ahora, feriados, medios):
+def tickmill_lanzara_ftmo(ahora, corridas_tickmill, minutos=20):
+    """True si hay un tramo normal de Tickmill (no de prueba ni del vigía) activo y recién creado: su trabajo `lanzar_ftmo`
+    va a lanzar el FTMO en unos minutos, así que el vigía no debe adelantarse (corrida FTMO doble del 30-nov y 1-dic)."""
+    for c in corridas_tickmill:
+        t = (c.get('display_title') or '').lower()
+        if c.get('status') != 'completed' and 'prueba' not in t and 'vigia' not in t \
+                and (ahora - _hora(c)).total_seconds() < minutos * 60:
+            return True
+    return False
+
+
+def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):
     corridas = json.loads(gh('api', f'repos/{REPO}/actions/workflows/{FLUJO_FTMO}/runs?per_page=30'))['workflow_runs']
     viejas = cola_vieja(ahora, corridas, medios)
     for i in viejas:
@@ -100,6 +111,8 @@ def vigilar_ftmo(ahora, feriados, medios):
         print('::warning::FTMO: corrida en espera hace 15+ min (VM apagada o runner caído); avisé en el issue')
         return
     lanzar, motivo = decidir(ahora, corridas, feriados, medios)
+    if lanzar and tickmill_lanzara_ftmo(ahora, corridas_tickmill):
+        lanzar, motivo = False, 'el tramo normal de Tickmill acaba de arrancar y va a lanzar el FTMO: espero'
     print(('FTMO RELANZO: ' if lanzar else 'FTMO no hago nada: ') + motivo)
     if lanzar:
         gh('workflow', 'run', FLUJO_FTMO, '--repo', REPO, '--ref', 'main', '-f', 'origen=vigia')
@@ -115,7 +128,7 @@ def main():
         gh('workflow', 'run', FLUJO, '--repo', REPO, '--ref', 'main', '-f', 'origen=vigia')
         print(f'::warning::Vigía: relancé el bot ({motivo})')
     try:
-        vigilar_ftmo(dt.datetime.now(NY), fechas('FERIADOS', src), fechas('MEDIO_DIA', src))
+        vigilar_ftmo(dt.datetime.now(NY), fechas('FERIADOS', src), fechas('MEDIO_DIA', src), corridas)
     except Exception as e:                       # un problema con FTMO nunca frena la vigilancia de Tickmill
         print(f'::warning::Vigía FTMO: {e}')
 

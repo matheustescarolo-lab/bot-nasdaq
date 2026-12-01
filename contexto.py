@@ -38,9 +38,15 @@ def calendario(hoy):
     return sorted(out, key=lambda x: x['hora_mx'])
 
 
+REPORTES_FILAS = {}
+
+
 def reportes(fecha):
     d = json.loads(bajar(f'https://api.nasdaq.com/api/calendar/earnings?date={fecha:%Y-%m-%d}'))
+    if not isinstance(d, dict) or 'data' not in d:      # respuesta rara (bloqueo, cambio de formato): que quede como error, no como «sin reportes»
+        raise ValueError(f'respuesta inesperada de nasdaq.com: {str(d)[:120]}')
     filas = ((d.get('data') or {}).get('rows')) or []
+    REPORTES_FILAS[str(fecha)] = len(filas)              # salud de la fuente: un día hábil normal trae decenas de empresas
     out = []
     for f in filas:
         sym = (f.get('symbol') or '').upper()
@@ -151,6 +157,9 @@ def main():
             c[clave] = fn()
         except Exception as e:
             c[clave] = None; c['errores'][clave] = f'{type(e).__name__}: {e}'[:200]
+    c['reportes_filas'] = dict(REPORTES_FILAS)
+    if REPORTES_FILAS and not any(REPORTES_FILAS.values()):     # ni ayer ni hoy hay empresas: la fuente probablemente falló
+        c['errores']['reportes'] = f'nasdaq.com devolvió 0 empresas para {sorted(REPORTES_FILAS)}: no se pudo ver si reporta algún gigante'
     eventos = ' | '.join(e['evento'] or '' for e in (c.get('calendario') or []))
     c['marcas'] = dict(
         decision_fed=bool(re.search(r'Federal Funds Rate|FOMC Statement', eventos, re.I)),
