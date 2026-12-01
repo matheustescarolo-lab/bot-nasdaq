@@ -58,3 +58,6 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-11-30 20:56:36,tamaño,,,,,volatilidad 14 días 2.82% vs normal 1.45% → peso 0.52 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
 2026-11-30 20:56:36,inicio,,,,,"tramo de la tarde · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 94,951.90 · FTMO fase 1 · meta del día +14,074 · freno en equity 91,376 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-11-30 20:56:36,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 22.48
+2026-12-01 14:47:03,tamaño,,,,,volatilidad 14 días 2.69% vs normal 1.45% → peso 0.54 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
+2026-12-01 14:47:04,inicio,,,,,"tramo de la mañana · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 94,951.90 · FTMO fase 1 · meta del día +15,098 · freno en equity 90,400 · cuenta demo · trabaja hasta las 12:50 NY"
+2026-12-01 14:47:04,contexto,,,,,"09:00 ISM Manufacturing PMI, 09:00 JOLTS Job Openings · reportaron ayer: [] · hoy: [] / [] · VIX 21.04"
