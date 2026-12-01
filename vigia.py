@@ -10,16 +10,16 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo('America/New_York')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'matheustescarolo-lab/bot-nasdaq')
-
-
-def ftmo_activo():
-    """La cuenta FTMO solo se lanza y se vigila con la variable del repo FTMO_ACTIVO=true (apagada desde el 1-dic)."""
-    return os.environ.get('FTMO_ACTIVO', '').strip().lower() == 'true'
 FLUJO = 'bot_nasdaq.yml'
 FLUJO_FTMO = 'bot_ftmo.yml'          # cuenta FTMO en el servidor propio de Azure (AUDIT_013 A2)
 CIERRE, CIERRE_MEDIO = dt.time(16, 5), dt.time(13, 5)
 MAX_RELANZAMIENTOS = 4
 INICIO, FIN, FIN_MEDIO = dt.time(9, 50), dt.time(15, 45), dt.time(12, 45)
+
+
+def ftmo_activo():
+    """La cuenta FTMO solo se lanza y se vigila con la variable del repo FTMO_ACTIVO=true (apagada desde el 1-dic)."""
+    return os.environ.get('FTMO_ACTIVO', '').strip().lower() == 'true'
 
 
 def fechas(nombre, src):
@@ -92,13 +92,17 @@ def avisar_issue(texto, marca):
     gh('api', '-X', 'POST', f'repos/{REPO}/issues/{n}/comments', '-f', f"body={'@' + dueno + chr(10) + chr(10) if dueno else ''}{texto} {marca}")
 
 
-def tickmill_lanzara_ftmo(ahora, corridas_tickmill, minutos=20):
-    """True si hay un tramo normal de Tickmill (no de prueba ni del vigía) activo y recién creado: su trabajo `lanzar_ftmo`
-    va a lanzar el FTMO en unos minutos, así que el vigía no debe adelantarse (corrida FTMO doble del 30-nov y 1-dic)."""
+def tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas_ftmo=(), minutos=20):
+    """True si hay un tramo normal de Tickmill (no de prueba ni del vigía) activo y recién creado que TODAVÍA no lanzó el FTMO:
+    su trabajo `lanzar_ftmo` lo va a lanzar en unos minutos, así que el vigía no debe adelantarse (corrida FTMO doble del 30-nov
+    y 1-dic). Si ya existe una corrida FTMO (no de prueba) creada después de ese tramo, ese tramo ya la lanzó: si murió, el vigía
+    debe relanzar sin esperar (AUDIT_017 A2)."""
+    ftmo = [f for f in corridas_ftmo if 'prueba' not in (f.get('display_title') or '').lower()]
     for c in corridas_tickmill:
         t = (c.get('display_title') or '').lower()
         if c.get('status') != 'completed' and 'prueba' not in t and 'vigia' not in t \
-                and (ahora - _hora(c)).total_seconds() < minutos * 60:
+                and (ahora - _hora(c)).total_seconds() < minutos * 60 \
+                and not any(_hora(f) >= _hora(c) for f in ftmo):
             return True
     return False
 
@@ -116,7 +120,7 @@ def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):
         print('::warning::FTMO: corrida en espera hace 15+ min (VM apagada o runner caído); avisé en el issue')
         return
     lanzar, motivo = decidir(ahora, corridas, feriados, medios)
-    if lanzar and tickmill_lanzara_ftmo(ahora, corridas_tickmill):
+    if lanzar and tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas):
         lanzar, motivo = False, 'el tramo normal de Tickmill acaba de arrancar y va a lanzar el FTMO: espero'
     print(('FTMO RELANZO: ' if lanzar else 'FTMO no hago nada: ') + motivo)
     if lanzar:

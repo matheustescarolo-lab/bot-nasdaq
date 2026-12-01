@@ -1129,6 +1129,23 @@ def cerrar_viejas(sym, hoy):
             cancelar_pendientes(sym, clave, 'orden pendiente de un día anterior')
 
 
+def errores_del_dia(hoy):
+    """(errores de la bitácora de hoy, fuentes del contexto que fallaron hoy). AUDIT_017 A7."""
+    errores = 0; ctx_inc = []
+    try:
+        with open(BITACORA, encoding='utf-8') as fh:
+            for f in csv.DictReader(fh):
+                if _fecha_ny_log(f['hora_UTC']) != hoy:
+                    continue
+                errores += f['evento'] == 'error'
+                det = f.get('detalle') or ''
+                if f['evento'] == 'aviso' and det.startswith('contexto incompleto (') and ')' in det:
+                    ctx_inc.append(det.split('(', 1)[1].split(')', 1)[0])
+    except Exception:
+        pass
+    return errores, sorted(set(ctx_inc))
+
+
 def resumen(sym, hoy):
     acc = mt5.account_info()
     if acc is None and conectado():
@@ -1149,12 +1166,9 @@ def resumen(sym, hoy):
     opero = total_ops > 0 or any(entrada_anotada(c, hoy) for c in MAGIC)
     L += ftmo_cierre(acc.equity, hoy, opero=opero) if MODO == 'ftmo' else cerrar_dia_examen(acc.equity, hoy)
     L += s50_cierre(acc.equity, hoy, opero)
-    errores = 0
-    try:
-        with open(BITACORA, encoding='utf-8') as fh:
-            errores = sum(1 for f in csv.DictReader(fh) if f['evento'] == 'error' and _fecha_ny_log(f['hora_UTC']) == hoy)
-    except Exception:
-        pass
+    errores, ctx_inc = errores_del_dia(hoy)
+    if ctx_inc:                                    # AUDIT_017 A7: una fuente del contexto caída no debe esconderse tras «Sin errores»
+        L.append(f"⚠️ Contexto incompleto hoy ({', '.join(ctx_inc)}): el filtro de Fed/gigantes pudo no ver eventos")
     L.append(f'⚠️ {errores} error(es) hoy: revisa {os.path.basename(BITACORA)}' if errores else '✅ Sin errores')
     texto = '\n'.join(L)
     log('resumen', detalle=texto.replace('\n', ' | '))
@@ -1441,7 +1455,7 @@ def prueba():
     if not iniciar() or mt5.account_info() is None:
         print(f'❌ No pude conectar con MT5 ({mt5.last_error()}): revisa los secretos MT5_LOGIN, MT5_PASSWORD y MT5_SERVER.'); sys.exit(1)
     acc = mt5.account_info()
-    print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else 'REAL (el bot no operaría)'}"
+    print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else ('REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)' if CUENTA == 'ftmo' and 'ftmo' in (getattr(acc, 'server', '') or '').lower() else 'REAL (el bot no operaría)')}"
           f" · equity {acc.equity:,.2f} {acc.currency} · apalancamiento 1:{acc.leverage}")
     sym = buscar_simbolo()
     if sym is None:

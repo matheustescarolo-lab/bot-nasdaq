@@ -16,19 +16,19 @@ def anio(x, mnq, s, dias=250):
                 if pico - eq >= 0.06*C: break
                 if eq >= 0.02*C: fase = 'master'; gasto += 999; fondeos += 1; break
         else:
-            eq = pico = 0.0; lock = False; ciclo = []; k = 0
+            eq = pico = 0.0; lock = False; ciclo = []; k = 0       # k: días desde el último cobro (AUDIT_017 A3: cobra cualquier día ≥ 21)
             while i < fin:
                 p = max(x[i]*mnq, -0.021*C); eq += p; ciclo.append(p); i += 1; k += 1
-                pico = max(pico, eq); piso = -0.06*C if lock else pico - 0.06*C
+                pico = max(pico, eq); piso = 0.0 if lock else pico - 0.06*C       # A3: tras el 1.er cobro el piso queda en el balance inicial
                 if eq <= piso: quemas += 1; fase = 'reto'; break
-                if k % 21 == 0:
+                if k >= 21:
                     gan = eq - 0.03*C; tot = sum(ciclo)
                     if gan >= 100 and tot > 0 and max(ciclo) <= 0.20*tot:
-                        r = min(gan, 15_000); cobro += 0.8*r; eq -= r; pico = eq; lock = True; ciclo = []
+                        r = min(gan, 15_000); cobro += 0.8*r; eq -= r; pico = eq; lock = True; ciclo = []; k = 0
                         primer_cobro = primer_cobro or (i - s)
     return cobro - gasto, cobro, gasto, fondeos, quemas, primer_cobro
 print("Escenario · MNQ en 200K (≈ por 100K) | neto 12m medio | mediana | pierde dinero | se fondea | quemas de Master | 1.er cobro (días, mediana) | peor 10%")
-for nom, x in (('backtest $39/día/MNQ', base), ('realista ~$25/día/MNQ', base - 14.0), ('mitad de ventaja ~$20', base - 19.5)):
+for nom, x in (('backtest $39/día/MNQ', base), ('realista ~$25/día/MNQ', base - 14.0*(base != 0)), ('mitad de ventaja ~$20', base - 19.5*(base != 0))):
     for mnq in (2, 4, 6, 8):
         r = np.array([anio(x, mnq, s)[:5] for s in range(0, len(x)-250, 2)], dtype=float)
         pc = [anio(x, mnq, s)[5] for s in range(0, len(x)-250, 10)]; pc = [v for v in pc if v]

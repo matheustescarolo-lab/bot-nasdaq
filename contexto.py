@@ -43,7 +43,8 @@ REPORTES_FILAS = {}
 
 def reportes(fecha):
     d = json.loads(bajar(f'https://api.nasdaq.com/api/calendar/earnings?date={fecha:%Y-%m-%d}'))
-    if not isinstance(d, dict) or 'data' not in d:      # respuesta rara (bloqueo, cambio de formato): que quede como error, no como «sin reportes»
+    if not isinstance(d, dict) or not isinstance(d.get('data'), dict):   # respuesta rara (bloqueo, {"data": null}, cambio de formato):
+        # que quede como error, no como «sin reportes» (AUDIT_017 A4)
         raise ValueError(f'respuesta inesperada de nasdaq.com: {str(d)[:120]}')
     filas = ((d.get('data') or {}).get('rows')) or []
     REPORTES_FILAS[str(fecha)] = len(filas)              # salud de la fuente: un día hábil normal trae decenas de empresas
@@ -149,6 +150,7 @@ def anterior_habil(d, feriados=None):
 
 def main():
     ahora = dt.datetime.now(NY); hoy = ahora.date(); ayer = anterior_habil(hoy)
+    REPORTES_FILAS.clear()
     c = dict(fecha=str(hoy), generado_ny=ahora.strftime('%Y-%m-%d %H:%M'), errores={})
     for clave, fn in [('calendario', lambda: calendario(hoy)), ('reportes_ayer', lambda: reportes(ayer)),
                       ('reportes_hoy', lambda: reportes(hoy)), ('titulares', titulares), ('trump', trump),
