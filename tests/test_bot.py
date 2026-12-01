@@ -1104,10 +1104,9 @@ class TestBotLogica(unittest.TestCase):
 
     def test_vigia_respeta_ftmo_apagado(self):
         import os, vigia
-        with patch.dict(os.environ, {'FTMO_ACTIVO': 'false'}):
-            self.assertFalse(vigia.ftmo_activo())
-        with patch.dict(os.environ, {'FTMO_ACTIVO': ''}):
-            self.assertTrue(vigia.ftmo_activo())
+        for v, esperado in (('false', False), ('', False), ('true', True), ('TRUE', True)):
+            with patch.dict(os.environ, {'FTMO_ACTIVO': v}):
+                self.assertEqual(vigia.ftmo_activo(), esperado)
 
 
 if __name__ == '__main__':
