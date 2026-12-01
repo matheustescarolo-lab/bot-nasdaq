@@ -54,4 +54,4 @@ Todo en `investigacion/scripts/`. La serie diaria del bot sale de `sobreajuste.p
 3. ¿Hay algo en el código que te impida dar APROBADO para dinero real?
 
 ## Ya tomado (no reabrir salvo error concreto)
-Todo lo aprobado en AUDIT_005–016; las 4 capas en sombra; la decisión 6/6/6; arrancar ya en vez de esperar a enero (decisión de Matheus).
+Todo lo aprobado en AUDIT_005–016; las 4 capas en sombra; la decisión 6/6/6. Cuándo arrancar (esta semana o más adelante) lo decide Matheus.
