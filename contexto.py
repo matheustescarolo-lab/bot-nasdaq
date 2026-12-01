@@ -181,6 +181,7 @@ def main():
         with open(os.path.join(HERE, 'contexto', nombre), 'w', encoding='utf-8') as fh:
             json.dump(c, fh, ensure_ascii=False, indent=1)
     m = c['marcas']
+    print(f"Reportes: empresas por fecha en nasdaq.com {c.get('reportes_filas')} · errores {c['errores'] or 'ninguno'}")
     print(f"Contexto {hoy}: {len(c.get('calendario') or [])} eventos ({eventos or 'ninguno'}) · decisión Fed {m['decision_fed']} · minutas {m['minutas_fed']} · "
           f"reportaron ayer {m['gigantes_reportaron_ayer_tras_cierre']} · hoy antes {m['gigantes_reportan_hoy_antes']} · hoy después {m['gigantes_reportan_hoy_tras_cierre']} · "
           f"futuro Nasdaq {m['gap_nasdaq_futuro']} · VIX {m['vix']} · VIX9D/VIX {m['vix9d_vix']} · Trump: {len(c.get('trump') or [])} posts ({m['trump_posts_de_mercado']} de mercado) · DIX pct {m['dix_pct']} · GEX pct {m['gex_pct']} · fondos {m['fondos_semana']} · errores {c['errores']}")
