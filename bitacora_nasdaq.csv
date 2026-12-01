@@ -126,3 +126,7 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-01 15:55:32,cancela,Rango 30 min,venta,6.0,27095.40,orden pendiente cancelada: se llenó la del otro lado
 2026-12-01 15:55:32,entrada,Rango 30 min,compra,6.0,27388.69,"se llenó la orden pendiente del rango de 30 min (27,095.41–27,388.68) · deslizamiento +0.01 pts · stop 27,095.41 · posición 388221739"
 2026-12-01 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-01 17:53:08,tamaño,,,,,volatilidad 14 días 2.70% vs normal 1.46% → peso 0.54 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
+2026-12-01 17:53:08,inicio,,,,,"tramo de la tarde · USTEC · 6 lotes por estrategia (≈3 MNQ) · equity 49,787.90 · FTMO fase 1 · meta del día +8,265 · freno en equity 45,676 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-01 17:53:08,contexto,,,,,"09:00 ISM Manufacturing PMI, 09:00 JOLTS Job Openings · reportaron ayer: [] · hoy: [] / [] · VIX 19.74"
+2026-12-01 17:53:08,protege,Rango 30 min,compra,6.0,27388.69,break even · llegó a ir +467 USD (+77.9 pts) · stop de 27095.41 a 27388.69
