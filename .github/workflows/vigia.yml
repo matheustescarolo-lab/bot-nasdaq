@@ -30,4 +30,5 @@ jobs:
       - name: ¿El bot debería estar corriendo y no corre?
         env:
           GH_TOKEN: ${{ github.token }}
+          FTMO_ACTIVO: ${{ vars.FTMO_ACTIVO }}
         run: python3 vigia.py

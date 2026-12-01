@@ -1102,6 +1102,13 @@ class TestBotLogica(unittest.TestCase):
         self.assertEqual([x['simbolo'] for x in r], ['AVGO'])
         self.assertEqual(contexto.REPORTES_FILAS['2026-12-10'], 2)
 
+    def test_vigia_respeta_ftmo_apagado(self):
+        import os, vigia
+        with patch.dict(os.environ, {'FTMO_ACTIVO': 'false'}):
+            self.assertFalse(vigia.ftmo_activo())
+        with patch.dict(os.environ, {'FTMO_ACTIVO': ''}):
+            self.assertTrue(vigia.ftmo_activo())
+
 
 if __name__ == '__main__':
     unittest.main()

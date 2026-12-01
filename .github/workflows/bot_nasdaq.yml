@@ -61,7 +61,8 @@ jobs:
     # si la VM está caída, ese trabajo espera solo y este (Tickmill) sigue normal.
     # Si el vigía relanza Tickmill no se lanza otro FTMO: al FTMO lo vigila el propio vigía (AUDIT_013 A2).
     needs: contexto
-    if: always() && inputs.origen != 'vigia'
+    # FTMO_ACTIVO=false (variable del repo) apaga la cuenta FTMO sin tocar Tickmill (1-dic: venció la prueba gratis).
+    if: always() && inputs.origen != 'vigia' && vars.FTMO_ACTIVO != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     continue-on-error: true

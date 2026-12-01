@@ -10,6 +10,11 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo('America/New_York')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'matheustescarolo-lab/bot-nasdaq')
+
+
+def ftmo_activo():
+    """La variable del repo FTMO_ACTIVO=false apaga la vigilancia de la cuenta FTMO (y `lanzar_ftmo` ya no la lanza)."""
+    return os.environ.get('FTMO_ACTIVO', '').strip().lower() != 'false'
 FLUJO = 'bot_nasdaq.yml'
 FLUJO_FTMO = 'bot_ftmo.yml'          # cuenta FTMO en el servidor propio de Azure (AUDIT_013 A2)
 CIERRE, CIERRE_MEDIO = dt.time(16, 5), dt.time(13, 5)
@@ -127,6 +132,9 @@ def main():
     if lanzar:
         gh('workflow', 'run', FLUJO, '--repo', REPO, '--ref', 'main', '-f', 'origen=vigia')
         print(f'::warning::Vigía: relancé el bot ({motivo})')
+    if not ftmo_activo():
+        print('FTMO apagado (FTMO_ACTIVO=false): no lo vigilo')
+        return
     try:
         vigilar_ftmo(dt.datetime.now(NY), fechas('FERIADOS', src), fechas('MEDIO_DIA', src), corridas)
     except Exception as e:                       # un problema con FTMO nunca frena la vigilancia de Tickmill
