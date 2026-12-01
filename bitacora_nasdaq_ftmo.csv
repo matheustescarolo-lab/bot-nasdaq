@@ -72,3 +72,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-01 17:51:48,inicio,,,,,"tramo de la tarde · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 94,488.28 · FTMO fase 1 · meta del día +15,098 · freno en equity 90,400 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-01 17:51:48,contexto,,,,,"09:00 ISM Manufacturing PMI, 09:00 JOLTS Job Openings · reportaron ayer: [] · hoy: [] / [] · VIX 19.74"
 2026-12-01 17:51:48,protege,Rango 30 min,compra,6.0,27395.28,break even · llegó a ir +468 USD (+78.0 pts) · stop de 27100.73 a 27395.28
+2026-12-01 20:55:01,salida,Rango 30 min,venta,6.0,27509.13,cierre del día (15:55 NY) · entró a 27395.28 · resultado aprox. +683.10 USD · posición 596193210
+2026-12-01 20:55:01,resumen,,,,,"📊 Update del bot Nasdaq FTMO — 01-12-2026 | 💰 Cuenta: $94,736.68 | • Rango 30 min: 1 operación(es) · +702.30 USD | • Zona de ruido: 1 operación(es) · -917.52 USD | 🧮 Total del día: -215.22 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 3 · lleva -5,263 de +10,000 · margen mañana $4,737 | ✅ Sin errores"
