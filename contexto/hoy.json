@@ -1,21 +1,42 @@
 {
- "fecha": "2026-11-30",
- "generado_ny": "2026-11-30 12:50",
+ "fecha": "2026-12-01",
+ "generado_ny": "2026-12-01 09:45",
  "errores": {},
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "09:00",
+   "evento": "ISM Manufacturing PMI",
+   "impacto": "Medium",
+   "estimado": "55.0",
+   "anterior": "55.5"
+  },
+  {
+   "hora_mx": "09:00",
+   "evento": "JOLTS Job Openings",
+   "impacto": "Medium",
+   "estimado": "7.44M",
+   "anterior": "7.52M"
+  }
+ ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
-  "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
-  "Anthropic delays next AI model pretraining until January, Amodei says in new safety post",
-  "Bill Ackman sees a ‘bull run’ to end 2026",
-  "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
-  "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
-  "Mike Khouw: Costco has returned more than 700% in the past 10 years. I’m buying it into next week’s earnings",
-  "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump"
+  "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+  "Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
+  "Anthropic shares are returning to their IPO highs. Traders are betting on even bigger gains",
+  "Comeback quandary: Why this market bounce may have trouble keeping momentum",
+  "Ford to end vehicle production in Germany, take up to $2.2 billion in charges",
+  "Former RFK Jr. advisor Sara Brenner tapped as acting FDA commissioner",
+  "Bidding for commercial real estate weakens, despite ample credit. Here's why",
+  "Advent calendars are bigger than ever — now that they contain wine, tinned fish and lingerie"
  ],
  "trump": [
+  {
+   "hora": "Mon, 30 Nov 2026 21:47:59 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43786",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 30 Nov 2026 15:15:22 +0000",
    "texto": "A ‘Silent War’ Grips Iran as Its Economy Strains Under U.S. Blockade:   https://www.  wsj.com/world/middle-east/a-si  lent-war-grips-iran-as-its-economy-strains-under-u-s-blockade-36bfa5d4",
@@ -129,46 +150,40 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/43765",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:21:59 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43766",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27114.5,
-  "cierre_anterior": 26765.0,
-  "cambio": 0.01305809826265647
+  "precio": 27192.5,
+  "cierre_anterior": 27100.5,
+  "cambio": 0.003394771314182421
  },
  "sp_futuro": {
-  "precio": 7355.0,
-  "cierre_anterior": 7308.25,
-  "cambio": 0.006396880238087155
+  "precio": 7379.0,
+  "cierre_anterior": 7351.0,
+  "cambio": 0.003809005577472435
  },
  "vix": {
-  "precio": 22.48,
-  "cierre_anterior": 23.809999465942383,
-  "cambio": -0.05585886164528486
+  "precio": 21.04,
+  "cierre_anterior": 21.959999084472656,
+  "cambio": -0.04189431342568517
  },
  "vix9d": {
-  "precio": 23.41,
-  "cierre_anterior": 24.100000381469727,
-  "cambio": -0.028630720769625473
+  "precio": 22.89,
+  "cierre_anterior": 22.889999389648438,
+  "cambio": 2.666455123367939e-08
  },
  "dealers": {
-  "fecha": "2026-11-27",
-  "dix": 0.4254,
-  "dix_pct": 0.14,
-  "gex": 3.26,
-  "gex_pct": 0.24
+  "fecha": "2026-11-30",
+  "dix": 0.4506,
+  "dix_pct": 0.46,
+  "gex": 3.67,
+  "gex_pct": 0.26
  },
  "fondos": {
-  "reporte": "2026-11-17",
-  "neto_apalancados": -0.0397,
-  "cambio_semana": -0.0818,
-  "lectura": "recortaron fuerte"
+  "reporte": "2026-11-24",
+  "neto_apalancados": -0.0105,
+  "cambio_semana": 0.0292,
+  "lectura": "aumentaron fuerte"
  },
  "marcas": {
   "decision_fed": false,
@@ -179,12 +194,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.01305809826265647,
-  "vix": 22.48,
-  "vix9d_vix": 1.012,
-  "dix_pct": 0.14,
-  "gex_pct": 0.24,
-  "fondos_semana": "recortaron fuerte",
+  "gap_nasdaq_futuro": 0.003394771314182421,
+  "vix": 21.04,
+  "vix9d_vix": 1.042,
+  "dix_pct": 0.46,
+  "gex_pct": 0.26,
+  "fondos_semana": "aumentaron fuerte",
   "trump_posts_de_mercado": 2
  }
 }
