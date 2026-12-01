@@ -52,27 +52,23 @@
   "etapa": "reto"
  },
  "dia": {
-  "fecha": "2026-11-30",
-  "eq_inicio": 51289.46,
+  "fecha": "2026-12-01",
+  "eq_inicio": 50275.7,
   "min_eq": 50275.7,
   "cerrado": false,
   "quemado": false,
-  "meta": 7251.639999999999,
-  "piso": 46289.46,
+  "meta": 8265.400000000001,
+  "piso": 45275.7,
   "obj": 58491.1,
   "sombra_50k": {
-   "eq_inicio": 51399.18,
+   "eq_inicio": 50892.3,
    "min_eq": 50892.3,
    "fijo": null,
    "quemado": false,
-   "meta": 3625.8199999999997,
-   "piso": 48899.18,
+   "meta": 4132.699999999997,
+   "piso": 48392.3,
    "obj": 55000.0
-  },
-  "salidas_srv": [
-   323686157
-  ],
-  "resumido": "2026-11-30"
+  }
  },
  "ftmo_50k": {
   "fase": 1,
