@@ -67,3 +67,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-01 15:30:00,salida,Zona de ruido,venta,6.0,27199.43,"salió de la zona · chequeo 10:30 NY: cierre 27,200.23 · zona 26,813.32–27,406.48 · VWAP 27,220.94 · entró a 27354.35 · resultado aprox. -929.52 USD · posición 596193294"
 2026-12-01 15:55:33,cancela,Rango 30 min,venta,6.0,27100.72,orden pendiente cancelada: se llenó la del otro lado
 2026-12-01 15:55:33,entrada,Rango 30 min,compra,6.0,27395.28,"se llenó la orden pendiente del rango de 30 min (27,100.73–27,396.13) · deslizamiento -0.85 pts · stop 27,100.73 · posición 596193210"
+2026-12-01 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
