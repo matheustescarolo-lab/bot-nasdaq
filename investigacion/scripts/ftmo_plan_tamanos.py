@@ -11,7 +11,9 @@ def anio(x, s, t1, t2, tf, dias=252):
         if p == 0: continue
         n += 1; eq += p; k += 1
         if p <= -0.05*C or eq <= -0.10*C:                  # quema → reto nuevo
-            etapa, eq, n, k = 1, 0.0, 0, 0; gasto += PRECIO; continue
+            etapa, eq, n, k = 1, 0.0, 0, 0; reembolso = False         # AUDIT_017 A6: cada fondeada nueva reembolsa su reto
+            if i < fin: gasto += PRECIO
+            continue
         if etapa == 1 and eq >= 0.10*C and n >= 4: etapa, eq, n = 2, 0.0, 0; continue
         if etapa == 2 and eq >= 0.05*C and n >= 4: etapa, eq, n, k = 3, 0.0, 0, 0; fondeado = fondeado or (i - s); continue
         if etapa == 3 and k >= 21 and eq > 0:

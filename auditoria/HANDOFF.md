@@ -55,3 +55,35 @@ Todo en `investigacion/scripts/`. La serie diaria del bot sale de `sobreajuste.p
 
 ## Ya tomado (no reabrir salvo error concreto)
 Todo lo aprobado en AUDIT_005–016; las 4 capas en sombra; la decisión 6/6/6. Cuándo arrancar (esta semana o más adelante) lo decide Matheus.
+
+# Respuesta a auditoría (AUDIT_017, ronda 1 → commit en `neon-loop-3`)
+
+Verifiqué cada hallazgo contra el código y corriendo los scripts en una copia (la cadena `meta.py → meta3.py → todo.py → reglas.py` se reproduce: 8 capas $38.9/día, 4 en sombra $36.2/día). Pruebas: **80 OK** (`pruebas/tests_audit017_r2.txt` en la carpeta del auditor).
+
+| ID | ¿Real? | Qué hice |
+|----|--------|----------|
+| A1 | **Sí** (serie de 8 capas, quema solo al cierre, sin freno/AGOTADO/margen/relleno/pausas; arranques recortados en `ftmo_hasta_fondeo.py`) | Nuevo `investigacion/scripts/ftmo_plan_intradia.py`: trayectorias intradía de `rg_base.pkl`, `R.pesos(('cot','r9','nfp','pay'))`, margen 85% a 1:15, freno `max($400, 30 pts × $2 × MNQ)` con 2 pts de deslizamiento, AGOTADO 2% en reto y 0.8% en fondeada, meta del día, relleno de 1 MNQ, pausas de 2 y 5 días hábiles, reembolso por cada fondeada, arranques cada 2 días en todo el rango (incluye 2024–25). Resultado abajo. |
+| A2 | **Sí** | `vigia.py`: `tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas_ftmo)` solo espera si NO existe una corrida FTMO (no de prueba) creada después de ese tramo de Tickmill. Prueba `test_vigia_relanza_ftmo_si_muere_tras_ser_lanzado_por_tickmill` (9:45 Tickmill, 9:46 FTMO, muere 9:52 → a las 10:00 relanza) y el caso del 30-nov sigue esperando. |
+| A3 | **Sí** (los 3 puntos) | `fortraders_12m.py` y `fortraders_reto.py`: costo solo en días con operaciones, piso en el balance inicial tras el 1.er cobro, cobro cualquier día ≥ 21 desde el último, consistencia = mejor día ≤ 20% de la ganancia neta del ciclo (se quitó el cálculo muerto). Re-corrido: realista con 2/4/6/8 MNQ (200K) → mediana −$9 / −$9 / +$9,984 / −$1,035, pierde dinero 62% / 53% / 47% / 63%. **El descarte se mantiene** (FTMO 6/6/6: 23%), pero corrijo la cifra del HANDOFF: la mediana no es −$1,008 en todos los tamaños. |
+| A4 | **Sí** | `contexto.py`: `not isinstance(d.get('data'), dict)` → error; `REPORTES_FILAS.clear()` al inicio de `main()`. Caso `{"data": null}` agregado a `test_contexto_avisa_si_la_fuente_de_reportes_falla`. |
+| A5 | **Sí** | Confirmado: `historia_ustec_m5.csv` trae ~3,800 ticks en casi todas las velas (el CFD cuenta cotizaciones). `medir_apertura.py`: `vol30` queda **solo informativo** (no alerta); la alerta es solo por rango/ATR; descarta días con < 70 de 78 velas o sin ticks; imprime `::warning::` si hay alerta. Prueba `test_medir_apertura_dias_incompletos_y_alerta_solo_por_rango`. Corrida con datos reales: sin errores, misma tabla. |
+| A6 | (1) Sí · (2) Sí, en parte · (3) no aplica | (1) `ftmo_plan_tamanos.py`: `reembolso = False` al quemar y no compra reto si la quema es el último día (6/6/6 realista: $15.8k medio, $16.6k mediana, 23%). (2) La pérdida **realizada** del 25-nov fue −$1,853.70 en total con 3 MNQ (−$618/MNQ, `bitacora_nasdaq_ftmo.csv:16`); el «~$1,850/MNQ, 4× su peor costo» del HANDOFF era costo contra no salir (contrafactual) y **no lo puedo verificar**: la historia de 5 min termina el 24-nov. Lo retiro como cifra verificada. (3) Londres está descartado; no lo toco. |
+| A7 | **Sí** | (1) `prueba()` dice «REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)» cuando aplica. (2) Nueva `errores_del_dia()`; el resumen agrega «⚠️ Contexto incompleto hoy (fuentes)». Prueba `test_resumen_cuenta_contexto_incompleto`. (3) Comentario de `bot_ftmo.yml` alineado a 6/6/6. |
+
+## Resultado de A1 (tu pregunta 1) — `ftmo_plan_intradia.py`, 846 arranques, 12 meses
+
+| Escenario | Plan | Neto medio | Mediana | Pierde dinero | Fondeado ≤3m / ≤6m / ≤12m | Pierde (arranque 2019–22 · 2023+) |
+|---|---|---|---|---|---|---|
+| realista | **6/6/6** | **$16,183** | **$16,510** | **23%** | 41% / 71% / 83% | 32% · 11% |
+| realista | 6/6/4 | $12,388 | $14,318 | 23% | 41% / 71% / 83% | 32% · 10% |
+| realista | 6/4/4 | $10,773 | $11,439 | 22% | 33% / 63% / 83% | 31% · 9% |
+| realista | 4/4/4 | $9,414 | $9,611 | 33% | 23% / 50% / 72% | 35% · 31% |
+| mitad | **6/6/6** | **$13,459** | **$12,595** | **27%** | 39% / 68% / 82% | 34% · 19% |
+| mitad | 6/6/4 | $9,801 | $11,385 | 31% | 39% / 68% / 82% | 34% · 28% |
+| mitad | 4/4/4 | $7,159 | $5,431 | 29% | 20% / 46% / 80% | 40% · 15% |
+
+Antes (cierre diario, 8 capas): 6/6/6 realista $15.6k / $16.3k / 23%. Con el bot actual y las reglas reales intradía el resultado casi no cambia: el freno y el margen compensan lo que quita el AGOTADO del 2%. **6/6/6 sigue siendo el mejor plan** en ambos escenarios, sin cambiar reglas ni tamaños. Advertencia honesta: los arranques se solapan (≈ 7–8 años independientes); las cifras por mitades tienen mucho ruido (p. ej., 4/4/4 «mitad» pierde menos que «realista» en 2023+), así que la diferencia entre 6/6/6 y 6/6/4 en probabilidad de perder no es significativa; la ventaja de 6/6/6 está en el neto.
+
+## Respuesta a tus preguntas 2 y 3
+2. Ver A6 (2): la pérdida realizada fue −$618/MNQ; el contrafactual queda como no verificado.
+3. `vol30` cae por cómo cuenta Tickmill (cotizaciones del CFD, casi planas: 6/78 = 7.7%); no hay volumen real en este feed. Lo dejé informativo; la alerta queda en rango/ATR, que no depende del bróker.

@@ -1089,10 +1089,36 @@ class TestBotLogica(unittest.TestCase):
         self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T14:45:00Z')]))      # el de la mañana, viejo
         self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T17:40:10Z', 'Bot Nasdaq (relanzado por el vigia)')]))
         self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, [tk('completed', '2026-11-30T17:40:10Z')]))
+        # el FTMO de la mañana (creado antes del tramo de la tarde) no cuenta como «ya lanzado»: el vigía sigue esperando
+        self.assertTrue(vigia.tickmill_lanzara_ftmo(ahora, [tk('in_progress', '2026-11-30T17:40:10Z')],
+                                                    [tk('completed', '2026-11-30T14:46:00Z', 'Bot FTMO')]))
+
+    def test_vigia_relanza_ftmo_si_muere_tras_ser_lanzado_por_tickmill(self):
+        # AUDIT_017 A2: Tickmill 9:45, lanzó el FTMO 9:46 y el FTMO murió 9:52 → a las 10:00 el vigía NO debe esperar
+        import vigia
+        ahora = dt.datetime(2026, 12, 2, 10, 0, tzinfo=vigia.NY)
+        tk = lambda st, t, titulo: dict(status=st, conclusion=None, created_at=t, updated_at=t, display_title=titulo)
+        tickmill = [tk('in_progress', '2026-12-02T14:45:00Z', 'Bot Nasdaq (demo)')]
+        self.assertFalse(vigia.tickmill_lanzara_ftmo(ahora, tickmill, [tk('completed', '2026-12-02T14:46:00Z', 'Bot FTMO')]))
+        # una corrida FTMO de prueba no cuenta como la que lanzó el tramo: sigue esperando a `lanzar_ftmo`
+        self.assertTrue(vigia.tickmill_lanzara_ftmo(ahora, tickmill, [tk('completed', '2026-12-02T14:46:00Z', 'Bot FTMO (prueba)')]))
+        # integración: vigilar_ftmo relanza
+        corridas_ftmo = [dict(id=1, status='completed', conclusion='failure', created_at='2026-12-02T14:46:00Z',
+                              updated_at='2026-12-02T14:52:00Z', display_title='Bot FTMO')]
+        llamadas = []
+        def gh(*a):
+            llamadas.append(a)
+            return json.dumps(dict(workflow_runs=corridas_ftmo)) if a[0] == 'api' else ''
+        with patch.object(vigia, 'gh', side_effect=gh), patch.object(vigia, 'decidir', return_value=(True, 'no hay corrida activa')):
+            vigia.vigilar_ftmo(ahora, set(), set(), tickmill)
+        self.assertTrue(any(a[:3] == ('workflow', 'run', vigia.FLUJO_FTMO) for a in llamadas))
 
     def test_contexto_avisa_si_la_fuente_de_reportes_falla(self):
         import contexto
         with patch.object(contexto, 'bajar', return_value=b'{"status": {"rCode": 400}}'):
+            with self.assertRaises(ValueError):
+                contexto.reportes(dt.date(2026, 12, 1))
+        with patch.object(contexto, 'bajar', return_value=b'{"data": null, "status": {"rCode": 400}}'):   # AUDIT_017 A4
             with self.assertRaises(ValueError):
                 contexto.reportes(dt.date(2026, 12, 1))
         contexto.REPORTES_FILAS.clear()
@@ -1101,6 +1127,35 @@ class TestBotLogica(unittest.TestCase):
             r = contexto.reportes(dt.date(2026, 12, 10))
         self.assertEqual([x['simbolo'] for x in r], ['AVGO'])
         self.assertEqual(contexto.REPORTES_FILAS['2026-12-10'], 2)
+
+    def test_resumen_cuenta_contexto_incompleto(self):
+        # AUDIT_017 A7: los avisos de «contexto incompleto» se cuentan aparte para que el resumen no diga solo «Sin errores»
+        hoy = dt.datetime.now(bot_nasdaq.NY).date()
+        self.assertEqual(bot_nasdaq.errores_del_dia(hoy), (0, []))
+        bot_nasdaq.log('aviso', detalle='contexto incompleto (reportes_hoy): ValueError: respuesta inesperada')
+        bot_nasdaq.log('aviso', detalle='contexto incompleto (vix): timeout')
+        bot_nasdaq.log('aviso', detalle='otra cosa (no cuenta)')
+        bot_nasdaq.log('error', detalle='algo falló')
+        self.assertEqual(bot_nasdaq.errores_del_dia(hoy), (1, ['reportes_hoy', 'vix']))
+
+    def test_medir_apertura_dias_incompletos_y_alerta_solo_por_rango(self):
+        # AUDIT_017 A5: días con velas faltantes o sin ticks se descartan; vol30 (ticks del CFD) no dispara la alerta
+        import medir_apertura as MA
+        filas = []; rng = np.random.default_rng(7)
+        dias = pd.bdate_range('2026-10-01', '2027-01-29')
+        for i, d in enumerate(dias):
+            n = 40 if i == 30 else 78                                    # un día incompleto
+            for j in range(n):
+                t = d + pd.Timedelta(hours=9, minutes=30 + 5*j)
+                despues = d >= MA.INICIO_23_5
+                vol = (1 if (despues and j < 6) else 100) if i != 31 else 0   # después del 23/5: ticks de apertura casi nulos; día 31 sin ticks
+                a = rng.uniform(0.5, 1.5)                                  # rango aleatorio, misma distribución antes y después
+                filas.append(dict(ny=t, open=100, high=100 + a, low=100 - a, close=100, tick_volume=vol))
+        df = MA.medir(pd.DataFrame(filas))
+        self.assertNotIn(dias[30], df.index)
+        self.assertNotIn(dias[31], df.index)
+        txt = MA.resumen(df)
+        self.assertIn('**Alerta:** ninguna', txt)                       # vol30 cayó a ~0 pero no alerta; el rango/ATR no cambió
 
     def test_vigia_respeta_ftmo_apagado(self):
         import os, vigia
