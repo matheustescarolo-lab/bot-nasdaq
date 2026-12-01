@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-01",
- "generado_ny": "2026-12-01 09:45",
+ "generado_ny": "2026-12-01 12:50",
  "errores": {},
  "calendario": [
   {
@@ -22,13 +22,13 @@
  "reportes_hoy": [],
  "titulares": [
   "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
-  "Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
-  "Anthropic shares are returning to their IPO highs. Traders are betting on even bigger gains",
-  "Comeback quandary: Why this market bounce may have trouble keeping momentum",
-  "Ford to end vehicle production in Germany, take up to $2.2 billion in charges",
-  "Former RFK Jr. advisor Sara Brenner tapped as acting FDA commissioner",
-  "Bidding for commercial real estate weakens, despite ample credit. Here's why",
-  "Advent calendars are bigger than ever — now that they contain wine, tinned fish and lingerie"
+  "Meta is testing whether AI agents can sell hardware",
+  "Chuck Schumer elected Senate majority leader over Chris Van Hollen",
+  "Amazon releases open-weight AI model as potential China crackdown looms",
+  "Job openings rose in October to highest level in more than two years",
+  "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+  "FAA head links 'bad' router installation, faulty cable to nationwide flight halt last month",
+  "Black Friday and Cyber Monday spending stays strong despite inflation"
  ],
  "trump": [
   {
@@ -153,24 +153,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27192.5,
+  "precio": 27467.25,
   "cierre_anterior": 27100.5,
-  "cambio": 0.003394771314182421
+  "cambio": 0.013532960646482461
  },
  "sp_futuro": {
-  "precio": 7379.0,
+  "precio": 7410.5,
   "cierre_anterior": 7351.0,
-  "cambio": 0.003809005577472435
+  "cambio": 0.008094136852129008
  },
  "vix": {
-  "precio": 21.04,
+  "precio": 19.74,
   "cierre_anterior": 21.959999084472656,
-  "cambio": -0.04189431342568517
+  "cambio": -0.10109285869881302
  },
  "vix9d": {
-  "precio": 22.89,
+  "precio": 20.03,
   "cierre_anterior": 22.889999389648438,
-  "cambio": 2.666455123367939e-08
+  "cambio": -0.12494536766749831
  },
  "dealers": {
   "fecha": "2026-11-30",
@@ -194,8 +194,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.003394771314182421,
-  "vix": 21.04,
+  "gap_nasdaq_futuro": 0.013532960646482461,
+  "vix": 19.74,
   "vix9d_vix": 1.042,
   "dix_pct": 0.46,
   "gex_pct": 0.26,
