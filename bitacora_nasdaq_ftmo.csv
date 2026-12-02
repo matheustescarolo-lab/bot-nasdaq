@@ -77,3 +77,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-01 20:56:33,tamaño,,,,,volatilidad 14 días 2.69% vs normal 1.45% → peso 0.54 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
 2026-12-01 20:56:33,inicio,,,,,"tramo de la tarde · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 94,736.68 · FTMO fase 1 · meta del día +15,098 · freno en equity 90,400 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-01 20:56:33,contexto,,,,,"09:00 ISM Manufacturing PMI, 09:00 JOLTS Job Openings · reportaron ayer: [] · hoy: [] / [] · VIX 19.74"
+2026-12-02 14:47:16,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-02 14:47:19,sombra,,,,,"ayer cerró en el 92% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-02 14:47:19,tamaño,,,,,volatilidad 14 días 2.56% vs normal 1.45% → peso 0.57 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
+2026-12-02 14:47:19,aviso,,,,,"cuenta o etapa nueva (cuenta …449, etapa fase1) → reinicio el seguimiento FTMO con base 100,000.00"
+2026-12-02 14:47:19,inicio,,,,,"tramo de la mañana · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 100,000.00 · FTMO fase 1 · meta del día +10,050 · freno en equity 95,400 · cuenta FTMO · trabaja hasta las 12:50 NY"
+2026-12-02 14:47:19,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 19.47
