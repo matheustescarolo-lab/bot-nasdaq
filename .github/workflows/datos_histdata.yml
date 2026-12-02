@@ -1,0 +1,58 @@
+name: Datos HistData (Nasdaq 100, 2011–2018, para validar fuera de muestra)
+
+# Baja NSXUSD de 1 minuto de histdata.com (otro proveedor, años que el bot nunca vio) y lo deja en 5 min, 9:30–16:00 NY. No opera.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bajar y convertir
+        run: |
+          pip install -q histdata pandas
+          mkdir -p tmp_hd && cd tmp_hd
+          python3 - <<'PY'
+          import time
+          from histdata import download_hist_data as dl
+          from histdata.api import Platform as P, TimeFrame as TF
+          for y in range(2011, 2019):
+              for i in range(3):
+                  try:
+                      print(y, dl(year=str(y), month=None, pair='nsxusd', platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE)); break
+                  except Exception as e:
+                      print('reintento', y, e); time.sleep(20)
+              time.sleep(5)
+          PY
+          ls -la
+          python3 - <<'PY'
+          import glob, zipfile, io, pandas as pd
+          fr = []
+          for z in sorted(glob.glob('*.zip')):
+              with zipfile.ZipFile(z) as zf:
+                  for n in zf.namelist():
+                      if n.lower().endswith('.csv'):
+                          fr.append(pd.read_csv(zf.open(n), sep=';', header=None, names=['t', 'open', 'high', 'low', 'close', 'v']))
+          d = pd.concat(fr)
+          # HistData: hora EST fija (UTC−5, sin horario de verano) → UTC → Nueva York
+          d['ny'] = (pd.to_datetime(d.t, format='%Y%m%d %H%M%S') + pd.Timedelta(hours=5)).dt.tz_localize('UTC').dt.tz_convert('America/New_York').dt.tz_localize(None)
+          d = d.set_index('ny').sort_index()
+          d = d[~d.index.duplicated()]
+          m5 = d.resample('5min', label='left', closed='left').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), tick_volume=('open', 'size')).dropna()
+          t = m5.index.hour * 60 + m5.index.minute
+          m5 = m5[(t >= 570) & (t < 960) & (m5.index.weekday < 5)]
+          m5['spread'] = 0
+          m5.reset_index().to_csv('../extra/nsx_m5_2011_2018.csv', index=False)
+          print(len(m5), m5.index.min(), m5.index.max(), m5.index.normalize().nunique(), 'días')
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "bot-nasdaq"
+          git config user.email "bot-nasdaq@users.noreply.github.com"
+          git add extra/nsx_m5_2011_2018.csv
+          git diff --cached --quiet || (git commit -m "Datos HistData NSXUSD 5 min 2011–2018 (validación fuera de muestra)" && git pull -q --rebase && git push)
