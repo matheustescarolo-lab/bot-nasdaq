@@ -33,6 +33,7 @@ jobs:
       BOT_MODO: ftmo
       BOT_MNQ: ${{ vars.FTMO_MNQ || '6' }}                  # 100K: 6 MNQ en fase 1, fase 2 y fondeada (decisión 6/6/6)
       BOT_FTMO_TIPO: ${{ vars.FTMO_TIPO || 'estandar' }}      # cuenta comprada el 1-dic: FTMO Estándar (restricción de noticias en la fondeada)
+      BOT_RESCATE: ${{ vars.FTMO_RESCATE || '1' }}            # modo rescate «salvar o morir» en fase 1/2 (0 = apagado)
       BOT_FTMO_ETAPA: ${{ vars.FTMO_ETAPA || 'reto' }}       # prueba gratis: reto · pagado: fase1 → fase2 → fondeada
       BOT_FTMO_INICIAL: ${{ vars.FTMO_INICIAL || '100000' }}
       HAY_CUENTA: ${{ secrets.FTMO_LOGIN != '' }}            # las credenciales solo van en los pasos que las usan (AUDIT_013 A5)

@@ -447,29 +447,36 @@ class TestBotLogica(unittest.TestCase):
         orig = bot_nasdaq.ETAPA; bot_nasdaq.ETAPA = 'fase1'; self.addCleanup(setattr, bot_nasdaq, 'ETAPA', orig)
         r0 = bot_nasdaq.RESCATE; bot_nasdaq.RESCATE = True; self.addCleanup(setattr, bot_nasdaq, 'RESCATE', r0)
         m0 = bot_nasdaq.MODO; bot_nasdaq.MODO = 'ftmo'; self.addCleanup(setattr, bot_nasdaq, 'MODO', m0)
-        bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 93000.0, 'dias': 9,
-                                            'listo': False, 'login': 1, 'etapa': 'fase1'}, 'dia': {}})
-        self.assertFalse(bot_nasdaq.en_rescate())
         ai0 = getattr(bot_nasdaq.mt5, 'account_info', None); self.addCleanup(setattr, bot_nasdaq.mt5, 'account_info', ai0)
         bot_nasdaq.mt5.account_info = MagicMock(return_value=types.SimpleNamespace(equity=91500.0, balance=91500.0))
+        bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 93000.0, 'dias': 9,
+                                            'listo': False, 'login': 1, 'etapa': 'fase1'}, 'dia': {'piso': 90000.0}})
+        self.assertFalse(bot_nasdaq.en_rescate())
         L = bot_nasdaq.ftmo_cierre(91500.0, dt.date(2026, 11, 23), opero=True)       # agotada → rescate, no se para
-        f = bot_nasdaq.leer_estado()['ftmo']
+        e = bot_nasdaq.leer_estado(); f = e['ftmo']
         self.assertIsNone(f.get('aprobada')); self.assertEqual((f['rescate'], f['rescate_dias'], f['dias']), ('2026-11-23', 1, 10))
         self.assertIn('MODO RESCATE', ' '.join(L))
+        e['dia'] = {'piso': 90000.0}; bot_nasdaq.guardar_estado(e)                     # día siguiente: manda la pérdida máxima
         self.assertTrue(bot_nasdaq.en_rescate())
         self.assertEqual(bot_nasdaq.colchon_freno('US100.cash'), 0.0)                  # sin freno abajo
-        self.assertEqual(bot_nasdaq.tope_min(), bot_nasdaq.RESCATE_MIN_USD)
-        bot_nasdaq.mt5.account_info = MagicMock(return_value=types.SimpleNamespace(equity=95000.0, balance=95000.0))
-        self.assertFalse(bot_nasdaq.en_rescate())                                       # se alejó del fondo: freno normal
+        self.assertIsNone(bot_nasdaq.margen_ftmo('US100.cash', 2.0))                   # AUDIT_020 A2: sin recorte por margen
+        # AUDIT_020 A1: se recuperó y arrancó el día en 96,500 → manda el límite diario (91,500): freno normal aunque caiga
+        e['dia'] = {'piso': 91500.0, 'eq_inicio': 96500.0}; bot_nasdaq.guardar_estado(e)
+        bot_nasdaq.mt5.account_info = MagicMock(return_value=types.SimpleNamespace(equity=91900.0, balance=91900.0))
+        self.assertFalse(bot_nasdaq.en_rescate())
         self.assertGreater(bot_nasdaq.colchon_freno('US100.cash'), 0.0)
+        e['dia'] = {'piso': 90000.0}; bot_nasdaq.guardar_estado(e)
+        for etapa, resc in (('fondeada', True), ('fase1', False)):                     # defensa: otra etapa o rescate apagado
+            with patch.object(bot_nasdaq, 'ETAPA', etapa), patch.object(bot_nasdaq, 'RESCATE', resc):
+                self.assertFalse(bot_nasdaq.en_rescate())
         e = bot_nasdaq.leer_estado(); e['ftmo']['rescate_dias'] = bot_nasdaq.RESCATE_DIAS - 1; bot_nasdaq.guardar_estado(e)
-        L = bot_nasdaq.ftmo_cierre(91000.0, dt.date(2027, 2, 17), opero=True)        # día 60: se abandona
+        L = bot_nasdaq.ftmo_cierre(91000.0, dt.date(2027, 2, 17), opero=True)        # cierre agotado #60: se abandona
         self.assertEqual(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), 'agotado')
         self.assertIn('60 días', ' '.join(L))
         # si revive y llega a la meta, se aprueba como siempre
         bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 109000.0, 'dias': 12,
                                             'listo': False, 'login': 1, 'etapa': 'fase1', 'rescate': '2026-11-23', 'rescate_dias': 5}, 'dia': {}})
-        L = bot_nasdaq.ftmo_cierre(110200.0, dt.date(2026, 12, 1), opero=True)
+        bot_nasdaq.ftmo_cierre(110200.0, dt.date(2026, 12, 1), opero=True)
         self.assertIs(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), True)
         # en la fondeada no hay rescate
         bot_nasdaq.ETAPA = 'fondeada'
@@ -477,6 +484,18 @@ class TestBotLogica(unittest.TestCase):
                                             'listo': False, 'login': 1, 'etapa': 'fondeada'}, 'dia': {}})
         bot_nasdaq.ftmo_cierre(90500.0, dt.date(2026, 11, 23), opero=True)
         self.assertEqual(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), 'agotado')
+
+    def test_cerrar_todo_no_manda_ordenes_en_la_ventana_de_noticia(self):
+        llamadas = []
+        with patch.object(bot_nasdaq, 'NOTICIA_HOY', bot_nasdaq.T('13:50')), \
+                patch.object(bot_nasdaq, 'cerrar', side_effect=lambda *a, **k: llamadas.append(a) or True), \
+                patch.object(bot_nasdaq, 'log_cada'):
+            with patch.object(bot_nasdaq, 'ahora_ny', return_value=dt.datetime(2026, 12, 9, 13, 57, 40)):
+                self.assertFalse(bot_nasdaq.cerrar_todo('US100.cash', 'cierre', intentos=5))
+                self.assertEqual(llamadas, [])                                       # nada dentro de 13:57:30–14:02:15
+            with patch.object(bot_nasdaq, 'ahora_ny', return_value=dt.datetime(2026, 12, 9, 14, 2, 20)):
+                self.assertTrue(bot_nasdaq.cerrar_todo('US100.cash', 'cierre', intentos=5))
+        self.assertEqual(len(llamadas), len(bot_nasdaq.MAGIC))
 
     def test_reto_agotado_al_2_por_ciento_arranca_uno_nuevo(self):
         bot_nasdaq.FTMO_INICIAL = 100000.0
@@ -1238,8 +1257,8 @@ class TestBotLogica(unittest.TestCase):
 
     def test_ventana_de_noticia_sin_ordenes(self):
         c = bot_nasdaq.T('13:50')
-        self.assertFalse(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 30)))
-        self.assertTrue(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 45)))
+        self.assertFalse(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 15)))
+        self.assertTrue(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 30)))
         self.assertTrue(bot_nasdaq.en_ventana_noticia(c, dt.time(14, 2, 0)))
         self.assertFalse(bot_nasdaq.en_ventana_noticia(c, dt.time(14, 2, 15)))
         self.assertFalse(bot_nasdaq.en_ventana_noticia(None, dt.time(14, 0)))
