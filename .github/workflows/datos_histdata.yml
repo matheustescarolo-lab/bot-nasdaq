@@ -39,8 +39,9 @@ jobs:
                       if n.lower().endswith('.csv'):
                           fr.append(pd.read_csv(zf.open(n), sep=';', header=None, names=['t', 'open', 'high', 'low', 'close', 'v']))
           d = pd.concat(fr)
-          # HistData: hora EST fija (UTC−5, sin horario de verano) → UTC → Nueva York
-          d['ny'] = (pd.to_datetime(d.t, format='%Y%m%d %H%M%S') + pd.Timedelta(hours=5)).dt.tz_localize('UTC').dt.tz_convert('America/New_York').dt.tz_localize(None)
+          # Verificado con el perfil de volatilidad: en los índices de HistData la hora ya es la de Nueva York (con horario de verano):
+          # el pico de la apertura cae a las 9:30 en invierno y en verano. Sumar 5 h lo movía a las 10:30 en verano.
+          d['ny'] = pd.to_datetime(d.t, format='%Y%m%d %H%M%S')
           d = d.set_index('ny').sort_index()
           d = d[~d.index.duplicated()]
           m5 = d.resample('5min', label='left', closed='left').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), tick_volume=('open', 'size')).dropna()
