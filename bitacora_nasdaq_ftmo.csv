@@ -85,3 +85,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-02 14:47:19,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 19.47
 2026-12-02 15:00:01,pendiente,Rango 30 min,compra,6.0,27511.64,"compra si rompe arriba del rango de 30 min (27,250.23–27,511.63) · stop 27,250.23 · orden 205930171"
 2026-12-02 15:00:01,pendiente,Rango 30 min,venta,6.0,27250.22,"venta si rompe abajo del rango de 30 min (27,250.23–27,511.63) · stop 27,511.63 · orden 205930183"
+2026-12-02 15:24:18,cancela,Rango 30 min,compra,6.0,27511.64,orden pendiente cancelada: se llenó la del otro lado
+2026-12-02 15:24:18,entrada,Rango 30 min,venta,6.0,27248.43,"se llenó la orden pendiente del rango de 30 min (27,250.23–27,511.63) · deslizamiento +1.80 pts · stop 27,511.63 · posición 205930183"
