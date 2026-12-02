@@ -1,21 +1,27 @@
 {
  "fecha": "2026-12-02",
- "generado_ny": "2026-12-02 09:45",
+ "generado_ny": "2026-12-02 12:50",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
+  "Huang jokes about his ouster on stage from GTC DC: ‘I missed Nvidia for like two weeks’",
+  "Lutnick will sit for ‘transcribed interview’ about Nvidia before Senate banking on Dec. 17",
   "Nvidia counsel Teter sits for Capitol Hill grilling as lawmakers probe Huang spy scandal",
+  "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+  "Macy's stock drops 15% as guidance underwhelms Wall Street",
   "Private companies added 76,000 jobs in November, close to expectations",
-  "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
-  "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
-  "Macy's posts sixth straight quarter of comparable sales growth",
-  "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
-  "Buffett warned the stock market was turning into a 'casino' in his final interviews",
-  "Warren Buffett: 3 investing lessons I learned from covering the 'Oracle of Omaha' "
+  "LeBron James and other sports superstars remember the lessons Warren Buffett taught them",
+  "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’"
  ],
  "trump": [
+  {
+   "hora": "Wed, 02 Dec 2026 15:30:27 +0000",
+   "texto": "By a vote of 3 to 2, Orange County, California, has unfairly decided to strip the name of the Great John Wayne from its airport. The Federal  Government is 100% against this move, and will act accordingly. Thank you for your attention to this matter! President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43793",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Wed, 02 Dec 2026 04:51:07 +0000",
    "texto": "Because of Tariffs, more money is flowing into the U.S.A. than at any time in history. Factories , Industrial Plants, and Businesses are opening up at record numbers and speed because these foreign companies and countries don’t want to pay the Tariffs that I imposed on them. They are instead spending TRILLIONS OF DOLLARS in our Country in order to make their product here so that they don’t have to",
@@ -129,33 +135,27 @@
    "texto": "The Great Mike Love, a good friend of mine, is dead at 85. Mike was a spectacular person, had a unique and beautiful voice, and helped lead the group to Great Fame and Fortune. He will be missed, but never forgotten! My condolences to his wonderful family. President DONALD J. TRUMP",
    "enlace": "https://www.trumpstruth.org/statuses/43773",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 19:03:00 +0000",
-   "texto": "Shannon Bream is having a show on what she calls Artificial Intelligence (AI) — She says, “Artificial,” over and over again. Can someone please explain to her that it’s Super Intelligence, not Artificial Intelligence, and our Great Chairman of the SEC, Paul Atkins, will soon be making that term mandatory. Like me, he likes ACCURACY in language! Thank you for your attention to this matter. Presiden",
-   "enlace": "https://www.trumpstruth.org/statuses/43771",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27338.0,
+  "precio": 27507.75,
   "cierre_anterior": 27563.25,
-  "cambio": -0.00817211323047895
+  "cambio": -0.0020135506516829604
  },
  "sp_futuro": {
-  "precio": 7396.75,
+  "precio": 7429.75,
   "cierre_anterior": 7415.25,
-  "cambio": -0.002494858568490632
+  "cambio": 0.001955429688816901
  },
  "vix": {
-  "precio": 19.47,
+  "precio": 18.49,
   "cierre_anterior": 19.260000228881836,
-  "cambio": 0.010903414777911236
+  "cambio": -0.039979242976703744
  },
  "vix9d": {
-  "precio": 19.41,
+  "precio": 17.94,
   "cierre_anterior": 19.40999984741211,
-  "cambio": 7.861302941947201e-09
+  "cambio": -0.07573415038476161
  },
  "dealers": {
   "fecha": "2026-12-01",
@@ -172,7 +172,7 @@
  },
  "reportes_filas": {
   "2026-12-01": 24,
-  "2026-12-02": 41
+  "2026-12-02": 39
  },
  "marcas": {
   "decision_fed": false,
@@ -183,8 +183,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.00817211323047895,
-  "vix": 19.47,
+  "gap_nasdaq_futuro": -0.0020135506516829604,
+  "vix": 18.49,
   "vix9d_vix": 1.008,
   "dix_pct": 0.72,
   "gex_pct": 0.3,
