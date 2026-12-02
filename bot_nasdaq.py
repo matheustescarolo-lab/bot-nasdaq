@@ -42,6 +42,12 @@ AGOTADO = 0.02                  # reto/fase1/fase2. Fondeada: AGOTADO_FONDEADA (
 AGOTADO_FONDEADA = 0.008
 # cuenta agotada si quedan < 2% antes de la pérdida máxima (antes 0.8%): 8 años, mediana +$0.3k / +$2.9k, no cobra 14% / 25% (auditoria-reglas.md)
 FTMO_FRENO = 0.004              # cierra todo al quedar a 0.4% del capital de los límites de FTMO (tocarlos = cuenta perdida)
+# Modo rescate «salvar o morir» (fase 1/2, decisión de Matheus 1-dic): al quedar agotada, la cuenta NO se para: sigue con su tamaño
+# normal y SIN freno ni colchón abajo (tocar el límite = muere, aceptable) hasta revivir, morir o cumplir RESCATE_DIAS días hábiles.
+# 2019–26, fase 1 con $2,000 de colchón: 6 MNQ revive 11.5%, muere 85%, vence 4%, decide en ~6 días (2 MNQ: 0.2%; 18 MNQ: 7%).
+RESCATE = os.environ.get('BOT_RESCATE', '1').strip() == '1'
+RESCATE_DIAS = 60
+RESCATE_MIN_USD = 100.0          # en rescate el stop puede ir hasta $100 del límite (si no, una cuenta con poco margen se quedaría tiesa)
 DOLARES_POR_PUNTO = 2.0          # 1 MNQ = US$2 por punto del Nasdaq-100
 # ===== Modo examen (desde el 18-nov-2026): agresivo pero con reglas, simulando el examen de Lucid Flex 50K =====
 CONTRATOS = float(os.environ.get('BOT_MNQ', '4'))                 # MNQ por estrategia que opera la demo (= versión B)
@@ -568,7 +574,7 @@ def margen_ftmo(sym=None, lotes_extra=0.0, solo_realizado=False):
         acc, d = mt5.account_info(), (leer_estado().get('dia') or {})
         if acc is None or 'piso' not in d:
             return None
-        col = colchon_freno(sym, lotes_extra) if sym else FTMO_FRENO * FTMO_INICIAL
+        col = colchon_freno(sym, lotes_extra) if sym else (0.0 if en_rescate() else FTMO_FRENO * FTMO_INICIAL)
         base = acc.balance if solo_realizado else min(acc.balance, acc.equity)
         return base - (d['piso'] + col)
     except Exception:
@@ -658,7 +664,7 @@ def _reserva(usd, m, riesgo_desp):
     así las dos juntas nunca pasan del margen antes del freno, ni con el bot caído. 8 años: −1.3% vs −1.7% del C1 anterior."""
     if m is None or riesgo_desp <= 0:
         return usd
-    return min(usd, m - min(riesgo_desp, TOPE_MIN_USD))
+    return min(usd, m - min(riesgo_desp, tope_min()))
 
 
 def _tope_compartido(base, m, riesgo_otras):
@@ -666,7 +672,7 @@ def _tope_compartido(base, m, riesgo_otras):
     Con _reserva (la de antes deja $500), las dos juntas no pasan del margen antes del freno ni con el bot caído."""
     if m is None:
         return base
-    return min(base, max(TOPE_MIN_USD, m - riesgo_otras))
+    return min(base, max(tope_min(), m - riesgo_otras))
 
 
 def tope_stop(sym, lado, lotes, precio, sl, usd=None, clave=None):
@@ -681,14 +687,14 @@ def tope_stop(sym, lado, lotes, precio, sl, usd=None, clave=None):
     if usd is None:
         m = margen_ftmo(sym, lotes)                                   # para entrar: lo menor entre balance y equity
         usd = TOPE_POSICION_USD if m is None else min(TOPE_POSICION_USD, m)
-        if usd >= TOPE_MIN_USD:
+        if usd >= tope_min():
             m_r = margen_ftmo(sym, lotes, solo_realizado=True)        # para repartir: lo realizado (el flotante ya está en riesgo_abierto)
             base_r = TOPE_POSICION_USD if m_r is None else min(TOPE_POSICION_USD, m_r)
             usd = min(usd, _tope_compartido(base_r, m_r, riesgo_abierto(sym, excluir=clave)))
             lp = lotes_pendientes_otras(sym, clave)                   # pendientes de la otra estrategia: les deja su parte,
             m_res = m_r if not lp else margen_ftmo(sym, lotes + lp, solo_realizado=True)   # con el colchón de cuando se llenen
             usd = _reserva(usd, m_res, riesgo_despues(sym, clave))
-    if usd < TOPE_MIN_USD:
+    if usd < tope_min():
         return None, True
     nuevo = _stop_por_usd(info, lado, lotes, precio, usd)
     if nuevo is None or (lado > 0 and nuevo <= sl) or (lado < 0 and nuevo >= sl):
@@ -719,8 +725,8 @@ def asegurar_tope(sym):
         for p in ps:
             lado = 1 if p.type == mt5.POSITION_TYPE_BUY else -1
             actual = t.bid if lado > 0 else t.ask
-            usd_p = usd if usd < TOPE_MIN_USD else _tope_compartido(usd, m, riesgo_abierto(sym, excluir=clave, antes_de=(p.time, p.ticket)))
-            if usd >= TOPE_MIN_USD:
+            usd_p = usd if usd < tope_min() else _tope_compartido(usd, m, riesgo_abierto(sym, excluir=clave, antes_de=(p.time, p.ticket)))
+            if usd >= tope_min():
                 lp = lotes_pendientes_otras(sym, clave)
                 m_res = m if not lp else margen_ftmo(sym, lp, solo_realizado=True)
                 usd_p = _reserva(usd_p, m_res, riesgo_despues(sym, clave, (p.time, p.ticket)))
@@ -730,7 +736,7 @@ def asegurar_tope(sym):
             sl = p.sl if p.sl else (-1e18 if lado > 0 else 1e18)
             if (nuevo - sl) * lado <= 0:
                 continue                                       # el stop actual ya es igual o más cercano
-            if usd < TOPE_MIN_USD or (lado > 0 and nuevo >= actual - minimo) or (lado < 0 and nuevo <= actual + minimo):
+            if usd < tope_min() or (lado > 0 and nuevo >= actual - minimo) or (lado < 0 and nuevo <= actual + minimo):
                 if cerrar(sym, clave, f'stop de seguridad: sin margen antes del límite FTMO ({txt})'):
                     _SALIDA_PROT[clave] = ahora_ny()
                 continue
@@ -747,17 +753,17 @@ def asegurar_tope(sym):
             m_o = margen_ftmo(sym, o.volume_current)                         # para entrar: lo menor entre balance y equity, colchón con su volumen
             m_r = margen_ftmo(sym, o.volume_current, solo_realizado=True)    # para su stop: lo realizado
             usd_o = TOPE_POSICION_USD if m_r is None else min(TOPE_POSICION_USD, m_r)
-            if usd_o >= TOPE_MIN_USD:
+            if usd_o >= tope_min():
                 usd_o = _tope_compartido(usd_o, m_r, riesgo_abierto(sym, excluir=clave))
             nuevo = _stop_por_usd(info, lado, o.volume_current, o.price_open, usd_o)
             mas_cerca = nuevo is not None and (not o.sl or (nuevo - o.sl) * lado > 0)          # solo importa si el tope acercaría el stop
             sin_espacio = mas_cerca and ((lado > 0 and o.price_open - nuevo <= minimo) or (lado < 0 and nuevo - o.price_open <= minimo))
-            if (m_o is not None and m_o < TOPE_MIN_USD) or usd_o < TOPE_MIN_USD or sin_espacio:
+            if (m_o is not None and m_o < tope_min()) or usd_o < tope_min() or sin_espacio:
                 r = mt5.order_send(dict(action=mt5.TRADE_ACTION_REMOVE, order=o.ticket))
                 if r is not None and r.retcode == mt5.TRADE_RETCODE_DONE:
                     log('cancela', NOMBRE[clave], 'compra' if lado > 0 else 'venta', o.volume_current, f'{o.price_open:.2f}',
                         ('orden pendiente cancelada: su stop de seguridad quedaría pegado al precio (distancia mínima del bróker)' if sin_espacio and not
-                         ((m_o is not None and m_o < TOPE_MIN_USD) or usd_o < TOPE_MIN_USD) else
+                         ((m_o is not None and m_o < tope_min()) or usd_o < tope_min()) else
                          f'orden pendiente cancelada: sin margen antes del límite FTMO (margen al llenarse ${(m_o if m_o is not None else usd_o):,.0f})')
                         + f' · orden {o.ticket}')
                 else:
@@ -907,8 +913,31 @@ def cerrar(sym, clave, motivo):
     return plano(sym, clave)
 
 
+def en_rescate():
+    """True si la cuenta FTMO está en modo rescate (agotada en fase 1/2, salvar o morir) Y sigue en la zona agotada
+    (< 2% antes de la pérdida máxima). Si se recupera por encima, vuelven el freno y el colchón normales: así el límite
+    DIARIO de 5% nunca se toca sin freno en una cuenta que ya se alejó del fondo."""
+    if MODO != 'ftmo':
+        return False
+    try:
+        f = leer_estado().get('ftmo') or {}
+        if not f.get('rescate'):
+            return False
+        acc = mt5.account_info()
+        eq = acc.equity if acc is not None else f.get('cierre_prev', 0.0)
+        return eq <= f['base'] - (0.10 - AGOTADO) * FTMO_INICIAL
+    except Exception:
+        return False
+
+
+def tope_min():
+    return RESCATE_MIN_USD if en_rescate() else TOPE_MIN_USD
+
+
 def colchon_freno(sym, lotes_extra=0.0):
-    """Distancia al límite FTMO a la que se cierra todo: 0.4% del capital o 30 pts × $/pt abierto (lo mayor)."""
+    """Distancia al límite FTMO a la que se cierra todo: 0.4% del capital o 30 pts × $/pt abierto (lo mayor). En rescate, 0."""
+    if en_rescate():
+        return 0.0
     base = FTMO_FRENO * FTMO_INICIAL
     try:
         info = mt5.symbol_info(sym)
@@ -1314,8 +1343,23 @@ def ftmo_cierre(equity, hoy, opero=None):
     umbral = AGOTADO_FONDEADA if ETAPA == 'fondeada' else AGOTADO
     agotado = equity <= f['base'] - (0.10 - umbral) * ini
     opero = hubo_operaciones(hoy) if opero is None else bool(opero)   # FTMO solo cuenta como día de trading el que tiene al menos una operación
-    if d.get('quemado') and not agotado:
+    if d.get('quemado') and not agotado and not f.get('rescate'):
         L.append(f"🛑 Reto FTMO fase {f['fase']}: tocó el freno 0.4% antes del límite (equity {equity:,.0f}); la cuenta sigue viva, mañana sigue.")
+    if agotado and RESCATE and ETAPA in ('fase1', 'fase2') and equity > f['base'] - 0.10 * ini:
+        if not f.get('rescate'):
+            f['rescate'] = str(hoy); f['rescate_dias'] = 0
+            L.append(f"🚑 Fase {f['fase']} AGOTADA (equity {equity:,.0f}): entra en MODO RESCATE «salvar o morir». El bot sigue con su tamaño "
+                     f"normal y sin freno abajo hasta revivir (meta), morir (tocar el límite) o cumplir {RESCATE_DIAS} días hábiles. "
+                     f"Plan: (1) compra ya el reto nuevo; (2) mientras no haya segundo MetaTrader en el servidor, deja terminar el rescate "
+                     f"(suele decidirse en ~6 días) y luego cambia los secretos FTMO_* a la cuenta nueva; (3) avisa a Claude para montar el segundo MT5.")
+        f['rescate_dias'] = f.get('rescate_dias', 0) + 1
+        if f['rescate_dias'] < RESCATE_DIAS:
+            if f['rescate_dias'] > 1:
+                L.append(f"🚑 Modo rescate fase {f['fase']}: día {f['rescate_dias']} de {RESCATE_DIAS} · equity {equity:,.0f} · "
+                         f"le quedan {equity - (f['base'] - 0.10 * ini):,.0f} antes del límite")
+            agotado = False                                 # sigue el flujo normal (días, meta) sin pararse
+        else:
+            L.append(f"⌛ Modo rescate fase {f['fase']}: se cumplieron {RESCATE_DIAS} días hábiles sin revivir. La cuenta se abandona.")
     if agotado:
         e.setdefault('historial_ftmo', []).append(dict(fase=f['fase'], etapa=ETAPA, inicio=f['inicio'], fin=str(hoy), resultado='agotado',
                                                        dias=f['dias'] + (1 if opero else 0)))

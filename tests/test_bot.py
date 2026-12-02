@@ -429,6 +429,7 @@ class TestBotLogica(unittest.TestCase):
     def test_agotado_al_2_por_ciento(self):
         bot_nasdaq.FTMO_INICIAL = 100000.0
         orig = bot_nasdaq.ETAPA; self.addCleanup(setattr, bot_nasdaq, 'ETAPA', orig)
+        r0 = bot_nasdaq.RESCATE; bot_nasdaq.RESCATE = False; self.addCleanup(setattr, bot_nasdaq, 'RESCATE', r0)   # sin modo rescate
         # fase1: 2% (quedan $1,500 → agotada); fondeada: 0.8% (AUDIT_011: sin meta, sigue con $1,500 y se agota con $500)
         for etapa, equity, agotada in (('fase1', 92100.0, False), ('fase1', 91500.0, True), ('fondeada', 91500.0, False), ('fondeada', 90500.0, True)):
             bot_nasdaq.ETAPA = etapa
@@ -440,6 +441,42 @@ class TestBotLogica(unittest.TestCase):
             if agotada:                                                       # A3: días solo con operaciones, etapa y texto
                 self.assertEqual((e['historial_ftmo'][-1]['dias'], e['historial_ftmo'][-1]['etapa']), (9, etapa))
                 self.assertIn('fondeada' if etapa == 'fondeada' else 'fase 1', ' '.join(L))
+
+    def test_modo_rescate_salvar_o_morir(self):
+        bot_nasdaq.FTMO_INICIAL = 100000.0
+        orig = bot_nasdaq.ETAPA; bot_nasdaq.ETAPA = 'fase1'; self.addCleanup(setattr, bot_nasdaq, 'ETAPA', orig)
+        r0 = bot_nasdaq.RESCATE; bot_nasdaq.RESCATE = True; self.addCleanup(setattr, bot_nasdaq, 'RESCATE', r0)
+        m0 = bot_nasdaq.MODO; bot_nasdaq.MODO = 'ftmo'; self.addCleanup(setattr, bot_nasdaq, 'MODO', m0)
+        bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 93000.0, 'dias': 9,
+                                            'listo': False, 'login': 1, 'etapa': 'fase1'}, 'dia': {}})
+        self.assertFalse(bot_nasdaq.en_rescate())
+        ai0 = getattr(bot_nasdaq.mt5, 'account_info', None); self.addCleanup(setattr, bot_nasdaq.mt5, 'account_info', ai0)
+        bot_nasdaq.mt5.account_info = MagicMock(return_value=types.SimpleNamespace(equity=91500.0, balance=91500.0))
+        L = bot_nasdaq.ftmo_cierre(91500.0, dt.date(2026, 11, 23), opero=True)       # agotada → rescate, no se para
+        f = bot_nasdaq.leer_estado()['ftmo']
+        self.assertIsNone(f.get('aprobada')); self.assertEqual((f['rescate'], f['rescate_dias'], f['dias']), ('2026-11-23', 1, 10))
+        self.assertIn('MODO RESCATE', ' '.join(L))
+        self.assertTrue(bot_nasdaq.en_rescate())
+        self.assertEqual(bot_nasdaq.colchon_freno('US100.cash'), 0.0)                  # sin freno abajo
+        self.assertEqual(bot_nasdaq.tope_min(), bot_nasdaq.RESCATE_MIN_USD)
+        bot_nasdaq.mt5.account_info = MagicMock(return_value=types.SimpleNamespace(equity=95000.0, balance=95000.0))
+        self.assertFalse(bot_nasdaq.en_rescate())                                       # se alejó del fondo: freno normal
+        self.assertGreater(bot_nasdaq.colchon_freno('US100.cash'), 0.0)
+        e = bot_nasdaq.leer_estado(); e['ftmo']['rescate_dias'] = bot_nasdaq.RESCATE_DIAS - 1; bot_nasdaq.guardar_estado(e)
+        L = bot_nasdaq.ftmo_cierre(91000.0, dt.date(2027, 2, 17), opero=True)        # día 60: se abandona
+        self.assertEqual(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), 'agotado')
+        self.assertIn('60 días', ' '.join(L))
+        # si revive y llega a la meta, se aprueba como siempre
+        bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 109000.0, 'dias': 12,
+                                            'listo': False, 'login': 1, 'etapa': 'fase1', 'rescate': '2026-11-23', 'rescate_dias': 5}, 'dia': {}})
+        L = bot_nasdaq.ftmo_cierre(110200.0, dt.date(2026, 12, 1), opero=True)
+        self.assertIs(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), True)
+        # en la fondeada no hay rescate
+        bot_nasdaq.ETAPA = 'fondeada'
+        bot_nasdaq.guardar_estado({'ftmo': {'fase': 1, 'inicio': '2026-11-01', 'base': 100000.0, 'cierre_prev': 91000.0, 'dias': 9,
+                                            'listo': False, 'login': 1, 'etapa': 'fondeada'}, 'dia': {}})
+        bot_nasdaq.ftmo_cierre(90500.0, dt.date(2026, 11, 23), opero=True)
+        self.assertEqual(bot_nasdaq.leer_estado()['ftmo'].get('aprobada'), 'agotado')
 
     def test_reto_agotado_al_2_por_ciento_arranca_uno_nuevo(self):
         bot_nasdaq.FTMO_INICIAL = 100000.0
