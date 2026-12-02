@@ -25,6 +25,7 @@ SUF = '' if CUENTA == 'tickmill' else f'_{CUENTA}'
 MODO = (os.environ.get('BOT_MODO') or ('ftmo' if CUENTA == 'ftmo' else 'lucid')).lower()   # reglas que sigue: ftmo | lucid (independiente de la cuenta)
 BITACORA = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'bitacora_nasdaq{SUF}.csv')
 FTMO_INICIAL = float(os.environ.get('BOT_FTMO_INICIAL', '100000'))   # capital inicial de la cuenta FTMO
+FTMO_TIPO = os.environ.get('BOT_FTMO_TIPO', 'estandar').lower()   # estandar | swing (tipo de cuenta FTMO comprado)
 ETAPA = os.environ.get('BOT_FTMO_ETAPA', 'reto')   # reto (fase 1 y 2 simuladas en la misma cuenta) | fase1 | fase2 | fondeada
 ESCALA_FTMO = FTMO_INICIAL / 100000.0   # colchones de meta y tamaño de relleno proporcionales al capital (100K = 1.0: sin cambios)
 TOPE_FTMO = 2.0      # máximo 2× la base por estrategia en FTMO (8 años: −5–8% de profit, misma probabilidad de cobrar)
@@ -66,6 +67,24 @@ CONTEXTO = {}                   # segundos que hay que restar a la hora del serv
 def id_cuenta(login):
     """Identificador de la cuenta sin exponer el login (el repo es público)."""
     return hashlib.sha256(f'mt5:{login}'.encode()).hexdigest()[:12]
+
+
+def cierre_por_noticias(contexto, hoy):
+    """FTMO Estándar, solo en la cuenta fondeada: prohibido abrir o cerrar operaciones (también por SL/TP) 2 min antes y
+    después de las noticias restringidas. Las de EE. UU. que caen en horario de bolsa son la decisión y las minutas de la Fed
+    (14:00 NY): ese día el bot cierra todo a las 13:55 y no opera más. Las demás (NFP, CPI, PIB, desempleo) son a las 8:30,
+    con el bot sin posiciones. Sin contexto, por prudencia, también cierra a las 13:55. Devuelve la hora de cierre o None."""
+    if CUENTA != 'ftmo' or ETAPA != 'fondeada' or FTMO_TIPO != 'estandar':
+        return None
+    m = (contexto or {}).get('marcas', {})
+    if not contexto or str(hoy) in FOMC or m.get('decision_fed') or m.get('minutas_fed'):
+        return T('13:55')
+    return None
+
+
+def modo_netting(acc):
+    """True si la cuenta compensa posiciones (netting): ORB y ruido en lados opuestos se anularían entre sí."""
+    return getattr(acc, 'margin_mode', None) == getattr(mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_NETTING', 'sin-netting')
 
 
 def ftmo_estado_es_de(f0, login, etapa):
@@ -1459,6 +1478,11 @@ def prueba():
     acc = mt5.account_info()
     print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else ('REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)' if CUENTA == 'ftmo' and 'ftmo' in (getattr(acc, 'server', '') or '').lower() else 'REAL (el bot no operaría)')}"
           f" · equity {acc.equity:,.2f} {acc.currency} · apalancamiento 1:{acc.leverage}")
+    print(('❌ Cuenta en modo NETTING: ORB y ruido se compensarían' + (' (en FTMO el bot NO opera así)' if CUENTA == 'ftmo' else ''))
+          if modo_netting(acc) else '✅ Cuenta en modo hedging (ORB y ruido van por separado)')
+    if CUENTA == 'ftmo':
+        print(f'✅ FTMO: etapa {ETAPA} · tipo {FTMO_TIPO} · capital inicial {FTMO_INICIAL:,.0f}'
+              + (' · en la fondeada cierra a las 13:55 los días de noticias de la Fed' if FTMO_TIPO == 'estandar' else ''))
     sym = buscar_simbolo()
     if sym is None:
         print('❌ No encontré el Nasdaq-100 (USTEC).'); sys.exit(1)
@@ -1534,6 +1558,11 @@ def main():
             log('aviso', detalle=f'cuenta FTMO {cuenta_txt(acc.login)} marcada como real en MT5 (capital simulado de FTMO): opero')
         else:
             log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} NO es demo: este bot solo opera en demo'); sys.exit(1)
+    if modo_netting(acc):
+        if CUENTA == 'ftmo':
+            log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} está en modo netting: ORB y ruido se compensarían. No opero; pide a FTMO una cuenta hedging')
+            sys.exit(1)
+        log('aviso', detalle='cuenta en modo netting: ORB y ruido podrían compensarse entre sí')
     sym = buscar_simbolo()
     if sym is None:
         log('error', detalle='no encontré el Nasdaq-100 (USTEC) en MT5'); sys.exit(1)
@@ -1663,6 +1692,12 @@ def main():
                 log('aviso', detalle=f'contexto incompleto ({fuente}): {err}'[:300])
     else:
         log('aviso', detalle='SIN CONTEXTO del día (no llegó contexto/hoy.json): sin filtro de Fed por contexto ni gigantes')
+    c_noticias = cierre_por_noticias(CONTEXTO, hoy)
+    if c_noticias and c_noticias < cierre:
+        cierre = c_noticias
+        if tramo == 'tarde':
+            hasta = (dt.datetime.combine(hoy, cierre) + dt.timedelta(minutes=3)).time()
+        log('filtro', detalle='FTMO Estándar fondeada: noticia restringida de la Fed a las 14:00 NY (o sin contexto): cierra todo a las 13:55 y no opera más hoy')
     no_opera = str(hoy) in MEDIO_DIA
     if no_opera:
         log('filtro', detalle='medio día de bolsa (cierra 13:00): no opera; la simulación de 8 años no incluye medios días')

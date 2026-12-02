@@ -1169,6 +1169,30 @@ class TestBotLogica(unittest.TestCase):
         hoy = bot_nasdaq._fecha_ny_log(list(csv.DictReader(open(bot_nasdaq.BITACORA, encoding='utf-8')))[-1]['hora_UTC'])
         self.assertIn('todo el contexto', bot_nasdaq.errores_del_dia(hoy)[1])
 
+    def test_cierre_por_noticias_solo_en_estandar_fondeada(self):
+        hoy = dt.date(2026, 12, 30)
+        fed = {'marcas': {'minutas_fed': True}}
+        normal = {'marcas': {}}
+        with patch.object(bot_nasdaq, 'CUENTA', 'ftmo'), patch.object(bot_nasdaq, 'FTMO_TIPO', 'estandar'):
+            with patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(fed, hoy), bot_nasdaq.T('13:55'))
+                self.assertEqual(bot_nasdaq.cierre_por_noticias({}, hoy), bot_nasdaq.T('13:55'))          # sin contexto: prudente
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(normal, dt.date(2026, 12, 9)), bot_nasdaq.T('13:55'))  # FOMC propio
+                self.assertIsNone(bot_nasdaq.cierre_por_noticias(normal, hoy))
+            for etapa in ('fase1', 'fase2', 'reto'):                                                   # en las fases no hay restricción
+                with patch.object(bot_nasdaq, 'ETAPA', etapa):
+                    self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
+        with patch.object(bot_nasdaq, 'CUENTA', 'ftmo'), patch.object(bot_nasdaq, 'FTMO_TIPO', 'swing'), patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
+            self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
+        with patch.object(bot_nasdaq, 'CUENTA', 'tickmill'), patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
+            self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
+
+    def test_modo_netting(self):
+        with patch.object(bot_nasdaq.mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_NETTING', 0, create=True):
+            self.assertTrue(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=0)))
+            self.assertFalse(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=2)))
+            self.assertFalse(bot_nasdaq.modo_netting(types.SimpleNamespace()))
+
 
 if __name__ == '__main__':
     unittest.main()
