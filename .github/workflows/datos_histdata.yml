@@ -3,6 +3,11 @@ name: Datos HistData (Nasdaq 100, 2011–2018, para validar fuera de muestra)
 # Baja NSXUSD de 1 minuto de histdata.com (otro proveedor, años que el bot nunca vio) y lo deja en 5 min, 9:30–16:00 NY. No opera.
 on:
   workflow_dispatch:
+    inputs:
+      desde:
+        default: '2011'
+      hasta:
+        default: '2018'
 
 permissions:
   contents: write
@@ -14,6 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Bajar y convertir
+        env:
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
         run: |
           pip install -q histdata pandas
           mkdir -p tmp_hd && cd tmp_hd
@@ -21,7 +29,8 @@ jobs:
           import time
           from histdata import download_hist_data as dl
           from histdata.api import Platform as P, TimeFrame as TF
-          for y in range(2011, 2019):
+          import os
+          for y in range(int(os.environ['DESDE']), int(os.environ['HASTA']) + 1):
               for i in range(3):
                   try:
                       print(y, dl(year=str(y), month=None, pair='nsxusd', platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE)); break
@@ -48,12 +57,12 @@ jobs:
           t = m5.index.hour * 60 + m5.index.minute
           m5 = m5[(t >= 570) & (t < 960) & (m5.index.weekday < 5)]
           m5['spread'] = 0
-          m5.reset_index().to_csv('../extra/nsx_m5_2011_2018.csv', index=False)
+          import os; m5.reset_index().to_csv(f"../extra/nsx_m5_{os.environ['DESDE']}_{os.environ['HASTA']}.csv", index=False)
           print(len(m5), m5.index.min(), m5.index.max(), m5.index.normalize().nunique(), 'días')
           PY
       - name: Guardar
         run: |
           git config user.name "bot-nasdaq"
           git config user.email "bot-nasdaq@users.noreply.github.com"
-          git add extra/nsx_m5_2011_2018.csv
-          git diff --cached --quiet || (git commit -m "Datos HistData NSXUSD 5 min 2011–2018 (validación fuera de muestra)" && git pull -q --rebase && git push)
+          git add extra/nsx_m5_*.csv
+          git diff --cached --quiet || (git commit -m "Datos HistData NSXUSD 5 min ${{ inputs.desde }}–${{ inputs.hasta }}" && git pull -q --rebase && git push)
