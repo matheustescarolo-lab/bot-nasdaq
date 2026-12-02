@@ -33,7 +33,7 @@ def calendario(hoy):
         t = dt.datetime.fromisoformat(e['date'])
         if t.astimezone(NY).date() != hoy:
             continue
-        out.append(dict(hora_mx=t.astimezone(MX).strftime('%H:%M'), evento=e.get('title'), impacto=e.get('impact'),
+        out.append(dict(hora_mx=t.astimezone(MX).strftime('%H:%M'), hora_ny=t.astimezone(NY).strftime('%H:%M'), evento=e.get('title'), impacto=e.get('impact'),
                         estimado=e.get('forecast'), anterior=e.get('previous')))
     return sorted(out, key=lambda x: x['hora_mx'])
 

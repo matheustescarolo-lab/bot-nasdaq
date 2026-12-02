@@ -1170,29 +1170,63 @@ class TestBotLogica(unittest.TestCase):
         self.assertIn('todo el contexto', bot_nasdaq.errores_del_dia(hoy)[1])
 
     def test_cierre_por_noticias_solo_en_estandar_fondeada(self):
-        hoy = dt.date(2026, 12, 30)
-        fed = {'marcas': {'minutas_fed': True}}
-        normal = {'marcas': {}}
+        hoy = dt.date(2026, 12, 16)
+        fed = {'calendario': [], 'marcas': {'minutas_fed': True}}
+        normal = {'calendario': [], 'marcas': {}}
+        c13 = bot_nasdaq.T('13:50')
         with patch.object(bot_nasdaq, 'CUENTA', 'ftmo'), patch.object(bot_nasdaq, 'FTMO_TIPO', 'estandar'):
             with patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
-                self.assertEqual(bot_nasdaq.cierre_por_noticias(fed, hoy), bot_nasdaq.T('13:55'))
-                self.assertEqual(bot_nasdaq.cierre_por_noticias({}, hoy), bot_nasdaq.T('13:55'))          # sin contexto: prudente
-                self.assertEqual(bot_nasdaq.cierre_por_noticias(normal, dt.date(2026, 12, 9)), bot_nasdaq.T('13:55'))  # FOMC propio
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(fed, hoy), c13)
+                self.assertEqual(bot_nasdaq.cierre_por_noticias({}, hoy), c13)                       # sin contexto: prudente
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(normal, dt.date(2026, 12, 9)), c13)  # FOMC propio
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(normal, dt.date(2026, 12, 30)), c13) # minutas: FOMC + 21 días
                 self.assertIsNone(bot_nasdaq.cierre_por_noticias(normal, hoy))
+                # AUDIT_019 A1: si falla solo el calendario, también cierra
+                self.assertEqual(bot_nasdaq.cierre_por_noticias({'calendario': None, 'marcas': {}}, hoy), c13)
+                self.assertEqual(bot_nasdaq.cierre_por_noticias({'calendario': [], 'errores': {'calendario': 'HTTP 429'}, 'marcas': {}}, hoy), c13)
             for etapa in ('fase1', 'fase2', 'reto'):                                                   # en las fases no hay restricción
                 with patch.object(bot_nasdaq, 'ETAPA', etapa):
                     self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
-        with patch.object(bot_nasdaq, 'CUENTA', 'ftmo'), patch.object(bot_nasdaq, 'FTMO_TIPO', 'swing'), patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
-            self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
-        with patch.object(bot_nasdaq, 'CUENTA', 'tickmill'), patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
-            self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
+        with patch.object(bot_nasdaq, 'CUENTA', 'ftmo'), patch.object(bot_nasdaq, 'ETAPA', 'fondeada'):
+            with patch.object(bot_nasdaq, 'FTMO_TIPO', 'swing'):
+                self.assertIsNone(bot_nasdaq.cierre_por_noticias(fed, hoy))
+            with patch.object(bot_nasdaq, 'FTMO_TIPO', 'otro'):                                      # desconocido: falla cerrado
+                self.assertEqual(bot_nasdaq.cierre_por_noticias(fed, hoy), c13)
+
+    def test_minutas_tres_semanas_despues_de_cada_fed(self):
+        self.assertIn('2026-12-30', bot_nasdaq.MINUTAS)
+        self.assertIn('2027-02-17', bot_nasdaq.MINUTAS)
+        self.assertEqual(len(bot_nasdaq.MINUTAS), len(bot_nasdaq.FOMC))
+        self.assertTrue(all(dt.date.fromisoformat(d).weekday() == 2 for d in bot_nasdaq.MINUTAS))   # miércoles
+
+    def test_ventana_de_noticia_sin_ordenes(self):
+        c = bot_nasdaq.T('13:50')
+        self.assertFalse(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 30)))
+        self.assertTrue(bot_nasdaq.en_ventana_noticia(c, dt.time(13, 57, 45)))
+        self.assertTrue(bot_nasdaq.en_ventana_noticia(c, dt.time(14, 2, 0)))
+        self.assertFalse(bot_nasdaq.en_ventana_noticia(c, dt.time(14, 2, 15)))
+        self.assertFalse(bot_nasdaq.en_ventana_noticia(None, dt.time(14, 0)))
+        self.assertLess(bot_nasdaq.CIERRE_NOTICIAS, bot_nasdaq.VENTANA_NOTICIA[0])
 
     def test_modo_netting(self):
-        with patch.object(bot_nasdaq.mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_NETTING', 0, create=True):
-            self.assertTrue(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=0)))
+        with patch.object(bot_nasdaq.mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_HEDGING', 2, create=True):
+            self.assertTrue(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=0)))   # retail netting
+            self.assertTrue(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=1)))   # exchange (AUDIT_019 A4)
             self.assertFalse(bot_nasdaq.modo_netting(types.SimpleNamespace(margin_mode=2)))
-            self.assertFalse(bot_nasdaq.modo_netting(types.SimpleNamespace()))
+            self.assertFalse(bot_nasdaq.modo_netting(types.SimpleNamespace()))              # sin dato: no frena (la prueba avisa)
 
+    def test_vigia_no_relanza_si_el_dia_ya_cerro(self):
+        import tempfile, os, vigia
+        ahora = dt.datetime(2026, 12, 9, 13, 56, tzinfo=vigia.NY)
+        with tempfile.TemporaryDirectory() as d:
+            ruta = os.path.join(d, 'e.json')
+            self.assertFalse(vigia.dia_cerrado(ahora, ruta))                                 # sin archivo
+            with open(ruta, 'w', encoding='utf-8') as f:
+                json.dump({'dia': {'resumido': '2026-12-09'}}, f)
+            self.assertTrue(vigia.dia_cerrado(ahora, ruta))
+            with open(ruta, 'w', encoding='utf-8') as f:
+                json.dump({'dia': {'resumido': '2026-12-08'}}, f)
+            self.assertFalse(vigia.dia_cerrado(ahora, ruta))
 
 if __name__ == '__main__':
     unittest.main()

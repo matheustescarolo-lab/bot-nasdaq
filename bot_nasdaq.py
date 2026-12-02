@@ -25,8 +25,12 @@ SUF = '' if CUENTA == 'tickmill' else f'_{CUENTA}'
 MODO = (os.environ.get('BOT_MODO') or ('ftmo' if CUENTA == 'ftmo' else 'lucid')).lower()   # reglas que sigue: ftmo | lucid (independiente de la cuenta)
 BITACORA = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'bitacora_nasdaq{SUF}.csv')
 FTMO_INICIAL = float(os.environ.get('BOT_FTMO_INICIAL', '100000'))   # capital inicial de la cuenta FTMO
-FTMO_TIPO = os.environ.get('BOT_FTMO_TIPO', 'estandar').lower()   # estandar | swing (tipo de cuenta FTMO comprado)
-ETAPA = os.environ.get('BOT_FTMO_ETAPA', 'reto')   # reto (fase 1 y 2 simuladas en la misma cuenta) | fase1 | fase2 | fondeada
+# AUDIT_019 A4: espacios, mayúsculas, «estándar» o «standard» no deben apagar en silencio la regla de noticias
+FTMO_TIPO = {'standard': 'estandar', 'estándar': 'estandar'}.get(os.environ.get('BOT_FTMO_TIPO', 'estandar').strip().lower(),
+                                                                os.environ.get('BOT_FTMO_TIPO', 'estandar').strip().lower())   # estandar | swing
+ETAPA = os.environ.get('BOT_FTMO_ETAPA', 'reto').strip().lower()   # reto (fase 1 y 2 simuladas en la misma cuenta) | fase1 | fase2 | fondeada
+ETAPAS = ('reto', 'fase1', 'fase2', 'fondeada')
+TIPOS_FTMO = ('estandar', 'swing')
 ESCALA_FTMO = FTMO_INICIAL / 100000.0   # colchones de meta y tamaño de relleno proporcionales al capital (100K = 1.0: sin cambios)
 TOPE_FTMO = 2.0      # máximo 2× la base por estrategia en FTMO (8 años: −5–8% de profit, misma probabilidad de cobrar)
 FTMO_APALANCAMIENTO = float(os.environ.get('BOT_FTMO_APALANCAMIENTO', '15'))   # FTMO Swing: 1:15 en índices (Standard 1:50)
@@ -58,6 +62,8 @@ FERIADOS = {'2026-11-26', '2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15'
 # Fuente: federalreserve.gov, comunicado del 12-nov-2026 (calendario tentativo revisado de 2027; octubre 26-27 sin decisión,
 # noviembre reemplaza a diciembre). Revisar si la Fed mueve alguna fecha.
 FOMC = {'2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-11-17'}
+# Minutas de la Fed: 3 semanas después de cada decisión, a las 14:00 NY (respaldo si falla el calendario; AUDIT_019 A1)
+MINUTAS = {str(dt.date.fromisoformat(d) + dt.timedelta(days=21)) for d in FOMC}
 MEDIO_DIA = {'2026-11-27', '2026-12-24', '2027-11-26'}        # la bolsa cierra a las 13:00: el bot cierra todo a las 12:55
 FILL = [mt5.ORDER_FILLING_FOK, mt5.ORDER_FILLING_IOC, mt5.ORDER_FILLING_RETURN]
 DESFASE = None
@@ -69,22 +75,36 @@ def id_cuenta(login):
     return hashlib.sha256(f'mt5:{login}'.encode()).hexdigest()[:12]
 
 
+CIERRE_NOTICIAS = T('13:50')                                        # AUDIT_019 A3: 8 min antes de la ventana 13:58–14:02
+VENTANA_NOTICIA = (dt.time(13, 57, 45), dt.time(14, 2, 15))         # ±2 min de las 14:00 NY + 15 s de margen: no se manda ninguna orden
+
+
 def cierre_por_noticias(contexto, hoy):
     """FTMO Estándar, solo en la cuenta fondeada: prohibido abrir o cerrar operaciones (también por SL/TP) 2 min antes y
-    después de las noticias restringidas. Las de EE. UU. que caen en horario de bolsa son la decisión y las minutas de la Fed
-    (14:00 NY): ese día el bot cierra todo a las 13:55 y no opera más. Las demás (NFP, CPI, PIB, desempleo) son a las 8:30,
-    con el bot sin posiciones. Sin contexto, por prudencia, también cierra a las 13:55. Devuelve la hora de cierre o None."""
-    if CUENTA != 'ftmo' or ETAPA != 'fondeada' or FTMO_TIPO != 'estandar':
+    después de las noticias restringidas. La lista oficial de FTMO para US100.cash (FAQ «Can I trade during news releases?»):
+    Federal Funds Rate & Statement, FOMC Meeting Minutes (14:00 NY), Non-Farm Employment Change, Unemployment Rate & Wages,
+    Advance GDP q/q y CPI y/y (8:30 NY, con el bot sin posiciones). Así que solo la decisión y las minutas de la Fed caen en
+    horario de bolsa: ese día el bot cierra todo a las 13:50 y no opera más. Sin contexto o sin calendario, por prudencia,
+    también (AUDIT_019 A1). Un tipo de cuenta desconocido en la fondeada se trata como Estándar. Devuelve la hora o None."""
+    if CUENTA != 'ftmo' or ETAPA != 'fondeada' or FTMO_TIPO == 'swing':
         return None
-    m = (contexto or {}).get('marcas', {})
-    if not contexto or str(hoy) in FOMC or m.get('decision_fed') or m.get('minutas_fed'):
-        return T('13:55')
+    c = contexto or {}
+    m = c.get('marcas', {})
+    sin_calendario = c.get('calendario') is None or 'calendario' in (c.get('errores') or {})
+    if not c or sin_calendario or str(hoy) in FOMC or str(hoy) in MINUTAS or m.get('decision_fed') or m.get('minutas_fed'):
+        return CIERRE_NOTICIAS
     return None
+
+
+def en_ventana_noticia(c_noticias, hora):
+    """True si hoy hay noticia restringida y la hora cae en la ventana donde FTMO no permite ejecutar órdenes."""
+    return bool(c_noticias) and VENTANA_NOTICIA[0] <= hora < VENTANA_NOTICIA[1]
 
 
 def modo_netting(acc):
     """True si la cuenta compensa posiciones (netting): ORB y ruido en lados opuestos se anularían entre sí."""
-    return getattr(acc, 'margin_mode', None) == getattr(mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_NETTING', 'sin-netting')
+    mm = getattr(acc, 'margin_mode', None)        # AUDIT_019 A4: solo RETAIL_HEDGING (2) es hedging; NETTING (0) y EXCHANGE (1) compensan
+    return mm is not None and mm != getattr(mt5, 'ACCOUNT_MARGIN_MODE_RETAIL_HEDGING', 2)
 
 
 def ftmo_estado_es_de(f0, login, etapa):
@@ -1478,11 +1498,16 @@ def prueba():
     acc = mt5.account_info()
     print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else ('REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)' if CUENTA == 'ftmo' and 'ftmo' in (getattr(acc, 'server', '') or '').lower() else 'REAL (el bot no operaría)')}"
           f" · equity {acc.equity:,.2f} {acc.currency} · apalancamiento 1:{acc.leverage}")
-    print(('❌ Cuenta en modo NETTING: ORB y ruido se compensarían' + (' (en FTMO el bot NO opera así)' if CUENTA == 'ftmo' else ''))
-          if modo_netting(acc) else '✅ Cuenta en modo hedging (ORB y ruido van por separado)')
+    if getattr(acc, 'margin_mode', None) is None:
+        print('⚠️ MT5 no dijo el modo de la cuenta (margin_mode): no puedo confirmar que sea hedging')
+    else:
+        print(('❌ Cuenta en modo NETTING: ORB y ruido se compensarían' + (' (en FTMO el bot NO opera así)' if CUENTA == 'ftmo' else ''))
+              if modo_netting(acc) else '✅ Cuenta en modo hedging (ORB y ruido van por separado)')
     if CUENTA == 'ftmo':
-        print(f'✅ FTMO: etapa {ETAPA} · tipo {FTMO_TIPO} · capital inicial {FTMO_INICIAL:,.0f}'
-              + (' · en la fondeada cierra a las 13:55 los días de noticias de la Fed' if FTMO_TIPO == 'estandar' else ''))
+        ok_cfg = ETAPA in ETAPAS and FTMO_TIPO in TIPOS_FTMO
+        print(f"{'✅' if ok_cfg else '❌'} FTMO: etapa {ETAPA} · tipo {FTMO_TIPO} · capital inicial {FTMO_INICIAL:,.0f}"
+              + (f' · en la fondeada cierra a las {CIERRE_NOTICIAS:%H:%M} los días de noticias de la Fed' if FTMO_TIPO != 'swing' else '')
+              + ('' if ok_cfg else f' · ETAPA debe ser {"/".join(ETAPAS)} y TIPO {"/".join(TIPOS_FTMO)}'))
     sym = buscar_simbolo()
     if sym is None:
         print('❌ No encontré el Nasdaq-100 (USTEC).'); sys.exit(1)
@@ -1558,6 +1583,9 @@ def main():
             log('aviso', detalle=f'cuenta FTMO {cuenta_txt(acc.login)} marcada como real en MT5 (capital simulado de FTMO): opero')
         else:
             log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} NO es demo: este bot solo opera en demo'); sys.exit(1)
+    if CUENTA == 'ftmo' and (ETAPA not in ETAPAS or FTMO_TIPO not in TIPOS_FTMO):     # AUDIT_019 A4: falla cerrado
+        log('error', detalle=f'configuración FTMO desconocida (etapa «{ETAPA}», tipo «{FTMO_TIPO}»): no opero. Revisa FTMO_ETAPA y FTMO_TIPO')
+        sys.exit(1)
     if modo_netting(acc):
         if CUENTA == 'ftmo':
             log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} está en modo netting: ORB y ruido se compensarían. No opero; pide a FTMO una cuenta hedging')
@@ -1672,9 +1700,16 @@ def main():
     lotes_txt = (f'{lotes:g} lotes por estrategia (≈{n_mnq:g} MNQ)' if lotes == lotes_ruido
                  else f'ORB {lotes:g} lotes (≈{n_mnq:g} MNQ) · ruido {lotes_ruido:g} lotes (≈{n_ruido:g} MNQ)')
     tipo_cta = 'cuenta demo' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else f'cuenta {CUENTA.upper()}'
+    c_noticias = cierre_por_noticias(CONTEXTO, hoy)
+    if c_noticias and c_noticias < cierre:
+        cierre = c_noticias
+        if tramo == 'tarde':     # reintentos de cierre hasta las 14:10, sin mandar órdenes en la ventana 13:57:45–14:02:15 (AUDIT_019 A3)
+            hasta = T('14:10')
     log('inicio', detalle=f'tramo de la {tramo} · {sym} · {lotes_txt} · equity {acc.equity:,.2f} · '
                           f'{meta_txt} · '
                           f'{tipo_cta} · trabaja hasta las {hasta:%H:%M} NY')
+    if c_noticias and cierre == c_noticias:
+        log('filtro', detalle=f'FTMO Estándar fondeada: noticia restringida de la Fed a las 14:00 NY (o sin calendario): cierra todo a las {cierre:%H:%M} y no opera más hoy')
     try:
         r1 = caida_ayer(prev0)
         if r1 is not None and r1 < CAIDA_RUIDO:
@@ -1692,20 +1727,24 @@ def main():
                 log('aviso', detalle=f'contexto incompleto ({fuente}): {err}'[:300])
     else:
         log('aviso', detalle='SIN CONTEXTO del día (no llegó contexto/hoy.json): sin filtro de Fed por contexto ni gigantes')
-    c_noticias = cierre_por_noticias(CONTEXTO, hoy)
-    if c_noticias and c_noticias < cierre:
-        cierre = c_noticias
-        if tramo == 'tarde':
-            hasta = (dt.datetime.combine(hoy, cierre) + dt.timedelta(minutes=3)).time()
-        log('filtro', detalle='FTMO Estándar fondeada: noticia restringida de la Fed a las 14:00 NY (o sin contexto): cierra todo a las 13:55 y no opera más hoy')
     no_opera = str(hoy) in MEDIO_DIA
     if no_opera:
         log('filtro', detalle='medio día de bolsa (cierra 13:00): no opera; la simulación de 8 años no incluye medios días')
+    if leer_estado().get('dia', {}).get('resumido') == str(hoy):          # AUDIT_019 A2: el día ya se cerró y se resumió
+        log('aviso', detalle='el día ya se cerró y se publicó el resumen: no vuelvo a operar hoy')
+        if not plano(sym):
+            while en_ventana_noticia(c_noticias, ahora_ny().time()):
+                time.sleep(5)
+            if not cerrar_todo(sym, 'día ya cerrado: quedaban posiciones u órdenes', intentos=5):
+                log('error', detalle='NO PUDE CERRAR TODO (día ya cerrado): revisar MT5 a mano')
+        mt5.shutdown(); return
     cerrar_viejas(sym, hoy)
     errores = 0
     while True:
         ahora = ahora_ny()
         if ahora.time() >= cierre:
+            if en_ventana_noticia(c_noticias, ahora.time()):              # AUDIT_019 A3: ninguna orden en ±2 min de la noticia
+                time.sleep(2); continue
             ok = conectado() and cerrar_todo(sym, f'cierre del día ({cierre:%H:%M} NY)', intentos=5)
             if not ok and ahora_ny().time() < hasta:
                 time.sleep(2); continue                    # sigue intentando (y reconectando) hasta el fin del tramo
@@ -1716,7 +1755,8 @@ def main():
                 print('El resumen de hoy ya se publicó (otro tramo): no lo repito.')
             else:
                 resumen(sym, hoy)
-                e2 = leer_estado(); e2.setdefault('dia', {})['resumido'] = str(hoy); guardar_estado(e2)
+                e2 = leer_estado(); e2.setdefault('dia', {})['resumido'] = str(hoy)
+                e2['dia']['cerrado'] = True; guardar_estado(e2)              # AUDIT_019 A2: un relanzamiento no reabre el día
             break
         if ahora.time() >= hasta:
             guardar_estado(est)

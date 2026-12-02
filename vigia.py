@@ -107,6 +107,16 @@ def tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas_ftmo=(), minutos=20
     return False
 
 
+def dia_cerrado(ahora, ruta='estado_nasdaq_ftmo.json'):
+    """True si el bot FTMO ya cerró y resumió el día (p. ej. el cierre de las 13:50 por noticias de la Fed): no se relanza.
+    AUDIT_019 A2."""
+    try:
+        with open(ruta, encoding='utf-8') as f:
+            return (json.load(f).get('dia') or {}).get('resumido') == str(ahora.date())
+    except Exception:
+        return False
+
+
 def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):
     corridas = json.loads(gh('api', f'repos/{REPO}/actions/workflows/{FLUJO_FTMO}/runs?per_page=30'))['workflow_runs']
     viejas = cola_vieja(ahora, corridas, medios)
@@ -120,6 +130,8 @@ def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):
         print('::warning::FTMO: corrida en espera hace 15+ min (VM apagada o runner caído); avisé en el issue')
         return
     lanzar, motivo = decidir(ahora, corridas, feriados, medios)
+    if lanzar and dia_cerrado(ahora):
+        lanzar, motivo = False, 'el bot FTMO ya cerró y resumió el día (cierre por noticias o fin de día): no relanzo'
     if lanzar and tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas):
         lanzar, motivo = False, 'el tramo normal de Tickmill acaba de arrancar y va a lanzar el FTMO: espero'
     print(('FTMO RELANZO: ' if lanzar else 'FTMO no hago nada: ') + motivo)
