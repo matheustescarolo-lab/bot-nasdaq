@@ -1,36 +1,57 @@
 {
- "fecha": "2026-12-01",
- "generado_ny": "2026-12-01 12:50",
+ "fecha": "2026-12-02",
+ "generado_ny": "2026-12-02 09:45",
  "errores": {},
- "calendario": [
-  {
-   "hora_mx": "09:00",
-   "evento": "ISM Manufacturing PMI",
-   "impacto": "Medium",
-   "estimado": "55.0",
-   "anterior": "55.5"
-  },
-  {
-   "hora_mx": "09:00",
-   "evento": "JOLTS Job Openings",
-   "impacto": "Medium",
-   "estimado": "7.44M",
-   "anterior": "7.52M"
-  }
- ],
+ "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
-  "Meta is testing whether AI agents can sell hardware",
-  "Chuck Schumer elected Senate majority leader over Chris Van Hollen",
-  "Amazon releases open-weight AI model as potential China crackdown looms",
-  "Job openings rose in October to highest level in more than two years",
-  "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
-  "FAA head links 'bad' router installation, faulty cable to nationwide flight halt last month",
-  "Black Friday and Cyber Monday spending stays strong despite inflation"
+  "Nvidia counsel Teter sits for Capitol Hill grilling as lawmakers probe Huang spy scandal",
+  "Private companies added 76,000 jobs in November, close to expectations",
+  "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
+  "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+  "Macy's posts sixth straight quarter of comparable sales growth",
+  "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
+  "Buffett warned the stock market was turning into a 'casino' in his final interviews",
+  "Warren Buffett: 3 investing lessons I learned from covering the 'Oracle of Omaha' "
  ],
  "trump": [
+  {
+   "hora": "Wed, 02 Dec 2026 04:51:07 +0000",
+   "texto": "Because of Tariffs, more money is flowing into the U.S.A. than at any time in history. Factories , Industrial Plants, and Businesses are opening up at record numbers and speed because these foreign companies and countries don’t want to pay the Tariffs that I imposed on them. They are instead spending TRILLIONS OF DOLLARS in our Country in order to make their product here so that they don’t have to",
+   "enlace": "https://www.trumpstruth.org/statuses/43792",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 01 Dec 2026 23:17:07 +0000",
+   "texto": "Congratulations to both Republicans and Democrats for your Great Wisdom in passing the very Bipartisan American Affordability and Jobs Act of 2026. “Permitting Reform” is a Big Deal, and so good for our Country. Investment will pour in and, literally, millions of High Level Jobs will be created. Many are saying that this is the Most Significant Bipartisan Victory in decades! President DONALD J. TR",
+   "enlace": "https://www.trumpstruth.org/statuses/43791",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 01 Dec 2026 21:12:25 +0000",
+   "texto": "We support Iraqi Prime Minister Ali al-Zaidi’s efforts to assert state authority throughout Iraq, stop the smuggling of Iraqi oil, end corruption, and bring all weapons under the exclusive control of the state. We support Prime Minister al-Zaidi’s efforts to build a united, prosperous, and strong Iraq that makes its own political decisions. The Prime Minister is working hard to, MAKE IRAQ GREAT AG",
+   "enlace": "https://www.trumpstruth.org/statuses/43790",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 01 Dec 2026 18:09:32 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43787",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 01 Dec 2026 18:09:14 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43788",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 01 Dec 2026 18:08:39 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43789",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 30 Nov 2026 21:47:59 +0000",
    "texto": "View image",
@@ -114,76 +135,44 @@
    "texto": "Shannon Bream is having a show on what she calls Artificial Intelligence (AI) — She says, “Artificial,” over and over again. Can someone please explain to her that it’s Super Intelligence, not Artificial Intelligence, and our Great Chairman of the SEC, Paul Atkins, will soon be making that term mandatory. Like me, he likes ACCURACY in language! Thank you for your attention to this matter. Presiden",
    "enlace": "https://www.trumpstruth.org/statuses/43771",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 19:02:41 +0000",
-   "texto": "FoxNews and The Wall Street Journal never use Super Intelligence (SI). They go out of their way to use Artificial Intelligence (AI), but that’s OK, because Super Intelligence will always win out over Artificial Intelligence. It is a far more accurate name — It’s SUPER, not Artificial! President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43772",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 16:10:57 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43770",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:23:18 +0000",
-   "texto": "Trash Island has been completely destroyed by the Storm! It is totally WIPED OUT, including the already eroding seawalls, which have collapsed along the Potomac, and the road, which has largely followed this wall — Almost everything is submerged and obliterated by the tides. God must have been watching the problems we’ve been having with a judge who did everything politically possible to stop a Gr",
-   "enlace": "https://www.trumpstruth.org/statuses/43769",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:22:34 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43763",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:22:19 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43764",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 28 Nov 2026 14:22:08 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43765",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27467.25,
-  "cierre_anterior": 27100.5,
-  "cambio": 0.013532960646482461
+  "precio": 27338.0,
+  "cierre_anterior": 27563.25,
+  "cambio": -0.00817211323047895
  },
  "sp_futuro": {
-  "precio": 7410.5,
-  "cierre_anterior": 7351.0,
-  "cambio": 0.008094136852129008
+  "precio": 7396.75,
+  "cierre_anterior": 7415.25,
+  "cambio": -0.002494858568490632
  },
  "vix": {
-  "precio": 19.74,
-  "cierre_anterior": 21.959999084472656,
-  "cambio": -0.10109285869881302
+  "precio": 19.47,
+  "cierre_anterior": 19.260000228881836,
+  "cambio": 0.010903414777911236
  },
  "vix9d": {
-  "precio": 20.03,
-  "cierre_anterior": 22.889999389648438,
-  "cambio": -0.12494536766749831
+  "precio": 19.41,
+  "cierre_anterior": 19.40999984741211,
+  "cambio": 7.861302941947201e-09
  },
  "dealers": {
-  "fecha": "2026-11-30",
-  "dix": 0.4506,
-  "dix_pct": 0.46,
-  "gex": 3.67,
-  "gex_pct": 0.26
+  "fecha": "2026-12-01",
+  "dix": 0.4662,
+  "dix_pct": 0.72,
+  "gex": 4.17,
+  "gex_pct": 0.3
  },
  "fondos": {
   "reporte": "2026-11-24",
   "neto_apalancados": -0.0105,
   "cambio_semana": 0.0292,
   "lectura": "aumentaron fuerte"
+ },
+ "reportes_filas": {
+  "2026-12-01": 24,
+  "2026-12-02": 41
  },
  "marcas": {
   "decision_fed": false,
@@ -194,12 +183,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.013532960646482461,
-  "vix": 19.74,
-  "vix9d_vix": 1.042,
-  "dix_pct": 0.46,
-  "gex_pct": 0.26,
+  "gap_nasdaq_futuro": -0.00817211323047895,
+  "vix": 19.47,
+  "vix9d_vix": 1.008,
+  "dix_pct": 0.72,
+  "gex_pct": 0.3,
   "fondos_semana": "aumentaron fuerte",
-  "trump_posts_de_mercado": 2
+  "trump_posts_de_mercado": 5
  }
 }
