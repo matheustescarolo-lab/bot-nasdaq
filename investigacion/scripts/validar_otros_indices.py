@@ -9,7 +9,7 @@ px = np.array([arr[k].o[0] for k in K]); yrs = f.year.values
 t = lambda x: x.mean()/x.std(ddof=1)*np.sqrt(len(x))
 for nom, x in (('ORB', o), ('Ruido', r), ('ORB + ruido', o + r), ('desnudo (sin reglas de ejecución)', o0 + r0)):
     b = x/px*1e4
-    print(f"{nom:34} ${x.mean():6.1f}/día (t {t(x):+.1f}; bps t {t(b):+.1f}) · Sharpe {sh(x):.2f} · 2019–22 ${x[h1].mean():5.1f} · 2023–26 ${x[h2].mean():5.1f}")
+    print(f"{nom:34} ${x.mean():6.1f}/día (t {t(x):+.1f}; bps t {t(b):+.1f}) · Sharpe {sh(x):.2f} · 1.ª mitad ${x[h1].mean():5.1f} · 2.ª mitad ${x[h2].mean():5.1f}")
 tot = o + r
-print('por año:', ' · '.join(f"{y}: {tot[yrs == y].mean():+.0f}" for y in range(2019, 2027)), '| años positivos', sum(tot[yrs == y].mean() > 0 for y in range(2019, 2027)), 'de 8')
-pd.Series(tot, index=f).to_pickle('val_serie.pkl')
+print('por año:', ' · '.join(f"{y}: {tot[yrs == y].mean():+.0f}" for y in sorted(set(yrs))), '| años positivos', sum(tot[yrs == y].mean() > 0 for y in sorted(set(yrs))), 'de 8')
+pd.DataFrame(dict(o=o, r=r), index=f).to_pickle('val_serie.pkl')
