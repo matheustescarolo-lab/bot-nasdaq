@@ -1092,6 +1092,7 @@ class TestBotLogica(unittest.TestCase):
     def test_audit014_vigia_canceladas_no_cuentan_y_vm_prendida(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import vigia
+        _p = patch.object(vigia, 'dia_cerrado', return_value=False); _p.start(); self.addCleanup(_p.stop)   # no depender del estado real del repo
         c = lambda i, st, ini: dict(id=i, status=st, conclusion=None, created_at=ini, updated_at=ini, display_title='Bot FTMO')
         diez = dt.datetime(2026, 11, 25, 10, 5, tzinfo=vigia.NY)
         # A6 (2): mañana en curso + tarde en cola por concurrencia hace 20 min → la VM está prendida, no hay aviso
@@ -1152,6 +1153,7 @@ class TestBotLogica(unittest.TestCase):
     def test_vigia_relanza_ftmo_si_muere_tras_ser_lanzado_por_tickmill(self):
         # AUDIT_017 A2: Tickmill 9:45, lanzó el FTMO 9:46 y el FTMO murió 9:52 → a las 10:00 el vigía NO debe esperar
         import vigia
+        _p = patch.object(vigia, 'dia_cerrado', return_value=False); _p.start(); self.addCleanup(_p.stop)   # no depender del estado real del repo
         ahora = dt.datetime(2026, 12, 2, 10, 0, tzinfo=vigia.NY)
         tk = lambda st, t, titulo: dict(status=st, conclusion=None, created_at=t, updated_at=t, display_title=titulo)
         tickmill = [tk('in_progress', '2026-12-02T14:45:00Z', 'Bot Nasdaq (demo)')]

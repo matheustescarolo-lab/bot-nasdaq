@@ -1,6 +1,8 @@
 # HANDOFF para Neon — AUDIT_020 ronda 1: correcciones a A1–A4 (modo rescate y ventana de noticia)
 
-Rama `neon-loop-4`. Audita `git diff b776054..HEAD -- '*.py' .github/ auditoria/` (y, si hace falta contexto, `a5d5be2..HEAD`). Pruebas: 88 OK.
+Rama `neon-loop-4` (con `main` unido el 2-dic). Audita la rama contra `main`: son AUDIT_019 ronda 1 + modo rescate + AUDIT_020 ronda 1. Pruebas: 88 OK.
+
+Nota 2-dic: las pruebas del vigía que llaman `vigilar_ftmo()` ahora fijan `dia_cerrado()` = False, para no depender de `estado_nasdaq_ftmo.json` real del repo (que hoy ya tiene `resumido`).
 
 ## Correcciones
 | ID | Qué cambió |
