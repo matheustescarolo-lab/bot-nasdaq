@@ -496,6 +496,16 @@ class TestBotLogica(unittest.TestCase):
             with patch.object(bot_nasdaq, 'ahora_ny', return_value=dt.datetime(2026, 12, 9, 14, 2, 20)):
                 self.assertTrue(bot_nasdaq.cerrar_todo('US100.cash', 'cierre', intentos=5))
         self.assertEqual(len(llamadas), len(bot_nasdaq.MAGIC))
+        # AUDIT_021 A2: el reloj cruza 13:57:30 entre intentos → se detiene sin mandar más
+        llamadas.clear()
+        horas = iter([dt.datetime(2026, 12, 9, 13, 57, 29), dt.datetime(2026, 12, 9, 13, 57, 29),
+                      dt.datetime(2026, 12, 9, 13, 57, 31)] + [dt.datetime(2026, 12, 9, 13, 57, 31)]*20)
+        with patch.object(bot_nasdaq, 'NOTICIA_HOY', bot_nasdaq.T('13:50')), \
+                patch.object(bot_nasdaq, 'cerrar', side_effect=lambda *a, **k: llamadas.append(a) or False), \
+                patch.object(bot_nasdaq, 'ahora_ny', side_effect=lambda: next(horas)), \
+                patch.object(bot_nasdaq, 'log_cada'), patch.object(bot_nasdaq.time, 'sleep'):
+            self.assertFalse(bot_nasdaq.cerrar_todo('US100.cash', 'cierre', intentos=5))
+        self.assertEqual(len(llamadas), 2)                                   # solo el primer intento, antes de 13:57:30
 
     def test_reto_agotado_al_2_por_ciento_arranca_uno_nuevo(self):
         bot_nasdaq.FTMO_INICIAL = 100000.0

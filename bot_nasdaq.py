@@ -1191,6 +1191,8 @@ def anotar_salidas(sym, hoy, est):
 
 def cerrar_viejas(sym, hoy):
     for clave in MAGIC:
+        while en_ventana_noticia(NOTICIA_HOY, ahora_ny().time()):     # AUDIT_021 A1: también entre ORB y ruido
+            time.sleep(5)
         _, ps = posicion(sym, clave)
         if any(a_ny(p.time).date() < hoy for p in ps):
             cerrar(sym, clave, 'quedó abierta de un día anterior')
@@ -1749,7 +1751,7 @@ def main():
     c_noticias = NOTICIA_HOY = cierre_por_noticias(CONTEXTO, hoy)
     if c_noticias and c_noticias < cierre:
         cierre = c_noticias
-        if tramo == 'tarde':     # reintentos de cierre hasta las 14:10, sin mandar órdenes en la ventana 13:57:45–14:02:15 (AUDIT_019 A3)
+        if tramo == 'tarde':     # reintentos de cierre hasta las 14:10, sin mandar órdenes en la ventana 13:57:30–14:02:15 (AUDIT_019 A3)
             hasta = T('14:10')
     log('inicio', detalle=f'tramo de la {tramo} · {sym} · {lotes_txt} · equity {acc.equity:,.2f} · '
                           f'{meta_txt} · '
@@ -1813,6 +1815,9 @@ def main():
         try:
             if not conectado():
                 raise RuntimeError(f'sin conexión con MT5 ({mt5.last_error()})')
+            ahora = ahora_ny()                         # AUDIT_021 A1: conectado() puede tardar minutos; la hora vieja no sirve
+            if ahora.time() >= cierre or en_ventana_noticia(c_noticias, ahora.time()):
+                continue                               # la vuelta siguiente cierra (fuera de la ventana) o espera
             acc_now = mt5.account_info()
             if acc_now is None:
                 raise RuntimeError(f'account_info devolvió None ({mt5.last_error()})')
