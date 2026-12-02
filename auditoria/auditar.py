@@ -46,7 +46,7 @@ def pedir(url, cuerpo=None, intentos=4):
 def generar(llave, modelo, prompt):
     """Pide la auditoría en modo streaming (SSE): la conexión no se queda muda 10+ min esperando la respuesta completa."""
     cuerpo = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'temperature': 0.2}}
-    for k in range(3):
+    for k in range(5):                                   # 503 «alta demanda» suele durar minutos: 5 intentos con espera creciente
         req = urllib.request.Request(f'{API}/{modelo}:streamGenerateContent?alt=sse&key={llave}',
                                      data=json.dumps(cuerpo).encode(), headers={'Content-Type': 'application/json'})
         texto, t0, aviso = [], time.time(), 0
@@ -68,12 +68,14 @@ def generar(llave, modelo, prompt):
             detalle = e.read().decode(errors='replace')[:500]
             if e.code == 429 and 'exceeded your current quota' in detalle.lower():
                 raise SinCuota(detalle)
-            if e.code in (429, 500, 503) and k < 2:
-                print(f'Gemini respondió {e.code}; reintento en {60 * (k + 1)} s', flush=True)
-                time.sleep(60 * (k + 1)); continue
+            if e.code in (429, 500, 503) and k < 4:
+                print(f'Gemini respondió {e.code}; reintento en {90 * (k + 1)} s', flush=True)
+                time.sleep(90 * (k + 1)); continue
+            if e.code in (429, 500, 503):
+                raise SinCuota(f'{e.code} tras 5 intentos: {detalle}')   # saturado: probar el siguiente modelo en vez de fallar
             raise SystemExit(f'Error de la API de Gemini {e.code}: {detalle}')
         except (TimeoutError, OSError) as e:
-            print(f'::warning::{modelo} no respondió ({e}); {"reintento" if k < 2 else "paso al siguiente"}', flush=True)
+            print(f'::warning::{modelo} no respondió ({e}); {"reintento" if k < 4 else "paso al siguiente"}', flush=True)
     raise SinCuota('sin respuesta')
 
 
