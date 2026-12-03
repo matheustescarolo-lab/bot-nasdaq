@@ -112,3 +112,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-03 17:51:55,contexto,,,,,09:00 ISM Services PMI · reportaron ayer: [] · hoy: [] / [] · VIX 18.25
 2026-12-03 17:51:55,protege,Zona de ruido,compra,6.0,27701.88,escalera: asegura +300 USD (+50 pts) · llegó a ir +600 USD (+100.0 pts) · stop de 27375.66 a 27701.88
 2026-12-03 17:57:07,salida,Zona de ruido,venta,6.0,27698.48,la cerró el servidor por stop · resultado +279.60 USD · deal 192798865
+2026-12-03 20:55:01,salida,Rango 30 min,venta,6.0,27566.48,cierre del día (15:55 NY) · entró a 27489.98 · resultado aprox. +459.00 USD · posición 206444333
+2026-12-03 20:55:01,resumen,,,,,"📊 Update del bot Nasdaq FTMO — 03-12-2026 | 💰 Cuenta: $99,739.60 | • Rango 30 min: 1 operación(es) · +457.50 USD | • Zona de ruido: 1 operación(es) · +279.60 USD | 🧮 Total del día: +737.10 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 2 · lleva -260 de +10,000 · margen mañana $5,000 | ✅ Sin errores"
