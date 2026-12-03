@@ -150,3 +150,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-03 14:48:06,tamaño,,,,,volatilidad 14 días 2.51% vs normal 1.46% → peso 0.58 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
 2026-12-03 14:48:06,inicio,,,,,"tramo de la mañana · USTEC · 6 lotes por estrategia (≈3 MNQ) · equity 49,101.92 · FTMO fase 1 · meta del día +9,439 · freno en equity 44,502 · cuenta demo · trabaja hasta las 12:50 NY"
 2026-12-03 14:48:06,contexto,,,,,09:00 ISM Services PMI · reportaron ayer: [] · hoy: [] / [] · VIX 20.15
+2026-12-03 15:00:07,pendiente,Rango 30 min,compra,6.0,27484.02,"compra si rompe arriba del rango de 30 min (27,253.03–27,484.01) · stop 27,253.03 · orden 390674851"
+2026-12-03 15:00:08,pendiente,Rango 30 min,venta,6.0,27253.02,"venta si rompe abajo del rango de 30 min (27,253.03–27,484.01) · stop 27,484.01 · orden 390674874"
