@@ -3,8 +3,8 @@
   "fase": 1,
   "inicio": "2026-12-02",
   "base": 100000.0,
-  "cierre_prev": 99002.5,
-  "dias": 1,
+  "cierre_prev": 99739.6,
+  "dias": 2,
   "listo": false,
   "login": "d68984454eef",
   "etapa": "fase1"
@@ -18,6 +18,8 @@
   "meta": 11047.5,
   "piso": 94002.5,
   "obj": 110000.0,
-  "salidas_srv": []
+  "salidas_srv": [
+   192798865
+  ]
  }
 }
