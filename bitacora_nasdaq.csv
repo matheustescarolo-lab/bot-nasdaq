@@ -152,3 +152,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-03 14:48:06,contexto,,,,,09:00 ISM Services PMI · reportaron ayer: [] · hoy: [] / [] · VIX 20.15
 2026-12-03 15:00:07,pendiente,Rango 30 min,compra,6.0,27484.02,"compra si rompe arriba del rango de 30 min (27,253.03–27,484.01) · stop 27,253.03 · orden 390674851"
 2026-12-03 15:00:08,pendiente,Rango 30 min,venta,6.0,27253.02,"venta si rompe abajo del rango de 30 min (27,253.03–27,484.01) · stop 27,484.01 · orden 390674874"
+2026-12-03 15:18:52,cancela,Rango 30 min,venta,6.0,27253.02,orden pendiente cancelada: se llenó la del otro lado
+2026-12-03 15:18:52,entrada,Rango 30 min,compra,6.0,27484.02,"se llenó la orden pendiente del rango de 30 min (27,253.03–27,484.01) · deslizamiento +0.01 pts · stop 27,253.03 · posición 390674851"
