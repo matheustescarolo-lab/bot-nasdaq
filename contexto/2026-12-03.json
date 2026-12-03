@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-03",
- "generado_ny": "2026-12-03 09:45",
+ "generado_ny": "2026-12-03 12:50",
  "errores": {},
  "calendario": [
   {
@@ -16,15 +16,21 @@
  "reportes_hoy": [],
  "titulares": [
   "Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attack the U.S. ",
-  "Bitcoin plunges 13% as quantum security worries grow",
+  "Tesla and SpaceX aiming to announce merger by Christmas, sources tell CNBC",
   "Tech companies give markets a scare about encryption. What investors need to know",
-  "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
-  "Major crypto political donors lend Trump Media $450 million to help repay debt",
-  "Toyota expects record RAV4 U.S. sales in 2027 after tough transition year",
-  "Apple was one of Warren Buffett's best investments. Here's what made it special",
-  "Gold jumps 2% as bitcoin slides on latest encryption panic "
+  "Inside Wealth: Billionaire family offices bet on robotics startups outside the U.S.",
+  "AI shopping agents surge in popularity, but Black Friday sales were largely a dud",
+  "Bitcoin drops 10% as quantum security worries grow",
+  "Buffett's best advice for most individual investors",
+  "What will happen to Warren Buffett’s $158 billion fortune?"
  ],
  "trump": [
+  {
+   "hora": "Thu, 03 Dec 2026 16:23:58 +0000",
+   "texto": "Elizabeth “Pocahontas” Warren, who spent her life defrauding Educational Institutions and the Federal Government by saying that she was of Indian Heritage (A NOW PROVEN LIE!), and getting Education and Jobs that she was in no way entitled to have, is really “grilling” Jensen Huang at a Senate Banking Committee Hearing. Between her and Richard “Da Nang Dick” Blumenthal, who spent his entire politic",
+   "enlace": "https://www.trumpstruth.org/statuses/43799",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Thu, 03 Dec 2026 13:08:43 +0000",
    "texto": "The statement made by the Fake News Washington Post that I am looking to replace Pete Hegseth is FALSE AND COMPLETELY WITHOUT MERIT. They never even asked me for a comment! I agree that Pete is a “Bad Ass,” but actually, for the position of Secretary of War, that is exactly what I want. Pete is smart (A great student at Princeton &amp; Harvard!), tough, and truly loves the USA. We won the war in V",
@@ -138,33 +144,27 @@
    "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117702462673152629    View image   Quoted  Donald J. Trump       View video",
    "enlace": "https://www.trumpstruth.org/statuses/43779",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 30 Nov 2026 00:04:10 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43780",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27397.5,
+  "precio": 27721.0,
   "cierre_anterior": 27415.0,
-  "cambio": -0.0006383366770016385
+  "cambio": 0.011161772752142918
  },
  "sp_futuro": {
-  "precio": 7365.25,
+  "precio": 7419.25,
   "cierre_anterior": 7414.75,
-  "cambio": -0.006675882531440691
+  "cambio": 0.0006068984119491638
  },
  "vix": {
-  "precio": 20.15,
+  "precio": 18.25,
   "cierre_anterior": 18.3799991607666,
-  "cambio": 0.09630037649901468
+  "cambio": -0.007072859994688874
  },
  "vix9d": {
-  "precio": 17.76,
+  "precio": 18.01,
   "cierre_anterior": 17.760000228881836,
-  "cambio": -1.2887490519197797e-08
+  "cambio": 0.014076563507674278
  },
  "dealers": {
   "fecha": "2026-12-02",
@@ -192,8 +192,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.0006383366770016385,
-  "vix": 20.15,
+  "gap_nasdaq_futuro": 0.011161772752142918,
+  "vix": 18.25,
   "vix9d_vix": 0.966,
   "dix_pct": 0.54,
   "gex_pct": 0.26,
