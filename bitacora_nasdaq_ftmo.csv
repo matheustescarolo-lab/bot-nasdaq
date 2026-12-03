@@ -111,3 +111,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-03 17:51:55,inicio,,,,,"tramo de la tarde · US100.cash · 6 lotes por estrategia (≈3 MNQ) · equity 100,809.70 · FTMO fase 1 · meta del día +11,048 · freno en equity 94,402 · cuenta FTMO · trabaja hasta las 15:58 NY"
 2026-12-03 17:51:55,contexto,,,,,09:00 ISM Services PMI · reportaron ayer: [] · hoy: [] / [] · VIX 18.25
 2026-12-03 17:51:55,protege,Zona de ruido,compra,6.0,27701.88,escalera: asegura +300 USD (+50 pts) · llegó a ir +600 USD (+100.0 pts) · stop de 27375.66 a 27701.88
+2026-12-03 17:57:07,salida,Zona de ruido,venta,6.0,27698.48,la cerró el servidor por stop · resultado +279.60 USD · deal 192798865
