@@ -126,3 +126,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-04 15:08:52,protege,Rango 30 min,venta,8.0,26942.03,break even · llegó a ir +663 USD (+82.8 pts) · stop de 27267.23 a 26942.03
 2026-12-04 15:10:44,salida,Rango 30 min,compra,8.0,26941.38,la cerró el servidor por stop · resultado +5.20 USD · deal 193153410
 2026-12-04 15:30:08,entrada,Zona de ruido,venta,8.0,26896.93,"cerró fuera de la zona de ruido · chequeo 10:30 NY: cierre 26,908.23 · zona 26,931.04–27,821.83 · VWAP 27,021.18 · stop 27,165.89 · deslizamiento -0.00 pts · vs cierre del chequeo 26,908.23: +11.30 pts · orden 206919652"
+2026-12-04 16:00:02,salida,Zona de ruido,compra,8.0,26903.18,"salió de la zona · chequeo 11:00 NY: cierre 26,906.23 · zona 26,882.36–27,871.36 · VWAP 26,992.30 · entró a 26895.73 · resultado aprox. -59.60 USD · posición 206919652"
