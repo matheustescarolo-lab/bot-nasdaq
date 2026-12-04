@@ -171,3 +171,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-04 14:47:57,contexto,,,,,"07:30 Average Hourly Earnings m/m, 07:30 Non-Farm Employment Change, 07:30 Unemployment Rate, 09:00 Prelim UoM Consumer Sentiment, 09:00 Prelim UoM Inflation Expectations · reportaron ayer: [] · hoy: [] / [] · VIX 19.92"
 2026-12-04 15:00:09,pendiente,Rango 30 min,compra,8.0,27266.78,"compra si rompe arriba del rango de 30 min (26,949.65–27,266.77) · stop 26,949.65 · orden 392132426"
 2026-12-04 15:00:09,pendiente,Rango 30 min,venta,8.0,26949.64,"venta si rompe abajo del rango de 30 min (26,949.65–27,266.77) · stop 27,266.77 · orden 392132430"
+2026-12-04 15:05:07,cancela,Rango 30 min,compra,8.0,27266.78,orden pendiente cancelada: se llenó la del otro lado
+2026-12-04 15:05:07,entrada,Rango 30 min,venta,8.0,26949.64,"se llenó la orden pendiente del rango de 30 min (26,949.65–27,266.77) · deslizamiento +0.01 pts · stop 27,266.77 · posición 392132430"
