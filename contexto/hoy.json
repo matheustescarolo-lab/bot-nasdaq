@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-04",
- "generado_ny": "2026-12-04 09:45",
+ "generado_ny": "2026-12-04 12:50",
  "errores": {},
  "calendario": [
   {
@@ -47,14 +47,14 @@
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Jobs market hits the brakes with 6,000 drop in November, clouding the picture for the Fed",
+  "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
   "Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings",
   "Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever",
+  "'Pretty foolish': Elon Musk's 2026 election donations topped $500 million, FEC filings reveal",
   "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is ‘too cozy’ with China",
-  "Bitcoin sell-off tests Trump Media’s new $200 million loan",
-  "The cyber industry’s 'open secret': AI attacks are overwhelming the firms meant to stop them",
-  "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
-  "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth"
+  "How cryptography guards what matters most: Visualization",
+  "John Bolton, former Trump advisor, set for sentencing for retaining defense info",
+  "CNBC’s Official Formula 1 Team Valuations 2026: Ferrari leads the pack at $10 billion, average team worth $5.4 billion"
  ],
  "trump": [
   {
@@ -179,24 +179,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27272.25,
+  "precio": 26945.0,
   "cierre_anterior": 27656.5,
-  "cambio": -0.013893659718330231
+  "cambio": -0.025726321118001216
  },
  "sp_futuro": {
-  "precio": 7375.75,
+  "precio": 7310.0,
   "cierre_anterior": 7415.5,
-  "cambio": -0.00536039376980646
+  "cambio": -0.01422695704942345
  },
  "vix": {
-  "precio": 19.92,
+  "precio": 20.44,
   "cierre_anterior": 18.459999084472656,
-  "cambio": 0.07908997767802717
+  "cambio": 0.1072589931595822
  },
  "vix9d": {
-  "precio": 17.99,
+  "precio": 20.66,
   "cierre_anterior": 17.989999771118164,
-  "cambio": 1.2722725761804554e-08
+  "cambio": 0.1484158011590615
  },
  "dealers": {
   "fecha": "2026-12-03",
@@ -213,7 +213,7 @@
  },
  "reportes_filas": {
   "2026-12-03": 45,
-  "2026-12-04": 11
+  "2026-12-04": 9
  },
  "marcas": {
   "decision_fed": false,
@@ -224,8 +224,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.013893659718330231,
-  "vix": 19.92,
+  "gap_nasdaq_futuro": -0.025726321118001216,
+  "vix": 20.44,
   "vix9d_vix": 0.975,
   "dix_pct": 0.54,
   "gex_pct": 0.19,
