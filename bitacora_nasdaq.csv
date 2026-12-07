@@ -189,3 +189,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-07 14:47:52,filtro,,,,,ayer el Nasdaq cerró -2.60%: hoy no opera la zona de ruido ni el rango de 30 min
 2026-12-07 14:47:52,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 22.49
 2026-12-07 17:50:05,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-07 17:53:56,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-07 17:53:56,tamaño,,,,,volatilidad 14 días 2.52% vs normal 1.46% → peso 0.58 · hoy: rango 30 min 3 MNQ (6 lotes) · zona de ruido 3 MNQ (6 lotes)
+2026-12-07 17:53:56,inicio,,,,,"tramo de la tarde · USTEC · 6 lotes por estrategia (≈3 MNQ) · equity 49,672.62 · FTMO fase 1 · meta del día +8,868 · freno en equity 45,073 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-07 17:53:56,filtro,,,,,ayer el Nasdaq cerró -2.60%: hoy no opera la zona de ruido ni el rango de 30 min
+2026-12-07 17:53:56,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 24.37
