@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-07",
- "generado_ny": "2026-12-07 09:45",
+ "generado_ny": "2026-12-07 12:50",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
@@ -8,12 +8,12 @@
  "titulares": [
   "SpaceX and Tesla terminate merger talks after valuation clash",
   "Stock trading is moving toward 24/7. Here are the risks for retail investors",
+  "Eli Lilly unveils early data for monthly obesity drug, targets quarterly dosing for multiple treatments",
+  "Uncle Nearest whiskey founders charged in $250M fraud",
   "Mercedes staff agree to work more without extra pay to keep German factories open",
   "New York Times to acquire film review platform Letterboxd",
   "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial",
-  "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
-  "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT says",
-  "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round"
+  "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers"
  ],
  "trump": [
   {
@@ -138,24 +138,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26555.0,
+  "precio": 26407.5,
   "cierre_anterior": 26937.75,
-  "cambio": -0.01420868483819171
+  "cambio": -0.019684272071720965
  },
  "sp_futuro": {
-  "precio": 7268.75,
+  "precio": 7216.75,
   "cierre_anterior": 7305.0,
-  "cambio": -0.0049623545516769285
+  "cambio": -0.012080766598220438
  },
  "vix": {
-  "precio": 22.49,
+  "precio": 24.37,
   "cierre_anterior": 21.670000076293945,
-  "cambio": 0.03784032860263342
+  "cambio": 0.1245962120073889
  },
  "vix9d": {
-  "precio": 22.55,
+  "precio": 27.05,
   "cierre_anterior": 22.549999237060547,
-  "cambio": 3.3833236434688274e-08
+  "cambio": 0.1995565816048357
  },
  "dealers": {
   "fecha": "2026-12-04",
@@ -171,7 +171,7 @@
   "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-04": 7,
+  "2026-12-04": 6,
   "2026-12-07": 11
  },
  "marcas": {
@@ -183,8 +183,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.01420868483819171,
-  "vix": 22.49,
+  "gap_nasdaq_futuro": -0.019684272071720965,
+  "vix": 24.37,
   "vix9d_vix": 1.041,
   "dix_pct": 0.22,
   "gex_pct": 0.16,
