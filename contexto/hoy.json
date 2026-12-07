@@ -1,235 +1,194 @@
 {
- "fecha": "2026-12-04",
- "generado_ny": "2026-12-04 12:50",
+ "fecha": "2026-12-07",
+ "generado_ny": "2026-12-07 09:45",
  "errores": {},
- "calendario": [
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Average Hourly Earnings m/m",
-   "impacto": "High",
-   "estimado": "0.3%",
-   "anterior": "0.4%"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Non-Farm Employment Change",
-   "impacto": "High",
-   "estimado": "92K",
-   "anterior": "165K"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Unemployment Rate",
-   "impacto": "High",
-   "estimado": "4.1%",
-   "anterior": "4.1%"
-  },
-  {
-   "hora_mx": "09:00",
-   "hora_ny": "10:00",
-   "evento": "Prelim UoM Consumer Sentiment",
-   "impacto": "Medium",
-   "estimado": "53.4",
-   "anterior": "51.0"
-  },
-  {
-   "hora_mx": "09:00",
-   "hora_ny": "10:00",
-   "evento": "Prelim UoM Inflation Expectations",
-   "impacto": "Medium",
-   "estimado": "",
-   "anterior": "4.3%"
-  }
- ],
+ "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
-  "Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings",
-  "Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever",
-  "'Pretty foolish': Elon Musk's 2026 election donations topped $500 million, FEC filings reveal",
-  "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is ‘too cozy’ with China",
-  "How cryptography guards what matters most: Visualization",
-  "John Bolton, former Trump advisor, set for sentencing for retaining defense info",
-  "CNBC’s Official Formula 1 Team Valuations 2026: Ferrari leads the pack at $10 billion, average team worth $5.4 billion"
+  "SpaceX and Tesla terminate merger talks after valuation clash",
+  "Stock trading is moving toward 24/7. Here are the risks for retail investors",
+  "Mercedes staff agree to work more without extra pay to keep German factories open",
+  "New York Times to acquire film review platform Letterboxd",
+  "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial",
+  "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
+  "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT says",
+  "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round"
  ],
  "trump": [
   {
-   "hora": "Fri, 04 Dec 2026 11:33:28 +0000",
-   "texto": "RT   @ realDonaldTrump   A quote from the great Bill O’Reilly: “The immigration situation in America was the fault of the Democratic Party, and it was the worst public policy since slavery. Biden would never admit it, but he should, because it harmed so many people. If you compare the casualty count of ICE to the damage done by foreign criminals here, it’s not even close. Yet you will never hear t",
-   "enlace": "https://www.trumpstruth.org/statuses/43813",
+   "hora": "Mon, 07 Dec 2026 04:40:02 +0000",
+   "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117742109645214051 Great!!!  Quoted  1776WeThePeople1776 ™    LOSER   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43888",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 04 Dec 2026 11:33:23 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43814",
+   "hora": "Mon, 07 Dec 2026 04:38:21 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43886",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 04 Dec 2026 11:33:15 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43815",
+   "hora": "Mon, 07 Dec 2026 04:35:35 +0000",
+   "texto": "RT   @ HBTX8     Reposted  HBTX8 🍊🇨🇱🇺🇸🇮🇱💚       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43884",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 04 Dec 2026 11:33:04 +0000",
-   "texto": "These are the real facts, and we WIN!!! President DJT   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43816",
+   "hora": "Mon, 07 Dec 2026 04:34:21 +0000",
+   "texto": "RT   @ joemccuiston     Reposted  joe ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43882",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 04 Dec 2026 11:32:50 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43817",
+   "hora": "Mon, 07 Dec 2026 04:30:11 +0000",
+   "texto": "RT   @ realDonaldTrump   I am pleased to announce that Michael Waltz, our distinguished United States Ambassador to the United Nations, will become White House Press Secretary, one of the most prestigious positions, anywhere in the World. At the United Nations, Mike and his team have done more in one year, and helped us drive more Reforms, than any other Administration in the 81 years the UN has e",
+   "enlace": "https://www.trumpstruth.org/statuses/43881",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 04 Dec 2026 11:32:42 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43812",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 11:31:13 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43811",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 11:23:09 +0000",
-   "texto": "A quote from the great Bill O’Reilly: “The immigration situation in America was the fault of the Democratic Party, and it was the worst public policy since slavery. Biden would never admit it, but he should, because it harmed so many people. If you compare the casualty count of ICE to the damage done by foreign criminals here, it’s not even close. Yet you will never hear that from the (FAKE NEWS!)",
-   "enlace": "https://www.trumpstruth.org/statuses/43810",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 01:27:40 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117725439579463025    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43808",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 01:27:29 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43809",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 00:54:40 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117725309521373392    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43806",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 00:54:25 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43807",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 00:07:05 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117725122468763981 Wow!   View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43803",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 00:06:51 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43804",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 04 Dec 2026 00:06:32 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43805",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 03 Dec 2026 23:58:04 +0000",
-   "texto": "The Ballroom that is being built at the White House is a contribution to the United States of America, not to President Donald J. Trump! It will be permanently owned by our Country, not by me. The people that contributed to this incredible Project are not giving money to me, or to anyone else for that matter, they are giving money for the construction of a Magnificent Building, that has been despe",
-   "enlace": "https://www.trumpstruth.org/statuses/43802",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 03 Dec 2026 23:06:08 +0000",
-   "texto": "The first “80 Star Letter” in U.S. History (Twenty 4 Star Generals/Admirals). Every Leader in the U.S. Military agrees we need immediate Defense Funding, to the max! President DONALD J. TRUMP   View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43801",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 03 Dec 2026 18:34:39 +0000",
-   "texto": "The man who tried to run over his then wife with his car, almost succeeding, Raphael Warnock, the Senator from Georgia, a State I won BIG, is making all forms of false and libelous statements before the Senate Banking Committee. It’s amazing how these people can say anything they want, despite a horrible past! President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43800",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 03 Dec 2026 16:23:58 +0000",
-   "texto": "Elizabeth “Pocahontas” Warren, who spent her life defrauding Educational Institutions and the Federal Government by saying that she was of Indian Heritage (A NOW PROVEN LIE!), and getting Education and Jobs that she was in no way entitled to have, is really “grilling” Jensen Huang at a Senate Banking Committee Hearing. Between her and Richard “Da Nang Dick” Blumenthal, who spent his entire politic",
-   "enlace": "https://www.trumpstruth.org/statuses/43799",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 03 Dec 2026 13:08:43 +0000",
-   "texto": "The statement made by the Fake News Washington Post that I am looking to replace Pete Hegseth is FALSE AND COMPLETELY WITHOUT MERIT. They never even asked me for a comment! I agree that Pete is a “Bad Ass,” but actually, for the position of Secretary of War, that is exactly what I want. Pete is smart (A great student at Princeton &amp; Harvard!), tough, and truly loves the USA. We won the war in V",
-   "enlace": "https://www.trumpstruth.org/statuses/43798",
+   "hora": "Mon, 07 Dec 2026 04:29:04 +0000",
+   "texto": "RT   @ realDonaldTrump   Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.com/accountability  /political-ethics/newly-declassified-memo-suggests-obama-involved-russia-probe-during    Reposted  Donald J. Trump    Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.c",
+   "enlace": "https://www.trumpstruth.org/statuses/43879",
    "habla_de_mercado": true
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 04:28:56 +0000",
+   "texto": "RT   @ realDonaldTrump     Reposted  Donald J. Trump      RT: https://truthsocial.com/users/realDonaldTrump/statuses/117739446411961249    View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43880",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 04:28:12 +0000",
+   "texto": "RT   @ realDonaldTrump   U.S. INTEREST RATES ARE FAR TOO HIGH! THE FEDERAL RESERVE IS AT FAULT! WE ARE PAYING HIGHER RATES THAN COUNTRIES THAT, WITHOUT OUR TRADE SUPPORT, WOULD BE BANKRUPT. THERE IS NO REAL INFLATION, THERE IS DEFLATION. THE HOUSING MARKET IS “DEAD” BECAUSE OF THE FED, WITH OTHER INDUSTRIES TO FOLLOW. WE DON’T NEED A LITTLE RATE CUT, WE NEED A GIANT ONE, SO THAT THE MONEY MADE CAN",
+   "enlace": "https://www.trumpstruth.org/statuses/43878",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 04:22:01 +0000",
+   "texto": "Great game tonight by the Pittsburgh Steelers Quarterback, Mason Rudolph, a fantastic player and competitor, and a wonderful guy. I said long ago that Mason is a WINNER! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43877",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 03:38:27 +0000",
+   "texto": "Europe copies Trump's baby-investor playbook, seeing babies as future investors, not just taxpayers:   https://  justthenews.com/government/whi  te-house/trump-accounts-go-global-europe-copies-trumps-baby-investor-playbook",
+   "enlace": "https://www.trumpstruth.org/statuses/43876",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 02:36:38 +0000",
+   "texto": "Wow! The Turning Point Winter Gala raised over 81 Million Dollars last night at Mar-a-Lago - A Record. Congratulations to ALL! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43875",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 02:24:38 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742648528826842 Different views of The Promenade at The Lincoln Memorial, originally planned in 1902, in order to bridge the roadways, and bring the people down to the Potomac River waterfront, but sadly, was never built. This greatly opens the panoramic vistas, and makes “The Lincoln” even more prominent from the Potomac — The original",
+   "enlace": "https://www.trumpstruth.org/statuses/43873",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 02:23:57 +0000",
+   "texto": "View image    View image    View image    View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43874",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 01:50:49 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742511828851594 The columns are starting to rise on the Magnificent Ballroom/Military Complex at our beautiful, and now fully renovated, White House. It is the Number One picture being taken in all of Washington, D.C. Hope everybody likes it! President DONALD J. TRUMP   View image    View image    View image   Quoted  Donald J. Trump   ",
+   "enlace": "https://www.trumpstruth.org/statuses/43872",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 01:49:11 +0000",
+   "texto": "View image    View image    View image    View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43871",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 01:09:18 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43869",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 01:09:11 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43870",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 00:05:27 +0000",
+   "texto": "James Carville, one of the dumbest and most unhinged Lunatics in Politics, and a total embarrassment to the Democrat Party and, indeed, the U.S.A., itself, should be called out for his consistently dangerous and abusive language. It is Morons like him that cause people to act irrationally, and do things that should never be done – and everyone knows what I mean. I’ve known James Carville, indirect",
+   "enlace": "https://www.trumpstruth.org/statuses/43868",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Sun, 06 Dec 2026 23:40:01 +0000",
+   "texto": "The United States Government stands ready, willing, and able to help New York City, its once vaunted Subway System, and every other aspect of Culture in that Great Metropolis, GET RID OF CRIME! It will disappear, almost overnight. If Mayor Mamdani would call, we will act, IMMEDIATELY. Two years ago I did this in Washington, D.C., where Violent Crime and Murders were running rampant and completely ",
+   "enlace": "https://www.trumpstruth.org/statuses/43865",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Sun, 06 Dec 2026 23:39:50 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742001814603077    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43866",
+   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26945.0,
-  "cierre_anterior": 27656.5,
-  "cambio": -0.025726321118001216
+  "precio": 26555.0,
+  "cierre_anterior": 26937.75,
+  "cambio": -0.01420868483819171
  },
  "sp_futuro": {
-  "precio": 7310.0,
-  "cierre_anterior": 7415.5,
-  "cambio": -0.01422695704942345
+  "precio": 7268.75,
+  "cierre_anterior": 7305.0,
+  "cambio": -0.0049623545516769285
  },
  "vix": {
-  "precio": 20.44,
-  "cierre_anterior": 18.459999084472656,
-  "cambio": 0.1072589931595822
+  "precio": 22.49,
+  "cierre_anterior": 21.670000076293945,
+  "cambio": 0.03784032860263342
  },
  "vix9d": {
-  "precio": 20.66,
-  "cierre_anterior": 17.989999771118164,
-  "cambio": 0.1484158011590615
+  "precio": 22.55,
+  "cierre_anterior": 22.549999237060547,
+  "cambio": 3.3833236434688274e-08
  },
  "dealers": {
-  "fecha": "2026-12-03",
-  "dix": 0.4542,
-  "dix_pct": 0.54,
-  "gex": 2.87,
-  "gex_pct": 0.19
+  "fecha": "2026-12-04",
+  "dix": 0.4351,
+  "dix_pct": 0.22,
+  "gex": 2.6,
+  "gex_pct": 0.16
  },
  "fondos": {
-  "reporte": "2026-11-24",
-  "neto_apalancados": -0.0105,
-  "cambio_semana": 0.0292,
-  "lectura": "aumentaron fuerte"
+  "reporte": "2026-12-01",
+  "neto_apalancados": -0.0459,
+  "cambio_semana": -0.0354,
+  "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-03": 45,
-  "2026-12-04": 9
+  "2026-12-04": 7,
+  "2026-12-07": 11
  },
  "marcas": {
   "decision_fed": false,
   "minutas_fed": false,
   "cpi": false,
-  "empleo_nfp": true,
+  "empleo_nfp": false,
   "pce": false,
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.025726321118001216,
-  "vix": 20.44,
-  "vix9d_vix": 0.975,
-  "dix_pct": 0.54,
-  "gex_pct": 0.19,
-  "fondos_semana": "aumentaron fuerte",
-  "trump_posts_de_mercado": 1
+  "gap_nasdaq_futuro": -0.01420868483819171,
+  "vix": 22.49,
+  "vix9d_vix": 1.041,
+  "dix_pct": 0.22,
+  "gex_pct": 0.16,
+  "fondos_semana": "recortaron fuerte",
+  "trump_posts_de_mercado": 2
  }
 }
