@@ -1,21 +1,120 @@
 {
- "fecha": "2026-12-07",
- "generado_ny": "2026-12-07 12:50",
+ "fecha": "2026-12-08",
+ "generado_ny": "2026-12-08 09:45",
  "errores": {},
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "08:30",
+   "hora_ny": "09:30",
+   "evento": "Treasury Sec Bessent Speaks",
+   "impacto": "Medium",
+   "estimado": "",
+   "anterior": ""
+  }
+ ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "SpaceX and Tesla terminate merger talks after valuation clash",
-  "Stock trading is moving toward 24/7. Here are the risks for retail investors",
-  "Eli Lilly unveils early data for monthly obesity drug, targets quarterly dosing for multiple treatments",
-  "Uncle Nearest whiskey founders charged in $250M fraud",
-  "Mercedes staff agree to work more without extra pay to keep German factories open",
-  "New York Times to acquire film review platform Letterboxd",
-  "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial",
-  "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers"
+  "Trump faced up to $104 million in Nvidia-linked stock losses before helping reinstate Jensen Huang",
+  "401(k) alternative asset rule issued by Labor Department to ease litigation risk for employers",
+  "Peterson: Why this could be the last boring Fed meeting",
+  "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+  "Trafigura to pay a record $8 billion to its 1,400 traders on Iran war windfall",
+  "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video ",
+  "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+  "Major 401(k) provider faces multiday outage: How to protect your retirement savings from cyber threats"
  ],
  "trump": [
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:58 +0000",
+   "texto": "The Ballroom that is being built at the White House is a contribution to the United States of America, not to President Donald J. Trump! It will be permanently owned by our Country, not by me. The people that contributed to this incredible Project are not giving money to me, or to anyone else for that matter, they are giving money for the construction of a Magnificent Building, that has been despe",
+   "enlace": "https://www.trumpstruth.org/statuses/43909",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:33 +0000",
+   "texto": "Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.com/accountability  /political-ethics/newly-declassified-memo-suggests-obama-involved-russia-probe-during",
+   "enlace": "https://www.trumpstruth.org/statuses/43907",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:00 +0000",
+   "texto": "Memo Suggests Obama Joined Crossfire Hurricane Meetings:   https://  wisevoter.com/world/us/2026/12  /06/declassified-memo-obama-crossfire-hurricane-meetings",
+   "enlace": "https://www.trumpstruth.org/statuses/43908",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:40:49 +0000",
+   "texto": "The Senate must get All of my Judges approved, IMMEDIATELY. They are great, will be there for many years, and this is our last chance! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43906",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:36:25 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q   GOOD  Reposted  1776WeThePeople1776 ™    GOOD   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43904",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:35:40 +0000",
+   "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117743143512904539 Thank you! President DJT  Quoted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43902",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:34:20 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43900",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:32:20 +0000",
+   "texto": "https://  truthsocial.com/@1776WeThePeop  le1776Q/117742708759065999",
+   "enlace": "https://www.trumpstruth.org/statuses/43897",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:31:43 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43898",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:31:28 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q   TRUTH  Reposted  1776WeThePeople1776 ™    TRUTH   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43895",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:30:22 +0000",
+   "texto": "Great to see Senator Ted Cruz pushing back on Senators who are doing such damage to “a Transformational Company, Nvidia. We are in a race for Super intelligence, and Nvidia is (was!) perhaps the most important company in the world.” A very sad story!",
+   "enlace": "https://www.trumpstruth.org/statuses/43894",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 10:51:37 +0000",
+   "texto": "Obama huddled with top aides over ‘Crossfire Hurricane’ effort to tie Trump to Russia:   https://www.  washingtontimes.com/news/2026/  dec/7/obama-huddled-top-aides-crossfire-hurricane-effort-tie-trump-russia/",
+   "enlace": "https://www.trumpstruth.org/statuses/43893",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 18:42:19 +0000",
+   "texto": "Isn’t it ironic that Congress is willing to give unlimited amounts of money, munitions, and the most sophisticated weapons anywhere in the World to Ukraine, but is unwilling to give the money and support necessary for the United States of America, and our Great Troops, for the design and building of our Best and Most Sophisticated Munitions and Military Equipment, and for the protection of our Cou",
+   "enlace": "https://www.trumpstruth.org/statuses/43892",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 18:23:03 +0000",
+   "texto": "If the Democrats force a Shutdown, we will be forced to move our Troops from Asia, Europe (including Ukraine and NATO), Africa, and other parts of the World. In addition, we will not be in a position to give any further Foreign Aid, including to Ukraine. Likewise, no money will be available for Aid to people who have entered our Country illegally, including 100% of the Somalian population, 98% of ",
+   "enlace": "https://www.trumpstruth.org/statuses/43891",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 07 Dec 2026 18:03:15 +0000",
+   "texto": "Today marks 85 years since the vicious attack on Pearl Harbor. We honor all of those who lost their lives, and the families who have had to suffer for so many years. We will never forget! President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43890",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 07 Dec 2026 04:40:02 +0000",
    "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117742109645214051 Great!!!  Quoted  1776WeThePeople1776 ™    LOSER   View image",
@@ -45,124 +144,34 @@
    "texto": "RT   @ realDonaldTrump   I am pleased to announce that Michael Waltz, our distinguished United States Ambassador to the United Nations, will become White House Press Secretary, one of the most prestigious positions, anywhere in the World. At the United Nations, Mike and his team have done more in one year, and helped us drive more Reforms, than any other Administration in the 81 years the UN has e",
    "enlace": "https://www.trumpstruth.org/statuses/43881",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:29:04 +0000",
-   "texto": "RT   @ realDonaldTrump   Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.com/accountability  /political-ethics/newly-declassified-memo-suggests-obama-involved-russia-probe-during    Reposted  Donald J. Trump    Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.c",
-   "enlace": "https://www.trumpstruth.org/statuses/43879",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:28:56 +0000",
-   "texto": "RT   @ realDonaldTrump     Reposted  Donald J. Trump      RT: https://truthsocial.com/users/realDonaldTrump/statuses/117739446411961249    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43880",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:28:12 +0000",
-   "texto": "RT   @ realDonaldTrump   U.S. INTEREST RATES ARE FAR TOO HIGH! THE FEDERAL RESERVE IS AT FAULT! WE ARE PAYING HIGHER RATES THAN COUNTRIES THAT, WITHOUT OUR TRADE SUPPORT, WOULD BE BANKRUPT. THERE IS NO REAL INFLATION, THERE IS DEFLATION. THE HOUSING MARKET IS “DEAD” BECAUSE OF THE FED, WITH OTHER INDUSTRIES TO FOLLOW. WE DON’T NEED A LITTLE RATE CUT, WE NEED A GIANT ONE, SO THAT THE MONEY MADE CAN",
-   "enlace": "https://www.trumpstruth.org/statuses/43878",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:22:01 +0000",
-   "texto": "Great game tonight by the Pittsburgh Steelers Quarterback, Mason Rudolph, a fantastic player and competitor, and a wonderful guy. I said long ago that Mason is a WINNER! President DJT",
-   "enlace": "https://www.trumpstruth.org/statuses/43877",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 03:38:27 +0000",
-   "texto": "Europe copies Trump's baby-investor playbook, seeing babies as future investors, not just taxpayers:   https://  justthenews.com/government/whi  te-house/trump-accounts-go-global-europe-copies-trumps-baby-investor-playbook",
-   "enlace": "https://www.trumpstruth.org/statuses/43876",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 02:36:38 +0000",
-   "texto": "Wow! The Turning Point Winter Gala raised over 81 Million Dollars last night at Mar-a-Lago - A Record. Congratulations to ALL! President DJT",
-   "enlace": "https://www.trumpstruth.org/statuses/43875",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 02:24:38 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742648528826842 Different views of The Promenade at The Lincoln Memorial, originally planned in 1902, in order to bridge the roadways, and bring the people down to the Potomac River waterfront, but sadly, was never built. This greatly opens the panoramic vistas, and makes “The Lincoln” even more prominent from the Potomac — The original",
-   "enlace": "https://www.trumpstruth.org/statuses/43873",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 02:23:57 +0000",
-   "texto": "View image    View image    View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43874",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 01:50:49 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742511828851594 The columns are starting to rise on the Magnificent Ballroom/Military Complex at our beautiful, and now fully renovated, White House. It is the Number One picture being taken in all of Washington, D.C. Hope everybody likes it! President DONALD J. TRUMP   View image    View image    View image   Quoted  Donald J. Trump   ",
-   "enlace": "https://www.trumpstruth.org/statuses/43872",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 01:49:11 +0000",
-   "texto": "View image    View image    View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43871",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 01:09:18 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43869",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 01:09:11 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43870",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 00:05:27 +0000",
-   "texto": "James Carville, one of the dumbest and most unhinged Lunatics in Politics, and a total embarrassment to the Democrat Party and, indeed, the U.S.A., itself, should be called out for his consistently dangerous and abusive language. It is Morons like him that cause people to act irrationally, and do things that should never be done – and everyone knows what I mean. I’ve known James Carville, indirect",
-   "enlace": "https://www.trumpstruth.org/statuses/43868",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 06 Dec 2026 23:40:01 +0000",
-   "texto": "The United States Government stands ready, willing, and able to help New York City, its once vaunted Subway System, and every other aspect of Culture in that Great Metropolis, GET RID OF CRIME! It will disappear, almost overnight. If Mayor Mamdani would call, we will act, IMMEDIATELY. Two years ago I did this in Washington, D.C., where Violent Crime and Murders were running rampant and completely ",
-   "enlace": "https://www.trumpstruth.org/statuses/43865",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 06 Dec 2026 23:39:50 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117742001814603077    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43866",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26407.5,
-  "cierre_anterior": 26937.75,
-  "cambio": -0.019684272071720965
+  "precio": 26652.0,
+  "cierre_anterior": 26490.75,
+  "cambio": 0.006087030378528313
  },
  "sp_futuro": {
-  "precio": 7216.75,
-  "cierre_anterior": 7305.0,
-  "cambio": -0.012080766598220438
+  "precio": 7256.25,
+  "cierre_anterior": 7231.25,
+  "cambio": 0.0034572169403630504
  },
  "vix": {
-  "precio": 24.37,
-  "cierre_anterior": 21.670000076293945,
-  "cambio": 0.1245962120073889
+  "precio": 22.46,
+  "cierre_anterior": 23.260000228881836,
+  "cambio": -0.03439381861606683
  },
  "vix9d": {
-  "precio": 27.05,
-  "cierre_anterior": 22.549999237060547,
-  "cambio": 0.1995565816048357
+  "precio": 25.38,
+  "cierre_anterior": 25.3799991607666,
+  "cambio": 3.306672291536472e-08
  },
  "dealers": {
-  "fecha": "2026-12-04",
-  "dix": 0.4351,
-  "dix_pct": 0.22,
-  "gex": 2.6,
-  "gex_pct": 0.16
+  "fecha": "2026-12-07",
+  "dix": 0.4197,
+  "dix_pct": 0.09,
+  "gex": 1.43,
+  "gex_pct": 0.1
  },
  "fondos": {
   "reporte": "2026-12-01",
@@ -171,8 +180,8 @@
   "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-04": 6,
-  "2026-12-07": 11
+  "2026-12-07": 6,
+  "2026-12-08": 43
  },
  "marcas": {
   "decision_fed": false,
@@ -183,12 +192,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.019684272071720965,
-  "vix": 24.37,
-  "vix9d_vix": 1.041,
-  "dix_pct": 0.22,
-  "gex_pct": 0.16,
+  "gap_nasdaq_futuro": 0.006087030378528313,
+  "vix": 22.46,
+  "vix9d_vix": 1.091,
+  "dix_pct": 0.09,
+  "gex_pct": 0.1,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 2
+  "trump_posts_de_mercado": 3
  }
 }
