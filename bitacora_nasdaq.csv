@@ -205,3 +205,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-08 15:41:11,cancela,Rango 30 min,compra,8.0,26786.35,orden pendiente cancelada: se llenó la del otro lado
 2026-12-08 15:41:11,entrada,Rango 30 min,venta,8.0,26513.82,"se llenó la orden pendiente del rango de 30 min (26,513.83–26,786.34) · deslizamiento +0.01 pts · stop 26,786.34 · posición 395005041"
 2026-12-08 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-08 17:53:15,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-08 17:53:15,tamaño,,,,,volatilidad 14 días 2.45% vs normal 1.46% → peso 0.60 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-08 17:53:15,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 48,445.42 · FTMO fase 1 · meta del día +8,868 · freno en equity 45,073 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-08 17:53:15,filtro,,,,,ayer el Nasdaq cerró -1.62%: hoy no opera la zona de ruido
+2026-12-08 17:53:15,contexto,,,,,08:30 Treasury Sec Bessent Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 22.25
