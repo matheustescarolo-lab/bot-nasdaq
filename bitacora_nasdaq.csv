@@ -195,3 +195,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-07 17:53:56,filtro,,,,,ayer el Nasdaq cerró -2.60%: hoy no opera la zona de ruido ni el rango de 30 min
 2026-12-07 17:53:56,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 24.37
 2026-12-07 20:55:00,resumen,,,,,"📊 Update del bot Nasdaq (reglas FTMO) — 07-12-2026 | 💰 Cuenta: $49,672.62 | • Rango 30 min: sin operaciones | • Zona de ruido: sin operaciones | 🧮 Total del día: +0.00 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 8 · lleva +1,182 de +10,000 · margen mañana $5,000 | 🪩 Sombra FTMO 50K (0.5×) fase 1 · día 8 · hoy +0 · lleva +591 de +5,000 · margen mañana $2,500 | ✅ Sin errores"
+2026-12-08 14:48:18,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-08 14:48:18,tamaño,,,,,volatilidad 14 días 2.45% vs normal 1.46% → peso 0.60 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-08 14:48:18,inicio,,,,,"tramo de la mañana · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 49,672.62 · FTMO fase 1 · meta del día +8,868 · freno en equity 45,073 · cuenta demo · trabaja hasta las 12:50 NY"
+2026-12-08 14:48:18,filtro,,,,,ayer el Nasdaq cerró -1.62%: hoy no opera la zona de ruido
+2026-12-08 14:48:18,contexto,,,,,08:30 Treasury Sec Bessent Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 22.46
