@@ -165,3 +165,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-08 17:51:51,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 98,404.40 · FTMO fase 1 · meta del día +10,354 · freno en equity 95,096 · cuenta FTMO · trabaja hasta las 15:58 NY"
 2026-12-08 17:51:51,filtro,,,,,ayer el Nasdaq cerró -1.60%: hoy no opera la zona de ruido
 2026-12-08 17:51:51,contexto,,,,,08:30 Treasury Sec Bessent Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 22.25
+2026-12-08 18:19:16,reconexion,,,,,MT5 se había desconectado; reconectado
