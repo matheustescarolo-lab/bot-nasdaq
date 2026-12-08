@@ -159,3 +159,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-08 15:41:10,cancela,Rango 30 min,compra,8.0,26787.39,orden pendiente cancelada: se llenó la del otro lado
 2026-12-08 15:41:10,entrada,Rango 30 min,venta,8.0,26514.88,"se llenó la orden pendiente del rango de 30 min (26,515.08–26,787.38) · deslizamiento +0.20 pts · stop 26,787.38 · posición 207899408"
 2026-12-08 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-08 17:51:51,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-08 17:51:51,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-08 17:51:51,tamaño,,,,,volatilidad 14 días 2.45% vs normal 1.45% → peso 0.59 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-08 17:51:51,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 98,404.40 · FTMO fase 1 · meta del día +10,354 · freno en equity 95,096 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-08 17:51:51,filtro,,,,,ayer el Nasdaq cerró -1.60%: hoy no opera la zona de ruido
+2026-12-08 17:51:51,contexto,,,,,08:30 Treasury Sec Bessent Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 22.25
