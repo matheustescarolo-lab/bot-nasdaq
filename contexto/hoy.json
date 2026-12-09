@@ -1,30 +1,115 @@
 {
- "fecha": "2026-12-08",
- "generado_ny": "2026-12-08 12:50",
+ "fecha": "2026-12-09",
+ "generado_ny": "2026-12-09 09:45",
  "errores": {},
  "calendario": [
   {
-   "hora_mx": "08:30",
-   "hora_ny": "09:30",
-   "evento": "Treasury Sec Bessent Speaks",
-   "impacto": "Medium",
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "Federal Funds Rate",
+   "impacto": "High",
+   "estimado": "4.25%",
+   "anterior": "4.00%"
+  },
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Economic Projections",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  },
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Statement",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  },
+  {
+   "hora_mx": "13:30",
+   "hora_ny": "14:30",
+   "evento": "FOMC Press Conference",
+   "impacto": "High",
    "estimado": "",
    "anterior": ""
   }
  ],
  "reportes_ayer": [],
- "reportes_hoy": [],
+ "reportes_hoy": [
+  {
+   "simbolo": "AVGO",
+   "hora": "time-after-hours",
+   "estimado_eps": "$3.45",
+   "nombre": "Broadcom Inc."
+  },
+  {
+   "simbolo": "ADBE",
+   "hora": "time-after-hours",
+   "estimado_eps": "$5.11",
+   "nombre": "Adobe Inc."
+  }
+ ],
  "titulares": [
-  "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
-  "Bessent says 'Iran is in a depression' as U.S. ratchets up economic pressure",
-  "Peterson: Why this could be the last boring Fed meeting",
-  "401(k) alternative asset rule issued by Labor Department to ease litigation risk for employers",
-  "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
-  "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
-  "Fed survey: After a December hike, inflation worries point to another one by spring",
-  "The Fed's looming interest rate increase is the easy part. What comes next will be harder"
+  "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+  "House Intel Chair Crawford to press Jensen Huang on Chinese espionage risks",
+  "CNBC to launch new digital subscriptions and AI-powered investing tools on Jan. 11",
+  "The AI industry’s era of ‘tremendous self-policing’ is over",
+  "Rivian releasing new hands-free, point-to-point driving system to better compete against Tesla",
+  "Israel is one vote away from a post-Netanyahu era. Here's what could change",
+  "Auto giant Stellantis shares hit lowest level since 2021 merger as investors question its comeback",
+  "Iran orders nationwide shutdown amid flu surge and fuel shortages"
  ],
  "trump": [
+  {
+   "hora": "Wed, 09 Dec 2026 13:47:10 +0000",
+   "texto": "It is my Great Honor to endorse America First Patriot, Gabe Firment, who is running to represent the wonderful people of Louisiana's 5th Congressional District!  A Highly Respected State Representative, Small Business Owner, and Civic Leader, prior to running for Congress, Gabe has dedicated his life to serving his Community. As your next Congressman, Gabe will fight tirelessly to Grow our Economy",
+   "enlace": "https://www.trumpstruth.org/statuses/43917",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 13:45:46 +0000",
+   "texto": "It is my Great Honor to endorse MAGA Warrior, Blake Miguez, who is running to represent the tremendous people of Louisiana's 6th Congressional District!  A Seventh Generation Louisianian, and very popular State Senator, Blake has dedicated his life to serving his Community. As your next Congressman, Blake will work tirelessly to Champion our Amazing Farmers and Ranchers, Grow our Economy, Cut Taxe",
+   "enlace": "https://www.trumpstruth.org/statuses/43916",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:48:46 +0000",
+   "texto": "Steven Cheung, a man who has contributed so much Talent and Good to the Trump Administration, will be leaving Public Service at the end of the month in order to pursue what will be, without question, a very successful career in the Private Sector. Steven is highly talented, and will be greatly missed but, will always be nearby when the Trump Administration asks for advice on subjects big and small",
+   "enlace": "https://www.trumpstruth.org/statuses/43915",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:47:09 +0000",
+   "texto": "Matt Brasseaux, my White House Political Director, is one of the brightest political minds in the Country, and has done a tremendous job serving in my Administration. Matt was great for me in the 2024 Presidential Race when we won in record numbers, obtaining seven out of seven Swing States, 86% of American Counties, 2700 to 525, the first Republican in decades to win the Popular Vote, by a lot, t",
+   "enlace": "https://www.trumpstruth.org/statuses/43914",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:26:15 +0000",
+   "texto": "To Members of the Federal Reserve Board:  These Numbers are not sustainable for the United States of America. We are the Country that grants and permits Success to all of those who pay a far lower Interest Rate than the U.S. It’s ridiculous, and very unfair! With the swipe of my pen, they would all be out of business. Their surpluses would disappear. The United States should pay the Lowest Interes",
+   "enlace": "https://www.trumpstruth.org/statuses/43913",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 20:07:33 +0000",
+   "texto": "I am pleased to inform the loved ones of those killed by Nidal Hasan that, for numerous reasons, and at the request of many, I am hereby declaring his violent and vicious attack to be an Act of Terrorism, and that the number of people killed will be, from this point forth, 14, which includes the baby of Francheska Velez. Thank you for your attention to this matter. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43912",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:45:00 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43910",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:44:53 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43911",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Tue, 08 Dec 2026 12:04:58 +0000",
    "texto": "The Ballroom that is being built at the White House is a contribution to the United States of America, not to President Donald J. Trump! It will be permanently owned by our Country, not by me. The people that contributed to this incredible Project are not giving money to me, or to anyone else for that matter, they are giving money for the construction of a Magnificent Building, that has been despe",
@@ -96,82 +181,34 @@
    "texto": "Obama huddled with top aides over ‘Crossfire Hurricane’ effort to tie Trump to Russia:   https://www.  washingtontimes.com/news/2026/  dec/7/obama-huddled-top-aides-crossfire-hurricane-effort-tie-trump-russia/",
    "enlace": "https://www.trumpstruth.org/statuses/43893",
    "habla_de_mercado": true
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 18:42:19 +0000",
-   "texto": "Isn’t it ironic that Congress is willing to give unlimited amounts of money, munitions, and the most sophisticated weapons anywhere in the World to Ukraine, but is unwilling to give the money and support necessary for the United States of America, and our Great Troops, for the design and building of our Best and Most Sophisticated Munitions and Military Equipment, and for the protection of our Cou",
-   "enlace": "https://www.trumpstruth.org/statuses/43892",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 18:23:03 +0000",
-   "texto": "If the Democrats force a Shutdown, we will be forced to move our Troops from Asia, Europe (including Ukraine and NATO), Africa, and other parts of the World. In addition, we will not be in a position to give any further Foreign Aid, including to Ukraine. Likewise, no money will be available for Aid to people who have entered our Country illegally, including 100% of the Somalian population, 98% of ",
-   "enlace": "https://www.trumpstruth.org/statuses/43891",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 18:03:15 +0000",
-   "texto": "Today marks 85 years since the vicious attack on Pearl Harbor. We honor all of those who lost their lives, and the families who have had to suffer for so many years. We will never forget! President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43890",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:40:02 +0000",
-   "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117742109645214051 Great!!!  Quoted  1776WeThePeople1776 ™    LOSER   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43888",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:38:21 +0000",
-   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43886",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:35:35 +0000",
-   "texto": "RT   @ HBTX8     Reposted  HBTX8 🍊🇨🇱🇺🇸🇮🇱💚       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43884",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:34:21 +0000",
-   "texto": "RT   @ joemccuiston     Reposted  joe ™       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43882",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 07 Dec 2026 04:30:11 +0000",
-   "texto": "RT   @ realDonaldTrump   I am pleased to announce that Michael Waltz, our distinguished United States Ambassador to the United Nations, will become White House Press Secretary, one of the most prestigious positions, anywhere in the World. At the United Nations, Mike and his team have done more in one year, and helped us drive more Reforms, than any other Administration in the 81 years the UN has e",
-   "enlace": "https://www.trumpstruth.org/statuses/43881",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26652.0,
-  "cierre_anterior": 26490.75,
-  "cambio": 0.006087030378528313
+  "precio": 26744.25,
+  "cierre_anterior": 26713.0,
+  "cambio": 0.0011698423988319995
  },
  "sp_futuro": {
-  "precio": 7244.0,
-  "cierre_anterior": 7231.25,
-  "cambio": 0.001763180639585027
+  "precio": 7255.0,
+  "cierre_anterior": 7261.5,
+  "cambio": -0.0008951318598086067
  },
  "vix": {
-  "precio": 22.25,
-  "cierre_anterior": 23.260000228881836,
-  "cambio": -0.043422193419745736
+  "precio": 21.89,
+  "cierre_anterior": 21.829999923706055,
+  "cambio": 0.002748514727606066
  },
  "vix9d": {
-  "precio": 24.15,
-  "cierre_anterior": 25.3799991607666,
-  "cambio": -0.04846332550979682
+  "precio": 23.37,
+  "cierre_anterior": 23.3700008392334,
+  "cambio": -3.5910713180875575e-08
  },
  "dealers": {
-  "fecha": "2026-12-07",
-  "dix": 0.4197,
-  "dix_pct": 0.09,
-  "gex": 1.43,
-  "gex_pct": 0.1
+  "fecha": "2026-12-08",
+  "dix": 0.442,
+  "dix_pct": 0.32,
+  "gex": 2.67,
+  "gex_pct": 0.18
  },
  "fondos": {
   "reporte": "2026-12-01",
@@ -180,24 +217,27 @@
   "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-07": 7,
-  "2026-12-08": 40
+  "2026-12-08": 37,
+  "2026-12-09": 39
  },
  "marcas": {
-  "decision_fed": false,
+  "decision_fed": true,
   "minutas_fed": false,
   "cpi": false,
   "empleo_nfp": false,
   "pce": false,
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
-  "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.006087030378528313,
-  "vix": 22.25,
-  "vix9d_vix": 1.091,
-  "dix_pct": 0.09,
-  "gex_pct": 0.1,
+  "gigantes_reportan_hoy_tras_cierre": [
+   "AVGO",
+   "ADBE"
+  ],
+  "gap_nasdaq_futuro": 0.0011698423988319995,
+  "vix": 21.89,
+  "vix9d_vix": 1.071,
+  "dix_pct": 0.32,
+  "gex_pct": 0.18,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 3
+  "trump_posts_de_mercado": 4
  }
 }

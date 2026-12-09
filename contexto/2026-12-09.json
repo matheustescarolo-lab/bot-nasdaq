@@ -1,0 +1,243 @@
+{
+ "fecha": "2026-12-09",
+ "generado_ny": "2026-12-09 09:45",
+ "errores": {},
+ "calendario": [
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "Federal Funds Rate",
+   "impacto": "High",
+   "estimado": "4.25%",
+   "anterior": "4.00%"
+  },
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Economic Projections",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  },
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Statement",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  },
+  {
+   "hora_mx": "13:30",
+   "hora_ny": "14:30",
+   "evento": "FOMC Press Conference",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  }
+ ],
+ "reportes_ayer": [],
+ "reportes_hoy": [
+  {
+   "simbolo": "AVGO",
+   "hora": "time-after-hours",
+   "estimado_eps": "$3.45",
+   "nombre": "Broadcom Inc."
+  },
+  {
+   "simbolo": "ADBE",
+   "hora": "time-after-hours",
+   "estimado_eps": "$5.11",
+   "nombre": "Adobe Inc."
+  }
+ ],
+ "titulares": [
+  "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+  "House Intel Chair Crawford to press Jensen Huang on Chinese espionage risks",
+  "CNBC to launch new digital subscriptions and AI-powered investing tools on Jan. 11",
+  "The AI industry’s era of ‘tremendous self-policing’ is over",
+  "Rivian releasing new hands-free, point-to-point driving system to better compete against Tesla",
+  "Israel is one vote away from a post-Netanyahu era. Here's what could change",
+  "Auto giant Stellantis shares hit lowest level since 2021 merger as investors question its comeback",
+  "Iran orders nationwide shutdown amid flu surge and fuel shortages"
+ ],
+ "trump": [
+  {
+   "hora": "Wed, 09 Dec 2026 13:47:10 +0000",
+   "texto": "It is my Great Honor to endorse America First Patriot, Gabe Firment, who is running to represent the wonderful people of Louisiana's 5th Congressional District!  A Highly Respected State Representative, Small Business Owner, and Civic Leader, prior to running for Congress, Gabe has dedicated his life to serving his Community. As your next Congressman, Gabe will fight tirelessly to Grow our Economy",
+   "enlace": "https://www.trumpstruth.org/statuses/43917",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 13:45:46 +0000",
+   "texto": "It is my Great Honor to endorse MAGA Warrior, Blake Miguez, who is running to represent the tremendous people of Louisiana's 6th Congressional District!  A Seventh Generation Louisianian, and very popular State Senator, Blake has dedicated his life to serving his Community. As your next Congressman, Blake will work tirelessly to Champion our Amazing Farmers and Ranchers, Grow our Economy, Cut Taxe",
+   "enlace": "https://www.trumpstruth.org/statuses/43916",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:48:46 +0000",
+   "texto": "Steven Cheung, a man who has contributed so much Talent and Good to the Trump Administration, will be leaving Public Service at the end of the month in order to pursue what will be, without question, a very successful career in the Private Sector. Steven is highly talented, and will be greatly missed but, will always be nearby when the Trump Administration asks for advice on subjects big and small",
+   "enlace": "https://www.trumpstruth.org/statuses/43915",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:47:09 +0000",
+   "texto": "Matt Brasseaux, my White House Political Director, is one of the brightest political minds in the Country, and has done a tremendous job serving in my Administration. Matt was great for me in the 2024 Presidential Race when we won in record numbers, obtaining seven out of seven Swing States, 86% of American Counties, 2700 to 525, the first Republican in decades to win the Popular Vote, by a lot, t",
+   "enlace": "https://www.trumpstruth.org/statuses/43914",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:26:15 +0000",
+   "texto": "To Members of the Federal Reserve Board:  These Numbers are not sustainable for the United States of America. We are the Country that grants and permits Success to all of those who pay a far lower Interest Rate than the U.S. It’s ridiculous, and very unfair! With the swipe of my pen, they would all be out of business. Their surpluses would disappear. The United States should pay the Lowest Interes",
+   "enlace": "https://www.trumpstruth.org/statuses/43913",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 20:07:33 +0000",
+   "texto": "I am pleased to inform the loved ones of those killed by Nidal Hasan that, for numerous reasons, and at the request of many, I am hereby declaring his violent and vicious attack to be an Act of Terrorism, and that the number of people killed will be, from this point forth, 14, which includes the baby of Francheska Velez. Thank you for your attention to this matter. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43912",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:45:00 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43910",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:44:53 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43911",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:58 +0000",
+   "texto": "The Ballroom that is being built at the White House is a contribution to the United States of America, not to President Donald J. Trump! It will be permanently owned by our Country, not by me. The people that contributed to this incredible Project are not giving money to me, or to anyone else for that matter, they are giving money for the construction of a Magnificent Building, that has been despe",
+   "enlace": "https://www.trumpstruth.org/statuses/43909",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:33 +0000",
+   "texto": "Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.com/accountability  /political-ethics/newly-declassified-memo-suggests-obama-involved-russia-probe-during",
+   "enlace": "https://www.trumpstruth.org/statuses/43907",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 12:04:00 +0000",
+   "texto": "Memo Suggests Obama Joined Crossfire Hurricane Meetings:   https://  wisevoter.com/world/us/2026/12  /06/declassified-memo-obama-crossfire-hurricane-meetings",
+   "enlace": "https://www.trumpstruth.org/statuses/43908",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:40:49 +0000",
+   "texto": "The Senate must get All of my Judges approved, IMMEDIATELY. They are great, will be there for many years, and this is our last chance! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43906",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:36:25 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q   GOOD  Reposted  1776WeThePeople1776 ™    GOOD   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43904",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:35:40 +0000",
+   "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117743143512904539 Thank you! President DJT  Quoted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43902",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:34:20 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43900",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:32:20 +0000",
+   "texto": "https://  truthsocial.com/@1776WeThePeop  le1776Q/117742708759065999",
+   "enlace": "https://www.trumpstruth.org/statuses/43897",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:31:43 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43898",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:31:28 +0000",
+   "texto": "RT   @ 1776WeThePeople1776Q   TRUTH  Reposted  1776WeThePeople1776 ™    TRUTH   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43895",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 11:30:22 +0000",
+   "texto": "Great to see Senator Ted Cruz pushing back on Senators who are doing such damage to “a Transformational Company, Nvidia. We are in a race for Super intelligence, and Nvidia is (was!) perhaps the most important company in the world.” A very sad story!",
+   "enlace": "https://www.trumpstruth.org/statuses/43894",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 10:51:37 +0000",
+   "texto": "Obama huddled with top aides over ‘Crossfire Hurricane’ effort to tie Trump to Russia:   https://www.  washingtontimes.com/news/2026/  dec/7/obama-huddled-top-aides-crossfire-hurricane-effort-tie-trump-russia/",
+   "enlace": "https://www.trumpstruth.org/statuses/43893",
+   "habla_de_mercado": true
+  }
+ ],
+ "nasdaq_futuro": {
+  "precio": 26744.25,
+  "cierre_anterior": 26713.0,
+  "cambio": 0.0011698423988319995
+ },
+ "sp_futuro": {
+  "precio": 7255.0,
+  "cierre_anterior": 7261.5,
+  "cambio": -0.0008951318598086067
+ },
+ "vix": {
+  "precio": 21.89,
+  "cierre_anterior": 21.829999923706055,
+  "cambio": 0.002748514727606066
+ },
+ "vix9d": {
+  "precio": 23.37,
+  "cierre_anterior": 23.3700008392334,
+  "cambio": -3.5910713180875575e-08
+ },
+ "dealers": {
+  "fecha": "2026-12-08",
+  "dix": 0.442,
+  "dix_pct": 0.32,
+  "gex": 2.67,
+  "gex_pct": 0.18
+ },
+ "fondos": {
+  "reporte": "2026-12-01",
+  "neto_apalancados": -0.0459,
+  "cambio_semana": -0.0354,
+  "lectura": "recortaron fuerte"
+ },
+ "reportes_filas": {
+  "2026-12-08": 37,
+  "2026-12-09": 39
+ },
+ "marcas": {
+  "decision_fed": true,
+  "minutas_fed": false,
+  "cpi": false,
+  "empleo_nfp": false,
+  "pce": false,
+  "gigantes_reportaron_ayer_tras_cierre": [],
+  "gigantes_reportan_hoy_antes": [],
+  "gigantes_reportan_hoy_tras_cierre": [
+   "AVGO",
+   "ADBE"
+  ],
+  "gap_nasdaq_futuro": 0.0011698423988319995,
+  "vix": 21.89,
+  "vix9d_vix": 1.071,
+  "dix_pct": 0.32,
+  "gex_pct": 0.18,
+  "fondos_semana": "recortaron fuerte",
+  "trump_posts_de_mercado": 4
+ }
+}
