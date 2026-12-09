@@ -45,8 +45,8 @@
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 48491.1,
-  "cierre_prev": 48006.14,
-  "dias": 9,
+  "cierre_prev": 47521.9,
+  "dias": 10,
   "listo": false,
   "login": "d4b0cc700447",
   "etapa": "reto"
@@ -75,11 +75,11 @@
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 50000.0,
-  "eq": 49757.52,
-  "cierre_prev": 49757.52,
-  "dias": 9,
+  "eq": 49515.4,
+  "cierre_prev": 49515.4,
+  "dias": 10,
   "listo": false,
-  "ultimo": "2026-12-08"
+  "ultimo": "2026-12-09"
  },
  "historial_ftmo_50k": []
 }
