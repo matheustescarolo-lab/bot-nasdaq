@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-09",
- "generado_ny": "2026-12-09 09:45",
+ "generado_ny": "2026-12-09 12:50",
  "errores": {},
  "calendario": [
   {
@@ -53,15 +53,21 @@
  ],
  "titulares": [
   "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
-  "House Intel Chair Crawford to press Jensen Huang on Chinese espionage risks",
+  "November home sales plunge nearly 15%, even as prices finally fall",
+  "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
+  "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
+  "PepsiCo shakes up U.S. leadership, halts supply chain changes amid turnaround",
   "CNBC to launch new digital subscriptions and AI-powered investing tools on Jan. 11",
-  "The AI industry’s era of ‘tremendous self-policing’ is over",
-  "Rivian releasing new hands-free, point-to-point driving system to better compete against Tesla",
-  "Israel is one vote away from a post-Netanyahu era. Here's what could change",
-  "Auto giant Stellantis shares hit lowest level since 2021 merger as investors question its comeback",
-  "Iran orders nationwide shutdown amid flu surge and fuel shortages"
+  "House Intel Chair Crawford to press Jensen Huang on Chinese espionage risks",
+  "The AI industry’s era of ‘tremendous self-policing’ is over"
  ],
  "trump": [
+  {
+   "hora": "Wed, 09 Dec 2026 17:40:45 +0000",
+   "texto": "“99% APPROVAL RATING IN THE REPUBLICAN PARTY!” Thank you. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43918",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Wed, 09 Dec 2026 13:47:10 +0000",
    "texto": "It is my Great Honor to endorse America First Patriot, Gabe Firment, who is running to represent the wonderful people of Louisiana's 5th Congressional District!  A Highly Respected State Representative, Small Business Owner, and Civic Leader, prior to running for Congress, Gabe has dedicated his life to serving his Community. As your next Congressman, Gabe will fight tirelessly to Grow our Economy",
@@ -175,33 +181,27 @@
    "texto": "Great to see Senator Ted Cruz pushing back on Senators who are doing such damage to “a Transformational Company, Nvidia. We are in a race for Super intelligence, and Nvidia is (was!) perhaps the most important company in the world.” A very sad story!",
    "enlace": "https://www.trumpstruth.org/statuses/43894",
    "habla_de_mercado": true
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 10:51:37 +0000",
-   "texto": "Obama huddled with top aides over ‘Crossfire Hurricane’ effort to tie Trump to Russia:   https://www.  washingtontimes.com/news/2026/  dec/7/obama-huddled-top-aides-crossfire-hurricane-effort-tie-trump-russia/",
-   "enlace": "https://www.trumpstruth.org/statuses/43893",
-   "habla_de_mercado": true
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26744.25,
+  "precio": 26757.5,
   "cierre_anterior": 26713.0,
-  "cambio": 0.0011698423988319995
+  "cambio": 0.0016658555759367921
  },
  "sp_futuro": {
-  "precio": 7255.0,
+  "precio": 7249.75,
   "cierre_anterior": 7261.5,
-  "cambio": -0.0008951318598086067
+  "cambio": -0.0016181229773463146
  },
  "vix": {
-  "precio": 21.89,
+  "precio": 21.55,
   "cierre_anterior": 21.829999923706055,
-  "cambio": 0.002748514727606066
+  "cambio": -0.012826382257655977
  },
  "vix9d": {
-  "precio": 23.37,
+  "precio": 23.66,
   "cierre_anterior": 23.3700008392334,
-  "cambio": -3.5910713180875575e-08
+  "cambio": 0.01240903510280389
  },
  "dealers": {
   "fecha": "2026-12-08",
@@ -218,7 +218,7 @@
  },
  "reportes_filas": {
   "2026-12-08": 37,
-  "2026-12-09": 39
+  "2026-12-09": 38
  },
  "marcas": {
   "decision_fed": true,
@@ -232,12 +232,12 @@
    "AVGO",
    "ADBE"
   ],
-  "gap_nasdaq_futuro": 0.0011698423988319995,
-  "vix": 21.89,
+  "gap_nasdaq_futuro": 0.0016658555759367921,
+  "vix": 21.55,
   "vix9d_vix": 1.071,
   "dix_pct": 0.32,
   "gex_pct": 0.18,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 4
+  "trump_posts_de_mercado": 3
  }
 }
