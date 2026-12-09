@@ -56,7 +56,13 @@ jobs:
       - name: Guardar resultado (solo estadísticas, nunca datos crudos)
         if: always()
         run: |
+          [ -f investigacion/delta/RESULTADO.md ] || exit 0
+          cp investigacion/delta/RESULTADO.md /tmp/RESULTADO.md
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add investigacion/delta/RESULTADO.md 2>/dev/null || exit 0
-          git commit -m "Delta NQ: resultado ($MODO)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/RESULTADO.md investigacion/delta/RESULTADO.md
+            git add investigacion/delta/RESULTADO.md
+            git commit -q -m "Delta NQ: resultado ($MODO)" || exit 0
+            git push -q origin HEAD:main && break; sleep 7
+          done
