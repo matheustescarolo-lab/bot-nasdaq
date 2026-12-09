@@ -1,5 +1,8 @@
 name: Delta NQ (laboratorio)
 on:
+  push:
+    branches: [main]
+    paths: ['investigacion/delta/orden.env']
   workflow_dispatch:
     inputs:
       modo:
@@ -27,6 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -q databento pandas numpy scipy
+      - name: Orden (botón o archivo orden.env)
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then cat investigacion/delta/orden.env >> "$GITHUB_ENV"
+          else printf 'MODO=%s\nPERIODOS=%s\nTOPE_USD=%s\n' "${{ inputs.modo }}" "${{ inputs.periodos }}" "${{ inputs.tope_usd }}" >> "$GITHUB_ENV"; fi
+          grep -E '^(MODO|PERIODOS|TOPE_USD)=' "$GITHUB_ENV"
       - uses: actions/cache/restore@v4
         with:
           path: cache_delta
@@ -35,16 +43,13 @@ jobs:
       - name: Delta NQ
         env:
           DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
-          MODO: ${{ inputs.modo }}
-          PERIODOS: ${{ inputs.periodos }}
-          TOPE_USD: ${{ inputs.tope_usd }}
           CACHE_DELTA: ${{ github.workspace }}/cache_delta
         run: |
           mkdir -p cache_delta
           echo "Días ya guardados: $(ls cache_delta | wc -l)"
           python investigacion/delta/delta_nq.py
       - uses: actions/cache/save@v4
-        if: always() && inputs.modo == 'bajar'
+        if: always() && env.MODO == 'bajar'
         with:
           path: cache_delta
           key: delta-nq-${{ github.run_id }}
@@ -53,5 +58,5 @@ jobs:
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add investigacion/delta/RESULTADO.md 2>/dev/null || exit 0
-          git commit -m "Delta NQ: resultado (${{ inputs.modo }})" || exit 0
+          git commit -m "Delta NQ: resultado ($MODO)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
