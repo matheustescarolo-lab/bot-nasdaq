@@ -168,3 +168,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-08 18:19:16,reconexion,,,,,MT5 se había desconectado; reconectado
 2026-12-08 20:55:01,salida,Rango 30 min,compra,8.0,26721.83,"cierre del día (15:55 NY) · entró a 26514.88 · resultado aprox. -1,655.60 USD · posición 207899408"
 2026-12-08 20:55:01,resumen,,,,,"📊 Update del bot Nasdaq FTMO — 08-12-2026 | 💰 Cuenta: $98,023.20 | • Rango 30 min: 1 operación(es) · -1,672.40 USD | • Zona de ruido: sin operaciones | 🧮 Total del día: -1,672.40 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 4 · lleva -1,977 de +10,000 · margen mañana $5,000 | ✅ Sin errores"
+2026-12-09 14:47:11,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-09 14:47:11,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-09 14:47:11,sombra,,,,,"ayer cerró en el 80% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-09 14:47:11,tamaño,,,,,volatilidad 14 días 2.39% vs normal 1.45% → peso 0.61 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-09 14:47:11,inicio,,,,,"tramo de la mañana · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 98,023.20 · FTMO fase 1 · meta del día +12,027 · freno en equity 93,423 · cuenta FTMO · trabaja hasta las 12:50 NY"
+2026-12-09 14:47:11,contexto,,,,,"13:00 Federal Funds Rate, 13:00 FOMC Economic Projections, 13:00 FOMC Statement, 13:30 FOMC Press Conference · reportaron ayer: [] · hoy: [] / ['AVGO', 'ADBE'] · VIX 21.89 · DÍA DE DECISIÓN DE LA FED: no opera el rango de 30 min"
