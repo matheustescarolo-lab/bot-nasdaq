@@ -55,7 +55,7 @@
   "fecha": "2026-12-09",
   "eq_inicio": 48006.14,
   "min_eq": 47476.86,
-  "cerrado": false,
+  "cerrado": true,
   "quemado": false,
   "meta": 10534.96,
   "piso": 43006.14,
@@ -69,7 +69,8 @@
    "piso": 47257.52,
    "obj": 55000.0
   },
-  "salidas_srv": []
+  "salidas_srv": [],
+  "resumido": "2026-12-09"
  },
  "ftmo_50k": {
   "fase": 1,
