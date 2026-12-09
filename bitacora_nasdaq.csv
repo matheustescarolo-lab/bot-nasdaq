@@ -219,3 +219,7 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-09 15:00:08,entrada,Zona de ruido,compra,8.0,26830.35,"cerró fuera de la zona de ruido · chequeo 10:00 NY: cierre 26,828.95 · zona 26,473.31–26,760.35 · VWAP 26,769.20 · stop 26,563.57 · deslizamiento -1.53 pts · vs cierre del chequeo 26,828.95: +1.40 pts · orden 396033132"
 2026-12-09 15:30:01,salida,Zona de ruido,venta,8.0,26769.82,"salió de la zona · chequeo 10:30 NY: cierre 26,777.79 · zona 26,407.94–26,826.04 · VWAP 26,807.55 · entró a 26830.35 · resultado aprox. -484.24 USD · posición 396033132"
 2026-12-09 17:50:08,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-09 17:53:21,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-09 17:53:21,tamaño,,,,,volatilidad 14 días 2.39% vs normal 1.46% → peso 0.61 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-09 17:53:21,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 47,521.90 · FTMO fase 1 · meta del día +10,535 · freno en equity 43,406 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-09 17:53:21,contexto,,,,,"13:00 Federal Funds Rate, 13:00 FOMC Economic Projections, 13:00 FOMC Statement, 13:30 FOMC Press Conference · reportaron ayer: [] · hoy: [] / ['AVGO', 'ADBE'] · VIX 21.55 · DÍA DE DECISIÓN DE LA FED: no opera el rango de 30 min"
