@@ -1,0 +1,57 @@
+name: Delta NQ (laboratorio)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'cotizar (no gasta) · bajar (gasta hasta el tope y estudia) · estudiar (sin red)'
+        type: choice
+        options: [cotizar, bajar, estudiar]
+        default: cotizar
+      periodos:
+        description: 'Periodos'
+        type: choice
+        options: ['2019_2026,2011_2018', '2019_2026']
+        default: '2019_2026,2011_2018'
+      tope_usd:
+        description: 'Tope de gasto en dólares (solo para bajar)'
+        default: '0'
+permissions:
+  contents: write
+concurrency: delta-nq
+jobs:
+  delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q databento pandas numpy scipy
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache_delta
+          key: delta-nq-${{ github.run_id }}
+          restore-keys: delta-nq-
+      - name: Delta NQ
+        env:
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+          MODO: ${{ inputs.modo }}
+          PERIODOS: ${{ inputs.periodos }}
+          TOPE_USD: ${{ inputs.tope_usd }}
+          CACHE_DELTA: ${{ github.workspace }}/cache_delta
+        run: |
+          mkdir -p cache_delta
+          echo "Días ya guardados: $(ls cache_delta | wc -l)"
+          python investigacion/delta/delta_nq.py
+      - uses: actions/cache/save@v4
+        if: always() && inputs.modo == 'bajar'
+        with:
+          path: cache_delta
+          key: delta-nq-${{ github.run_id }}
+      - name: Guardar resultado (solo estadísticas, nunca datos crudos)
+        if: always()
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add investigacion/delta/RESULTADO.md 2>/dev/null || exit 0
+          git commit -m "Delta NQ: resultado (${{ inputs.modo }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
