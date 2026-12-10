@@ -224,3 +224,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-09 17:53:21,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 47,521.90 · FTMO fase 1 · meta del día +10,535 · freno en equity 43,406 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-09 17:53:21,contexto,,,,,"13:00 Federal Funds Rate, 13:00 FOMC Economic Projections, 13:00 FOMC Statement, 13:30 FOMC Press Conference · reportaron ayer: [] · hoy: [] / ['AVGO', 'ADBE'] · VIX 21.55 · DÍA DE DECISIÓN DE LA FED: no opera el rango de 30 min"
 2026-12-09 20:55:06,resumen,,,,,"📊 Update del bot Nasdaq (reglas FTMO) — 09-12-2026 | 💰 Cuenta: $47,521.90 | • Rango 30 min: sin operaciones | • Zona de ruido: 1 operación(es) · -484.24 USD | 🧮 Total del día: -484.24 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 10 · lleva -969 de +10,000 · margen mañana $5,000 | 🪩 Sombra FTMO 50K (0.5×) fase 1 · día 10 · hoy -242 · lleva -485 de +5,000 · margen mañana $2,500 | ✅ Sin errores"
+2026-12-10 14:48:11,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-10 14:48:11,tamaño,,,,,"reporte de gigantes (AVGO, ADBE) → ×1.5"
+2026-12-10 14:48:11,sombra,,,,,"ayer cerró en el 88% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-10 14:48:11,tamaño,,,,,volatilidad 14 días 2.35% vs normal 1.46% → peso 0.62 · hoy: rango 30 min 6 MNQ (12 lotes) · zona de ruido 6 MNQ (12 lotes)
+2026-12-10 14:48:11,inicio,,,,,"tramo de la mañana · USTEC · 12 lotes por estrategia (≈6 MNQ) · equity 47,521.90 · FTMO fase 1 · meta del día +11,019 · freno en equity 42,922 · cuenta demo · trabaja hasta las 12:50 NY"
+2026-12-10 14:48:11,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 22.05"
