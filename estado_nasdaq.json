@@ -45,8 +45,8 @@
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 48491.1,
-  "cierre_prev": 47521.9,
-  "dias": 10,
+  "cierre_prev": 49366.06,
+  "dias": 11,
   "listo": false,
   "login": "d4b0cc700447",
   "etapa": "reto"
@@ -70,18 +70,19 @@
    "obj": 55000.0
   },
   "salidas_srv": [
-   332078818
+   332078818,
+   332228588
   ]
  },
  "ftmo_50k": {
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 50000.0,
-  "eq": 49515.4,
-  "cierre_prev": 49515.4,
-  "dias": 10,
+  "eq": 50437.48,
+  "cierre_prev": 50437.48,
+  "dias": 11,
   "listo": false,
-  "ultimo": "2026-12-09"
+  "ultimo": "2026-12-10"
  },
  "historial_ftmo_50k": []
 }
