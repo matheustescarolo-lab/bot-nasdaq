@@ -12,34 +12,25 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Probar fuentes (diagnóstico como anotaciones)
+      - name: Bajar BTCUSDT 5 min (data.binance.vision)
         run: |
-          for u in "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=300&start=2018-01-01T00:00:00Z&end=2018-01-01T10:00:00Z" \
-                   "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=300&limit=10&start=1514764800" \
-                   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2018-01.zip"; do
-            c=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "$u"); echo "::warning::fuente $c $u"
-          done
-      - name: Bajar BTC-USD 5 min (Bitstamp)
-        run: |
-          mkdir -p out
+          pip install -q pandas
+          mkdir -p tmp_c out && cd tmp_c
+          for y in 2018 2019 2020 2021 2022 2023 2024 2025 2026; do for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+            curl -fsSL --retry 3 -o BTCUSDT-5m-$y-$m.zip "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-$y-$m.zip" || echo "sin $y-$m"
+          done; done
+          echo "::warning::zips $(ls *.zip | wc -l)"
           python3 - <<'PY'
-          import time, requests, pandas as pd
-          url = 'https://www.bitstamp.net/api/v2/ohlc/btcusd/'
-          t = int(pd.Timestamp('2018-01-01', tz='UTC').timestamp()); fin = int(time.time()); filas = []
-          while t < fin:
-              ok = False
-              for i in range(5):
-                  try:
-                      r = requests.get(url, params={'step': 300, 'limit': 1000, 'start': t}, timeout=20, headers={'User-Agent': 'Mozilla/5.0'})
-                      r.raise_for_status(); filas += r.json()['data']['ohlc']; ok = True; break
-                  except Exception as e: print('reintento', t, e); time.sleep(3)
-              if not ok: print(f'::warning::falla en {t}'); break
-              t += 300*1000; time.sleep(0.15)
-          d = pd.DataFrame(filas).drop_duplicates('timestamp')
-          d['utc'] = pd.to_datetime(d.timestamp.astype(int), unit='s')
-          for c in ('open', 'high', 'low', 'close', 'volume'): d[c] = d[c].astype(float)
-          d = d.sort_values('utc').rename(columns={'volume': 'vol'})[['utc', 'open', 'high', 'low', 'close', 'vol']]
-          d.to_csv('out/btcusdt_m5_utc.csv.gz', index=False); print(f'::warning::filas {len(d)} {d.utc.min()} {d.utc.max()}')
+          import glob, zipfile, pandas as pd
+          fr = []
+          for z in sorted(glob.glob('*.zip')):
+              with zipfile.ZipFile(z) as zf:
+                  for n in zf.namelist():
+                      d = pd.read_csv(zf.open(n), header=None, usecols=[0, 1, 2, 3, 4, 5], names=['t', 'open', 'high', 'low', 'close', 'vol'])
+                      d = d[pd.to_numeric(d.t, errors='coerce').notna()]; t = d.t.astype('int64')
+                      d['utc'] = pd.to_datetime(t.where(t < 10**14, t // 1000), unit='ms'); fr.append(d.drop(columns='t'))
+          d = pd.concat(fr).sort_values('utc').drop_duplicates('utc')
+          d.to_csv('../out/btcusdt_m5_utc.csv.gz', index=False); print(f'::warning::filas {len(d)} {d.utc.min()} {d.utc.max()}')
           PY
       - name: Guardar en la rama datos-cripto
         run: |

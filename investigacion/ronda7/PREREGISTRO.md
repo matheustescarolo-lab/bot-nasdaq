@@ -1,7 +1,7 @@
 # Ronda 7 — bitcoin en la apertura de Nueva York. Pre-registro (10-dic-2026, antes de bajar los datos)
 
 ## Datos y costos
-- **Datos:** BTC-USD de 5 min (Bitstamp, API pública; Binance y Coinbase fallaron desde GitHub), 2018–2026, recortado a 9:30–16:00 NY (78 velas por día hábil de EE. UU.).
+- **Datos:** BTCUSDT de 5 min (Binance, datos públicos), 2018–2026, recortado a 9:30–16:00 NY (78 velas por día hábil de EE. UU.).
 - **Escala:** cada día los precios de BTC se escalan por (cierre de ayer del NQ / cierre de ayer de BTC). Así, las reglas del bot en dólares (break even $150/MNQ, escalones, etc.) se aplican al mismo % y el resultado queda en «1 MNQ equivalente» de nocional.
 - **Costos de FTMO en cripto:** comisión 0.0325% por lado (anuncio de FTMO, jul-2025) + spread.
   - Central: 0.10% del nocional ida y vuelta.

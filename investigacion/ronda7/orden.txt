@@ -1,1 +1,1 @@
-bajar bitstamp 2026-12-10T01:12:19Z
+bajar binance+pandas 2026-12-10T01:14:08Z
