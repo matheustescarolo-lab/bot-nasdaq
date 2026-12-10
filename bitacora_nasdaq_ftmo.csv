@@ -210,3 +210,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 17:51:57,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 24.42"
 2026-12-10 18:00:59,protege,Zona de ruido,venta,12.0,26203.12,"escalera: asegura +1,200 USD (+100 pts) · llegó a ir +1,803 USD (+150.3 pts) · stop de 26253.12 a 26203.12"
 2026-12-10 18:05:46,protege,Zona de ruido,venta,12.0,26153.12,"escalera: asegura +1,800 USD (+150 pts) · llegó a ir +2,465 USD (+205.4 pts) · stop de 26203.12 a 26153.12"
+2026-12-10 18:06:59,salida,Zona de ruido,compra,12.0,26153.38,"la cerró el servidor por stop · resultado +1,796.88 USD · deal 194959251"
