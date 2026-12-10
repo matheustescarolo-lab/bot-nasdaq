@@ -1,0 +1,1 @@
+HistData 1 min -> 5 min, hora EST fija (UTC-5, sin horario de verano). Ronda 6 (investigacion/ronda6 en main).
