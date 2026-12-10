@@ -7,7 +7,7 @@ AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join
 from comun import R, bot_series, ts
 
 def preparar(f):
-    b = pd.read_csv(f, parse_dates=['utc'])
+    b = pd.read_csv(f); b['utc'] = pd.to_datetime(b.utc, format='mixed')
     b['ny'] = b.utc.dt.tz_localize('UTC').dt.tz_convert('America/New_York').dt.tz_localize(None)
     m = b.ny.dt.hour*60 + b.ny.dt.minute; b = b[(m >= 570) & (m < 960)]
     nq = pd.read_csv(os.path.join(R, 'historia_nas_dukascopy.csv'), parse_dates=['ny']); dias = set(nq.ny.dt.normalize())
