@@ -1,0 +1,29 @@
+name: Datos macro públicos (laboratorio)
+on:
+  push:
+    branches: [main]
+    paths: ['extra/macro/orden.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar índices públicos (riesgo geopolítico, incertidumbre de política económica, liquidez de la Fed)
+        run: |
+          cd extra/macro
+          b() { curl -fsSL -A "Mozilla/5.0" --retry 3 -o "$1" "$2" && echo "OK $1 $(wc -c < "$1")" || echo "FALLA $1 $2"; }
+          b gpr_diario.xls  "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls"
+          b epu_diario.csv  "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv"
+          b fred_liquidez.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL,WTREGEN,RRPONTSYD"
+          ls -la
+      - name: Guardar
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git add extra/macro/*.csv extra/macro/*.xls 2>/dev/null; git commit -q -m "Datos macro públicos (GPR, EPU, liquidez Fed)" || exit 0
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7
+          done
