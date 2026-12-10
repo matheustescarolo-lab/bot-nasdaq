@@ -1,0 +1,63 @@
+name: Datos FX y oro HistData (laboratorio, rama datos-fx)
+# Baja EURUSD, GBPUSD y XAUUSD de 1 min (2011–2026) de histdata.com, los deja en 5 min (24 h, hora EST fija de HistData)
+# y los guarda en la rama aparte datos-fx (para no hacer pesado el checkout del bot en main). No opera.
+on:
+  push:
+    branches: [main]
+    paths: ['investigacion/ronda6/orden.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar y convertir
+        run: |
+          pip install -q histdata pandas
+          mkdir -p tmp_fx out && cd tmp_fx
+          python3 - <<'PY'
+          import time, os
+          from histdata import download_hist_data as dl
+          from histdata.api import Platform as P, TimeFrame as TF
+          for par in ('eurusd', 'gbpusd', 'xauusd'):
+              os.makedirs(par, exist_ok=True); os.chdir(par)
+              for y in range(2011, 2027):
+                  ok = False
+                  for i in range(3):
+                      try: print(par, y, dl(year=str(y), month=None, pair=par, platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE)); ok = True; break
+                      except Exception as e: print('reintento', par, y, e); time.sleep(15)
+                  if not ok:
+                      for m in range(1, 13):
+                          try: print(par, y, m, dl(year=str(y), month=str(m), pair=par, platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE))
+                          except Exception as e: print('sin', par, y, m, e)
+                          time.sleep(3)
+                  time.sleep(4)
+              os.chdir('..')
+          PY
+          python3 - <<'PY'
+          import glob, zipfile, pandas as pd, os
+          for par in ('eurusd', 'gbpusd', 'xauusd'):
+              fr = []
+              for z in sorted(glob.glob(f'{par}/*.zip')):
+                  with zipfile.ZipFile(z) as zf:
+                      for n in zf.namelist():
+                          if n.lower().endswith('.csv'):
+                              fr.append(pd.read_csv(zf.open(n), sep=';', header=None, names=['t', 'open', 'high', 'low', 'close', 'v']))
+              if not fr: print('SIN DATOS', par); continue
+              d = pd.concat(fr); d['est'] = pd.to_datetime(d.t, format='%Y%m%d %H%M%S')
+              d = d.set_index('est').sort_index(); d = d[~d.index.duplicated()]
+              m5 = d.resample('5min', label='left', closed='left').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+              m5.reset_index().to_csv(f'../out/{par}_m5_est.csv.gz', index=False)
+              print(par, len(m5), m5.index.min(), m5.index.max())
+          PY
+          ls -la ../out
+      - name: Guardar en la rama datos-fx
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan datos-fx
+          git rm -rq --cached . ; mkdir -p fx && mv out/*.csv.gz fx/
+          printf 'HistData 1 min -> 5 min, hora EST fija (UTC-5, sin horario de verano). Ronda 6 (investigacion/ronda6 en main).\n' > fx/LEEME.txt
+          git add fx && git commit -q -m "Datos FX/oro HistData 5 min 2011–2026" && git push -q -f origin datos-fx
