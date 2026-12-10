@@ -1,67 +1,140 @@
 {
- "fecha": "2026-12-09",
- "generado_ny": "2026-12-09 12:50",
+ "fecha": "2026-12-10",
+ "generado_ny": "2026-12-10 09:45",
  "errores": {},
  "calendario": [
   {
-   "hora_mx": "13:00",
-   "hora_ny": "14:00",
-   "evento": "Federal Funds Rate",
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "Core CPI m/m",
    "impacto": "High",
-   "estimado": "4.25%",
-   "anterior": "4.00%"
+   "estimado": "0.2%",
+   "anterior": "0.3%"
   },
   {
-   "hora_mx": "13:00",
-   "hora_ny": "14:00",
-   "evento": "FOMC Economic Projections",
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "Core CPI y/y",
    "impacto": "High",
-   "estimado": "",
-   "anterior": ""
+   "estimado": "2.9%",
+   "anterior": "2.6%"
   },
   {
-   "hora_mx": "13:00",
-   "hora_ny": "14:00",
-   "evento": "FOMC Statement",
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "CPI m/m",
    "impacto": "High",
-   "estimado": "",
-   "anterior": ""
+   "estimado": "-0.1%",
+   "anterior": "0.4%"
   },
   {
-   "hora_mx": "13:30",
-   "hora_ny": "14:30",
-   "evento": "FOMC Press Conference",
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "CPI y/y",
    "impacto": "High",
-   "estimado": "",
-   "anterior": ""
+   "estimado": "3.7%",
+   "anterior": "3.7%"
   }
  ],
- "reportes_ayer": [],
- "reportes_hoy": [
+ "reportes_ayer": [
   {
    "simbolo": "AVGO",
-   "hora": "time-after-hours",
+   "hora": "time-not-supplied",
    "estimado_eps": "$3.45",
    "nombre": "Broadcom Inc."
   },
   {
    "simbolo": "ADBE",
-   "hora": "time-after-hours",
+   "hora": "time-not-supplied",
    "estimado_eps": "$5.11",
    "nombre": "Adobe Inc."
   }
  ],
+ "reportes_hoy": [
+  {
+   "simbolo": "COST",
+   "hora": "time-after-hours",
+   "estimado_eps": "$4.92",
+   "nombre": "Costco Wholesale Corporation"
+  }
+ ],
  "titulares": [
-  "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
-  "November home sales plunge nearly 15%, even as prices finally fall",
-  "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
-  "Broadcom set to report earnings as Wall Street grows more skeptical of AI buildout",
-  "PepsiCo shakes up U.S. leadership, halts supply chain changes amid turnaround",
-  "CNBC to launch new digital subscriptions and AI-powered investing tools on Jan. 11",
-  "House Intel Chair Crawford to press Jensen Huang on Chinese espionage risks",
-  "The AI industry’s era of ‘tremendous self-policing’ is over"
+  "U.S. consumer prices dip in November, but annual rate still 3.7%",
+  "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
+  "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+  "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
+  "What bitcoin ETFs are signaling about crypto investor pain tolerance as prices plunge",
+  "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+  "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
+  "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero"
  ],
  "trump": [
+  {
+   "hora": "Thu, 10 Dec 2026 11:12:19 +0000",
+   "texto": "RT   @ realDonaldTrump   We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT  Reposted  Donald J. Trump    We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. Bu",
+   "enlace": "https://www.trumpstruth.org/statuses/43928",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:12:05 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761711368547254    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43929",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:11:53 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43925",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:11:32 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761707692622154    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43926",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:57 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43927",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:33 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761705439002296    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43921",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:22 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43922",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:09:55 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761703060337795    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43923",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:09:46 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43924",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 23:58:10 +0000",
+   "texto": "We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43920",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 21:21:28 +0000",
+   "texto": "The Federal Reserve is doing everything possible to kill the potentially Greatest Economy in the History of America. Rather than raising Rates, they should lower them, with all of that tremendous amount of monetary differential being used to pay down debt — Our Interest Costs would be lowered, and our Economy would soar. The amount of this differential is massive. Instead, the Fed says, “The Econo",
+   "enlace": "https://www.trumpstruth.org/statuses/43919",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Wed, 09 Dec 2026 17:40:45 +0000",
    "texto": "“99% APPROVAL RATING IN THE REPUBLICAN PARTY!” Thank you. President DONALD J. TRUMP",
@@ -115,100 +188,34 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/43911",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 12:04:58 +0000",
-   "texto": "The Ballroom that is being built at the White House is a contribution to the United States of America, not to President Donald J. Trump! It will be permanently owned by our Country, not by me. The people that contributed to this incredible Project are not giving money to me, or to anyone else for that matter, they are giving money for the construction of a Magnificent Building, that has been despe",
-   "enlace": "https://www.trumpstruth.org/statuses/43909",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 12:04:33 +0000",
-   "texto": "Bombshell declassified memo puts Obama inside Crossfire Hurricane probe during 2016 election:   https://  justthenews.com/accountability  /political-ethics/newly-declassified-memo-suggests-obama-involved-russia-probe-during",
-   "enlace": "https://www.trumpstruth.org/statuses/43907",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 12:04:00 +0000",
-   "texto": "Memo Suggests Obama Joined Crossfire Hurricane Meetings:   https://  wisevoter.com/world/us/2026/12  /06/declassified-memo-obama-crossfire-hurricane-meetings",
-   "enlace": "https://www.trumpstruth.org/statuses/43908",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:40:49 +0000",
-   "texto": "The Senate must get All of my Judges approved, IMMEDIATELY. They are great, will be there for many years, and this is our last chance! President DJT",
-   "enlace": "https://www.trumpstruth.org/statuses/43906",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:36:25 +0000",
-   "texto": "RT   @ 1776WeThePeople1776Q   GOOD  Reposted  1776WeThePeople1776 ™    GOOD   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43904",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:35:40 +0000",
-   "texto": "RT: https://truthsocial.com/users/1776WeThePeople1776Q/statuses/117743143512904539 Thank you! President DJT  Quoted  1776WeThePeople1776 ™       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43902",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:34:20 +0000",
-   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43900",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:32:20 +0000",
-   "texto": "https://  truthsocial.com/@1776WeThePeop  le1776Q/117742708759065999",
-   "enlace": "https://www.trumpstruth.org/statuses/43897",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:31:43 +0000",
-   "texto": "RT   @ 1776WeThePeople1776Q     Reposted  1776WeThePeople1776 ™       View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43898",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:31:28 +0000",
-   "texto": "RT   @ 1776WeThePeople1776Q   TRUTH  Reposted  1776WeThePeople1776 ™    TRUTH   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43895",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 11:30:22 +0000",
-   "texto": "Great to see Senator Ted Cruz pushing back on Senators who are doing such damage to “a Transformational Company, Nvidia. We are in a race for Super intelligence, and Nvidia is (was!) perhaps the most important company in the world.” A very sad story!",
-   "enlace": "https://www.trumpstruth.org/statuses/43894",
-   "habla_de_mercado": true
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26757.5,
-  "cierre_anterior": 26713.0,
-  "cambio": 0.0016658555759367921
+  "precio": 26758.5,
+  "cierre_anterior": 26884.25,
+  "cambio": -0.004677459851027965
  },
  "sp_futuro": {
-  "precio": 7249.75,
-  "cierre_anterior": 7261.5,
-  "cambio": -0.0016181229773463146
+  "precio": 7225.0,
+  "cierre_anterior": 7264.25,
+  "cambio": -0.005403173073613932
  },
  "vix": {
-  "precio": 21.55,
-  "cierre_anterior": 21.829999923706055,
-  "cambio": -0.012826382257655977
+  "precio": 22.05,
+  "cierre_anterior": 20.729999542236328,
+  "cambio": 0.0636758556156376
  },
  "vix9d": {
-  "precio": 23.66,
-  "cierre_anterior": 23.3700008392334,
-  "cambio": 0.01240903510280389
+  "precio": 21.69,
+  "cierre_anterior": 21.690000534057617,
+  "cambio": -2.4622296090903717e-08
  },
  "dealers": {
-  "fecha": "2026-12-08",
-  "dix": 0.442,
-  "dix_pct": 0.32,
-  "gex": 2.67,
-  "gex_pct": 0.18
+  "fecha": "2026-12-09",
+  "dix": 0.4371,
+  "dix_pct": 0.25,
+  "gex": 1.17,
+  "gex_pct": 0.1
  },
  "fondos": {
   "reporte": "2026-12-01",
@@ -217,27 +224,26 @@
   "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-08": 37,
-  "2026-12-09": 38
+  "2026-12-09": 26,
+  "2026-12-10": 33
  },
  "marcas": {
-  "decision_fed": true,
+  "decision_fed": false,
   "minutas_fed": false,
-  "cpi": false,
+  "cpi": true,
   "empleo_nfp": false,
   "pce": false,
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [
-   "AVGO",
-   "ADBE"
+   "COST"
   ],
-  "gap_nasdaq_futuro": 0.0016658555759367921,
-  "vix": 21.55,
-  "vix9d_vix": 1.071,
-  "dix_pct": 0.32,
-  "gex_pct": 0.18,
+  "gap_nasdaq_futuro": -0.004677459851027965,
+  "vix": 22.05,
+  "vix9d_vix": 1.046,
+  "dix_pct": 0.25,
+  "gex_pct": 0.1,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 3
+  "trump_posts_de_mercado": 4
  }
 }

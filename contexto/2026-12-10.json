@@ -1,0 +1,249 @@
+{
+ "fecha": "2026-12-10",
+ "generado_ny": "2026-12-10 09:45",
+ "errores": {},
+ "calendario": [
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "Core CPI m/m",
+   "impacto": "High",
+   "estimado": "0.2%",
+   "anterior": "0.3%"
+  },
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "Core CPI y/y",
+   "impacto": "High",
+   "estimado": "2.9%",
+   "anterior": "2.6%"
+  },
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "CPI m/m",
+   "impacto": "High",
+   "estimado": "-0.1%",
+   "anterior": "0.4%"
+  },
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "CPI y/y",
+   "impacto": "High",
+   "estimado": "3.7%",
+   "anterior": "3.7%"
+  }
+ ],
+ "reportes_ayer": [
+  {
+   "simbolo": "AVGO",
+   "hora": "time-not-supplied",
+   "estimado_eps": "$3.45",
+   "nombre": "Broadcom Inc."
+  },
+  {
+   "simbolo": "ADBE",
+   "hora": "time-not-supplied",
+   "estimado_eps": "$5.11",
+   "nombre": "Adobe Inc."
+  }
+ ],
+ "reportes_hoy": [
+  {
+   "simbolo": "COST",
+   "hora": "time-after-hours",
+   "estimado_eps": "$4.92",
+   "nombre": "Costco Wholesale Corporation"
+  }
+ ],
+ "titulares": [
+  "U.S. consumer prices dip in November, but annual rate still 3.7%",
+  "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
+  "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+  "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
+  "What bitcoin ETFs are signaling about crypto investor pain tolerance as prices plunge",
+  "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+  "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
+  "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero"
+ ],
+ "trump": [
+  {
+   "hora": "Thu, 10 Dec 2026 11:12:19 +0000",
+   "texto": "RT   @ realDonaldTrump   We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT  Reposted  Donald J. Trump    We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. Bu",
+   "enlace": "https://www.trumpstruth.org/statuses/43928",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:12:05 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761711368547254    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43929",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:11:53 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43925",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:11:32 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761707692622154    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43926",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:57 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43927",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:33 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761705439002296    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43921",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:10:22 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43922",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:09:55 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117761703060337795    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43923",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 11:09:46 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43924",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 23:58:10 +0000",
+   "texto": "We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43920",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 21:21:28 +0000",
+   "texto": "The Federal Reserve is doing everything possible to kill the potentially Greatest Economy in the History of America. Rather than raising Rates, they should lower them, with all of that tremendous amount of monetary differential being used to pay down debt — Our Interest Costs would be lowered, and our Economy would soar. The amount of this differential is massive. Instead, the Fed says, “The Econo",
+   "enlace": "https://www.trumpstruth.org/statuses/43919",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 17:40:45 +0000",
+   "texto": "“99% APPROVAL RATING IN THE REPUBLICAN PARTY!” Thank you. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43918",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 13:47:10 +0000",
+   "texto": "It is my Great Honor to endorse America First Patriot, Gabe Firment, who is running to represent the wonderful people of Louisiana's 5th Congressional District!  A Highly Respected State Representative, Small Business Owner, and Civic Leader, prior to running for Congress, Gabe has dedicated his life to serving his Community. As your next Congressman, Gabe will fight tirelessly to Grow our Economy",
+   "enlace": "https://www.trumpstruth.org/statuses/43917",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 13:45:46 +0000",
+   "texto": "It is my Great Honor to endorse MAGA Warrior, Blake Miguez, who is running to represent the tremendous people of Louisiana's 6th Congressional District!  A Seventh Generation Louisianian, and very popular State Senator, Blake has dedicated his life to serving his Community. As your next Congressman, Blake will work tirelessly to Champion our Amazing Farmers and Ranchers, Grow our Economy, Cut Taxe",
+   "enlace": "https://www.trumpstruth.org/statuses/43916",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:48:46 +0000",
+   "texto": "Steven Cheung, a man who has contributed so much Talent and Good to the Trump Administration, will be leaving Public Service at the end of the month in order to pursue what will be, without question, a very successful career in the Private Sector. Steven is highly talented, and will be greatly missed but, will always be nearby when the Trump Administration asks for advice on subjects big and small",
+   "enlace": "https://www.trumpstruth.org/statuses/43915",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:47:09 +0000",
+   "texto": "Matt Brasseaux, my White House Political Director, is one of the brightest political minds in the Country, and has done a tremendous job serving in my Administration. Matt was great for me in the 2024 Presidential Race when we won in record numbers, obtaining seven out of seven Swing States, 86% of American Counties, 2700 to 525, the first Republican in decades to win the Popular Vote, by a lot, t",
+   "enlace": "https://www.trumpstruth.org/statuses/43914",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 09 Dec 2026 00:26:15 +0000",
+   "texto": "To Members of the Federal Reserve Board:  These Numbers are not sustainable for the United States of America. We are the Country that grants and permits Success to all of those who pay a far lower Interest Rate than the U.S. It’s ridiculous, and very unfair! With the swipe of my pen, they would all be out of business. Their surpluses would disappear. The United States should pay the Lowest Interes",
+   "enlace": "https://www.trumpstruth.org/statuses/43913",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 20:07:33 +0000",
+   "texto": "I am pleased to inform the loved ones of those killed by Nidal Hasan that, for numerous reasons, and at the request of many, I am hereby declaring his violent and vicious attack to be an Act of Terrorism, and that the number of people killed will be, from this point forth, 14, which includes the baby of Francheska Velez. Thank you for your attention to this matter. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/43912",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:45:00 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43910",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 08 Dec 2026 18:44:53 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43911",
+   "habla_de_mercado": false
+  }
+ ],
+ "nasdaq_futuro": {
+  "precio": 26758.5,
+  "cierre_anterior": 26884.25,
+  "cambio": -0.004677459851027965
+ },
+ "sp_futuro": {
+  "precio": 7225.0,
+  "cierre_anterior": 7264.25,
+  "cambio": -0.005403173073613932
+ },
+ "vix": {
+  "precio": 22.05,
+  "cierre_anterior": 20.729999542236328,
+  "cambio": 0.0636758556156376
+ },
+ "vix9d": {
+  "precio": 21.69,
+  "cierre_anterior": 21.690000534057617,
+  "cambio": -2.4622296090903717e-08
+ },
+ "dealers": {
+  "fecha": "2026-12-09",
+  "dix": 0.4371,
+  "dix_pct": 0.25,
+  "gex": 1.17,
+  "gex_pct": 0.1
+ },
+ "fondos": {
+  "reporte": "2026-12-01",
+  "neto_apalancados": -0.0459,
+  "cambio_semana": -0.0354,
+  "lectura": "recortaron fuerte"
+ },
+ "reportes_filas": {
+  "2026-12-09": 26,
+  "2026-12-10": 33
+ },
+ "marcas": {
+  "decision_fed": false,
+  "minutas_fed": false,
+  "cpi": true,
+  "empleo_nfp": false,
+  "pce": false,
+  "gigantes_reportaron_ayer_tras_cierre": [],
+  "gigantes_reportan_hoy_antes": [],
+  "gigantes_reportan_hoy_tras_cierre": [
+   "COST"
+  ],
+  "gap_nasdaq_futuro": -0.004677459851027965,
+  "vix": 22.05,
+  "vix9d_vix": 1.046,
+  "dix_pct": 0.25,
+  "gex_pct": 0.1,
+  "fondos_semana": "recortaron fuerte",
+  "trump_posts_de_mercado": 4
+ }
+}
