@@ -12,11 +12,14 @@
  "dia": {
   "fecha": "2026-12-10",
   "eq_inicio": 97446.0,
-  "min_eq": 97446.0,
+  "min_eq": 96030.24,
   "cerrado": false,
   "quemado": false,
   "meta": 12604.0,
   "piso": 92446.0,
-  "obj": 110000.0
+  "obj": 110000.0,
+  "salidas_srv": [
+   194904870
+  ]
  }
 }
