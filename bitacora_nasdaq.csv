@@ -248,3 +248,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 17:53:23,inicio,,,,,"tramo de la tarde · USTEC · 12 lotes por estrategia (≈6 MNQ) · equity 47,889.94 · FTMO fase 1 · meta del día +11,019 · freno en equity 42,922 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-10 17:53:23,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 24.42"
 2026-12-10 18:00:59,protege,Zona de ruido,venta,12.0,26198.92,"escalera: asegura +1,200 USD (+100 pts) · llegó a ir +1,809 USD (+150.7 pts) · stop de 26248.92 a 26198.92"
+2026-12-10 18:05:46,protege,Zona de ruido,venta,12.0,26148.92,"escalera: asegura +1,800 USD (+150 pts) · llegó a ir +2,476 USD (+206.3 pts) · stop de 26198.92 a 26148.92"
