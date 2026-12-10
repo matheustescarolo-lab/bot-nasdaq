@@ -12,24 +12,34 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Bajar BTC-USD 5 min (API pública de Coinbase; Binance bloquea IPs de EE. UU.)
+      - name: Probar fuentes (diagnóstico como anotaciones)
+        run: |
+          for u in "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=300&start=2018-01-01T00:00:00Z&end=2018-01-01T10:00:00Z" \
+                   "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=300&limit=10&start=1514764800" \
+                   "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2018-01.zip"; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "$u"); echo "::warning::fuente $c $u"
+          done
+      - name: Bajar BTC-USD 5 min (Bitstamp)
         run: |
           mkdir -p out
           python3 - <<'PY'
           import time, requests, pandas as pd
-          url = 'https://api.exchange.coinbase.com/products/BTC-USD/candles'
-          t = pd.Timestamp('2018-01-01', tz='UTC'); fin = pd.Timestamp.now(tz='UTC'); filas = []; paso = pd.Timedelta(minutes=5*300)
+          url = 'https://www.bitstamp.net/api/v2/ohlc/btcusd/'
+          t = int(pd.Timestamp('2018-01-01', tz='UTC').timestamp()); fin = int(time.time()); filas = []
           while t < fin:
+              ok = False
               for i in range(5):
                   try:
-                      r = requests.get(url, params={'granularity': 300, 'start': t.isoformat(), 'end': (t+paso).isoformat()}, timeout=20, headers={'User-Agent': 'lab'})
-                      if r.status_code == 429: time.sleep(2); continue
-                      r.raise_for_status(); filas += r.json(); break
+                      r = requests.get(url, params={'step': 300, 'limit': 1000, 'start': t}, timeout=20, headers={'User-Agent': 'Mozilla/5.0'})
+                      r.raise_for_status(); filas += r.json()['data']['ohlc']; ok = True; break
                   except Exception as e: print('reintento', t, e); time.sleep(3)
-              t += paso; time.sleep(0.12)
-          d = pd.DataFrame(filas, columns=['t', 'low', 'high', 'open', 'close', 'vol']).drop_duplicates('t').sort_values('t')
-          d['utc'] = pd.to_datetime(d.t, unit='s'); d = d[['utc', 'open', 'high', 'low', 'close', 'vol']]
-          d.to_csv('out/btcusdt_m5_utc.csv.gz', index=False); print(len(d), d.utc.min(), d.utc.max())
+              if not ok: print(f'::warning::falla en {t}'); break
+              t += 300*1000; time.sleep(0.15)
+          d = pd.DataFrame(filas).drop_duplicates('timestamp')
+          d['utc'] = pd.to_datetime(d.timestamp.astype(int), unit='s')
+          for c in ('open', 'high', 'low', 'close', 'volume'): d[c] = d[c].astype(float)
+          d = d.sort_values('utc').rename(columns={'volume': 'vol'})[['utc', 'open', 'high', 'low', 'close', 'vol']]
+          d.to_csv('out/btcusdt_m5_utc.csv.gz', index=False); print(f'::warning::filas {len(d)} {d.utc.min()} {d.utc.max()}')
           PY
       - name: Guardar en la rama datos-cripto
         run: |
