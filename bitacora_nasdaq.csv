@@ -241,3 +241,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 17:00:06,entrada,Zona de ruido,venta,12.0,26298.92,"cerró fuera de la zona de ruido · chequeo 12:00 NY: cierre 26,296.67 · zona 26,347.43–27,049.80 · VWAP 26,523.83 · stop 26,558.03 · deslizamiento -3.84 pts · vs cierre del chequeo 26,296.67: -2.25 pts · orden 398034247"
 2026-12-10 17:49:30,protege,Zona de ruido,venta,12.0,26248.92,"escalera: asegura +600 USD (+50 pts) · llegó a ir +1,207 USD (+100.6 pts) · stop de 26558.03 a 26248.92"
 2026-12-10 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-10 17:53:23,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-10 17:53:23,tamaño,,,,,"reporte de gigantes (AVGO, ADBE) → ×1.5"
+2026-12-10 17:53:23,sombra,,,,,"ayer cerró en el 88% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-10 17:53:23,tamaño,,,,,volatilidad 14 días 2.35% vs normal 1.46% → peso 0.62 · hoy: rango 30 min 6 MNQ (12 lotes) · zona de ruido 6 MNQ (12 lotes)
+2026-12-10 17:53:23,inicio,,,,,"tramo de la tarde · USTEC · 12 lotes por estrategia (≈6 MNQ) · equity 47,889.94 · FTMO fase 1 · meta del día +11,019 · freno en equity 42,922 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-10 17:53:23,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 24.42"
