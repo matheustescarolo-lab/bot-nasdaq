@@ -201,3 +201,10 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 17:00:06,entrada,Zona de ruido,venta,12.0,26303.93,"cerró fuera de la zona de ruido · chequeo 12:00 NY: cierre 26,302.53 · zona 26,353.23–27,057.93 · VWAP 26,533.52 · stop 26,566.96 · deslizamiento -0.00 pts · vs cierre del chequeo 26,302.53: -1.40 pts · orden 208864062"
 2026-12-10 17:49:31,protege,Zona de ruido,venta,12.0,26253.12,"escalera: asegura +600 USD (+50 pts) · llegó a ir +1,202 USD (+100.2 pts) · stop de 26566.96 a 26253.12"
 2026-12-10 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-10 17:51:56,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-10 17:51:56,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-10 17:51:56,tamaño,,,,,"reporte de gigantes (AVGO, ADBE) → ×1.5"
+2026-12-10 17:51:57,sombra,,,,,"ayer cerró en el 88% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-10 17:51:57,tamaño,,,,,volatilidad 14 días 2.35% vs normal 1.45% → peso 0.62 · hoy: rango 30 min 6 MNQ (12 lotes) · zona de ruido 6 MNQ (12 lotes)
+2026-12-10 17:51:57,inicio,,,,,"tramo de la tarde · US100.cash · 12 lotes por estrategia (≈6 MNQ) · equity 97,686.24 · FTMO fase 1 · meta del día +12,604 · freno en equity 92,846 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-10 17:51:57,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 24.42"
