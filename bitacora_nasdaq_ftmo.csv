@@ -191,3 +191,6 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 14:47:11,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 22.05"
 2026-12-10 15:00:04,pendiente,Rango 30 min,compra,12.0,27002.99,"compra si rompe arriba del rango de 30 min (26,555.98–27,002.98) · stop de seguridad a $4,500 · stop 26,627.99 · orden 208790762"
 2026-12-10 15:00:04,pendiente,Rango 30 min,venta,12.0,26555.97,"venta si rompe abajo del rango de 30 min (26,555.98–27,002.98) · stop de seguridad a $4,500 · stop 26,930.97 · orden 208790764"
+2026-12-10 15:18:25,cancela,Rango 30 min,compra,12.0,27002.99,orden pendiente cancelada: se llenó la del otro lado
+2026-12-10 15:18:25,entrada,Rango 30 min,venta,12.0,26551.52,"se llenó la orden pendiente del rango de 30 min (26,555.98–27,002.98) · deslizamiento +4.46 pts · stop 26,930.97 · posición 208790764"
+2026-12-10 15:18:25,protege,Rango 30 min,venta,12.0,26926.52,"stop de seguridad (máx $4,500 desde la entrada; margen realizado antes del freno $4,600) · stop de 26930.97 a 26926.52 · posición 208790764"
