@@ -9,27 +9,27 @@ permissions:
 jobs:
   bajar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Bajar BTCUSDT 5 min (data.binance.vision)
+      - name: Bajar BTC-USD 5 min (API pública de Coinbase; Binance bloquea IPs de EE. UU.)
         run: |
-          mkdir -p tmp_c out && cd tmp_c
-          for y in 2018 2019 2020 2021 2022 2023 2024 2025 2026; do for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
-            curl -fsSL --retry 3 -o BTCUSDT-5m-$y-$m.zip "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-$y-$m.zip" || echo "sin $y-$m"
-          done; done
-          ls | wc -l
+          mkdir -p out
           python3 - <<'PY'
-          import glob, zipfile, pandas as pd
-          fr = []
-          for z in sorted(glob.glob('*.zip')):
-              with zipfile.ZipFile(z) as zf:
-                  for n in zf.namelist():
-                      d = pd.read_csv(zf.open(n), header=None, usecols=[0, 1, 2, 3, 4, 5], names=['t', 'open', 'high', 'low', 'close', 'vol'])
-                      d = d[pd.to_numeric(d.t, errors='coerce').notna()]; t = d.t.astype('int64')
-                      d['utc'] = pd.to_datetime(t.where(t < 10**14, t // 1000), unit='ms'); fr.append(d.drop(columns='t'))
-          d = pd.concat(fr).sort_values('utc').drop_duplicates('utc')
-          d.to_csv('../out/btcusdt_m5_utc.csv.gz', index=False); print(len(d), d.utc.min(), d.utc.max())
+          import time, requests, pandas as pd
+          url = 'https://api.exchange.coinbase.com/products/BTC-USD/candles'
+          t = pd.Timestamp('2018-01-01', tz='UTC'); fin = pd.Timestamp.now(tz='UTC'); filas = []; paso = pd.Timedelta(minutes=5*300)
+          while t < fin:
+              for i in range(5):
+                  try:
+                      r = requests.get(url, params={'granularity': 300, 'start': t.isoformat(), 'end': (t+paso).isoformat()}, timeout=20, headers={'User-Agent': 'lab'})
+                      if r.status_code == 429: time.sleep(2); continue
+                      r.raise_for_status(); filas += r.json(); break
+                  except Exception as e: print('reintento', t, e); time.sleep(3)
+              t += paso; time.sleep(0.12)
+          d = pd.DataFrame(filas, columns=['t', 'low', 'high', 'open', 'close', 'vol']).drop_duplicates('t').sort_values('t')
+          d['utc'] = pd.to_datetime(d.t, unit='s'); d = d[['utc', 'open', 'high', 'low', 'close', 'vol']]
+          d.to_csv('out/btcusdt_m5_utc.csv.gz', index=False); print(len(d), d.utc.min(), d.utc.max())
           PY
       - name: Guardar en la rama datos-cripto
         run: |
