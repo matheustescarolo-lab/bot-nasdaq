@@ -189,3 +189,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-10 14:47:11,tamaño,,,,,volatilidad 14 días 2.35% vs normal 1.45% → peso 0.62 · hoy: rango 30 min 6 MNQ (12 lotes) · zona de ruido 6 MNQ (12 lotes)
 2026-12-10 14:47:11,inicio,,,,,"tramo de la mañana · US100.cash · 12 lotes por estrategia (≈6 MNQ) · equity 97,446.00 · FTMO fase 1 · meta del día +12,604 · freno en equity 92,846 · cuenta FTMO · trabaja hasta las 12:50 NY"
 2026-12-10 14:47:11,contexto,,,,,"07:30 Core CPI m/m, 07:30 Core CPI y/y, 07:30 CPI m/m, 07:30 CPI y/y · reportaron ayer: [] · hoy: [] / ['COST'] · VIX 22.05"
+2026-12-10 15:00:04,pendiente,Rango 30 min,compra,12.0,27002.99,"compra si rompe arriba del rango de 30 min (26,555.98–27,002.98) · stop de seguridad a $4,500 · stop 26,627.99 · orden 208790762"
+2026-12-10 15:00:04,pendiente,Rango 30 min,venta,12.0,26555.97,"venta si rompe abajo del rango de 30 min (26,555.98–27,002.98) · stop de seguridad a $4,500 · stop 26,930.97 · orden 208790764"
