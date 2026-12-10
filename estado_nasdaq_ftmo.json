@@ -3,8 +3,8 @@
   "fase": 1,
   "inicio": "2026-12-02",
   "base": 100000.0,
-  "cierre_prev": 97446.0,
-  "dias": 5,
+  "cierre_prev": 99301.92,
+  "dias": 6,
   "listo": false,
   "login": "d68984454eef",
   "etapa": "fase1"
@@ -13,13 +13,15 @@
   "fecha": "2026-12-10",
   "eq_inicio": 97446.0,
   "min_eq": 96030.24,
-  "cerrado": false,
+  "cerrado": true,
   "quemado": false,
   "meta": 12604.0,
   "piso": 92446.0,
   "obj": 110000.0,
   "salidas_srv": [
-   194904870
-  ]
+   194904870,
+   194959251
+  ],
+  "resumido": "2026-12-10"
  }
 }
