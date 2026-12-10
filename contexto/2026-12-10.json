@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-10",
- "generado_ny": "2026-12-10 09:45",
+ "generado_ny": "2026-12-10 12:50",
  "errores": {},
  "calendario": [
   {
@@ -59,13 +59,13 @@
   }
  ],
  "titulares": [
-  "U.S. consumer prices dip in November, but annual rate still 3.7%",
-  "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
   "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+  "Here's the inflation breakdown for November 2026 — in one chart",
+  "Congress tries to squeeze chip export controls through year-end logjam",
+  "Nvidia’s China problem: A map through the indictments",
+  "Nvidia CEO Jensen Huang to make third congressional appearance in 10 days",
+  "Unemployment cyberattacks disrupt state benefits websites. What jobless workers should know",
   "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
-  "What bitcoin ETFs are signaling about crypto investor pain tolerance as prices plunge",
-  "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
-  "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
   "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero"
  ],
  "trump": [
@@ -191,24 +191,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26758.5,
+  "precio": 26263.5,
   "cierre_anterior": 26884.25,
-  "cambio": -0.004677459851027965
+  "cambio": -0.023089727256665138
  },
  "sp_futuro": {
-  "precio": 7225.0,
+  "precio": 7105.5,
   "cierre_anterior": 7264.25,
-  "cambio": -0.005403173073613932
+  "cambio": -0.021853598100285643
  },
  "vix": {
-  "precio": 22.05,
+  "precio": 24.42,
   "cierre_anterior": 20.729999542236328,
-  "cambio": 0.0636758556156376
+  "cambio": 0.17800292036888288
  },
  "vix9d": {
-  "precio": 21.69,
+  "precio": 25.89,
   "cierre_anterior": 21.690000534057617,
-  "cambio": -2.4622296090903717e-08
+  "cambio": 0.1936375916334141
  },
  "dealers": {
   "fecha": "2026-12-09",
@@ -225,7 +225,7 @@
  },
  "reportes_filas": {
   "2026-12-09": 26,
-  "2026-12-10": 33
+  "2026-12-10": 32
  },
  "marcas": {
   "decision_fed": false,
@@ -238,8 +238,8 @@
   "gigantes_reportan_hoy_tras_cierre": [
    "COST"
   ],
-  "gap_nasdaq_futuro": -0.004677459851027965,
-  "vix": 22.05,
+  "gap_nasdaq_futuro": -0.023089727256665138,
+  "vix": 24.42,
   "vix9d_vix": 1.046,
   "dix_pct": 0.25,
   "gex_pct": 0.1,
