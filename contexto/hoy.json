@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-11",
- "generado_ny": "2026-12-11 09:45",
+ "generado_ny": "2026-12-11 12:50",
  "errores": {},
  "calendario": [
   {
@@ -22,16 +22,22 @@
  ],
  "reportes_hoy": [],
  "titulares": [
-  "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+  "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+  "Congress gets closer to averting government shutdown after Senate vote",
+  "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+  "Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine",
   "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
-  "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
-  "‘Tis the season for cord adding. Why are some TV viewers plugging back in now?",
-  "Who is Gadi Eisenkot, Israel’s new prime minister?",
-  "U.S. House advances resolution to halt Iran war as government shutdown looms",
-  "White House, Lisa Cook lawyer clash over evidence sharing as clock ticks before hearing",
-  "Principal outage: What to know as millions of customers can’t access 401(k)s"
+  "The CoreWeave panic is overdone. Here's why",
+  "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
+  "U.S. hemp THC restrictions take effect after shoppers rush to stock up"
  ],
  "trump": [
+  {
+   "hora": "Fri, 11 Dec 2026 17:04:58 +0000",
+   "texto": "I had a very productive conversation with President Vladimir Putin, of Russia, during which he agreed to a Holiday Ceasefire from December 31st through January 2nd, and again from January 6th through January 8th, with each Ceasefire beginning at one minute past midnight. My hope is that the people of Russia and Ukraine will be able to welcome the New Year and celebrate Orthodox Christmas in PEACE.",
+   "enlace": "https://www.trumpstruth.org/statuses/43932",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Fri, 11 Dec 2026 00:30:21 +0000",
    "texto": "THE FED IS KILLING THE MARKET!!! President DJT",
@@ -145,33 +151,27 @@
    "texto": "To Members of the Federal Reserve Board:  These Numbers are not sustainable for the United States of America. We are the Country that grants and permits Success to all of those who pay a far lower Interest Rate than the U.S. It’s ridiculous, and very unfair! With the swipe of my pen, they would all be out of business. Their surpluses would disappear. The United States should pay the Lowest Interes",
    "enlace": "https://www.trumpstruth.org/statuses/43913",
    "habla_de_mercado": true
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 20:07:33 +0000",
-   "texto": "I am pleased to inform the loved ones of those killed by Nidal Hasan that, for numerous reasons, and at the request of many, I am hereby declaring his violent and vicious attack to be an Act of Terrorism, and that the number of people killed will be, from this point forth, 14, which includes the baby of Francheska Velez. Thank you for your attention to this matter. President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43912",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26056.75,
+  "precio": 26396.25,
   "cierre_anterior": 26015.0,
-  "cambio": 0.0016048433596003164
+  "cambio": 0.014655006726888242
  },
  "sp_futuro": {
-  "precio": 7060.5,
+  "precio": 7100.5,
   "cierre_anterior": 7053.0,
-  "cambio": 0.001063377286261158
+  "cambio": 0.006734722812987481
  },
  "vix": {
-  "precio": 26.06,
+  "precio": 23.42,
   "cierre_anterior": 26.229999542236328,
-  "cambio": -0.006481111140036133
+  "cambio": -0.10712922574442219
  },
  "vix9d": {
-  "precio": 28.34,
+  "precio": 24.01,
   "cierre_anterior": 28.34000015258789,
-  "cambio": -5.38418809536978e-09
+  "cambio": -0.15278758395463488
  },
  "dealers": {
   "fecha": "2026-12-10",
@@ -199,12 +199,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.0016048433596003164,
-  "vix": 26.06,
+  "gap_nasdaq_futuro": 0.014655006726888242,
+  "vix": 23.42,
   "vix9d_vix": 1.08,
   "dix_pct": 0.63,
   "gex_pct": 0.03,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 6
+  "trump_posts_de_mercado": 7
  }
 }
