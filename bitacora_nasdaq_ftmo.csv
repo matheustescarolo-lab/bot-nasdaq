@@ -223,3 +223,11 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-11 14:47:20,filtro,,,,,ayer el Nasdaq cerró -3.06%: hoy no opera la zona de ruido ni el rango de 30 min
 2026-12-11 14:47:20,contexto,,,,,13:00 FOMC Member Waller Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 26.06
 2026-12-11 17:50:03,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-11 17:52:08,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-11 17:52:08,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-11 17:52:08,tamaño,,,,,reporte de gigantes (COST) → ×1.5
+2026-12-11 17:52:08,sombra,,,,,"ayer cerró en el 3% de su rango: zona de ruido sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-11 17:52:08,tamaño,,,,,volatilidad 14 días 2.61% vs normal 1.45% → peso 0.56 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-11 17:52:08,inicio,,,,,"tramo de la tarde · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 99,301.92 · FTMO fase 1 · meta del día +10,748 · freno en equity 94,702 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-11 17:52:08,filtro,,,,,ayer el Nasdaq cerró -3.24%: hoy no opera la zona de ruido ni el rango de 30 min
+2026-12-11 17:52:08,contexto,,,,,13:00 FOMC Member Waller Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 23.42
