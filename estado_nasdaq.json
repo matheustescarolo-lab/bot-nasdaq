@@ -55,7 +55,7 @@
   "fecha": "2026-12-11",
   "eq_inicio": 49366.06,
   "min_eq": 49366.06,
-  "cerrado": false,
+  "cerrado": true,
   "quemado": false,
   "meta": 9175.04,
   "piso": 44366.06,
@@ -69,7 +69,8 @@
    "piso": 47937.48,
    "obj": 55000.0
   },
-  "salidas_srv": []
+  "salidas_srv": [],
+  "resumido": "2026-12-11"
  },
  "ftmo_50k": {
   "fase": 1,
@@ -79,7 +80,7 @@
   "cierre_prev": 50437.48,
   "dias": 11,
   "listo": false,
-  "ultimo": "2026-12-10"
+  "ultimo": "2026-12-11"
  },
  "historial_ftmo_50k": []
 }
