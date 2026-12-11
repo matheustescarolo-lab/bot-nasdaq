@@ -1,74 +1,49 @@
 {
- "fecha": "2026-12-10",
- "generado_ny": "2026-12-10 12:50",
+ "fecha": "2026-12-11",
+ "generado_ny": "2026-12-11 09:45",
  "errores": {},
  "calendario": [
   {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Core CPI m/m",
-   "impacto": "High",
-   "estimado": "0.2%",
-   "anterior": "0.3%"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Core CPI y/y",
-   "impacto": "High",
-   "estimado": "2.9%",
-   "anterior": "2.6%"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "CPI m/m",
-   "impacto": "High",
-   "estimado": "-0.1%",
-   "anterior": "0.4%"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "CPI y/y",
-   "impacto": "High",
-   "estimado": "3.7%",
-   "anterior": "3.7%"
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Member Waller Speaks",
+   "impacto": "Medium",
+   "estimado": "",
+   "anterior": ""
   }
  ],
  "reportes_ayer": [
   {
-   "simbolo": "AVGO",
-   "hora": "time-not-supplied",
-   "estimado_eps": "$3.45",
-   "nombre": "Broadcom Inc."
-  },
-  {
-   "simbolo": "ADBE",
-   "hora": "time-not-supplied",
-   "estimado_eps": "$5.11",
-   "nombre": "Adobe Inc."
-  }
- ],
- "reportes_hoy": [
-  {
    "simbolo": "COST",
-   "hora": "time-after-hours",
+   "hora": "time-not-supplied",
    "estimado_eps": "$4.92",
    "nombre": "Costco Wholesale Corporation"
   }
  ],
+ "reportes_hoy": [],
  "titulares": [
-  "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-  "Here's the inflation breakdown for November 2026 — in one chart",
-  "Congress tries to squeeze chip export controls through year-end logjam",
-  "Nvidia’s China problem: A map through the indictments",
-  "Nvidia CEO Jensen Huang to make third congressional appearance in 10 days",
-  "Unemployment cyberattacks disrupt state benefits websites. What jobless workers should know",
-  "Mamdani-backed Amazon delivery bill faces vote next week, targeting tech giant’s NYC network",
-  "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero"
+  "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+  "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
+  "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
+  "‘Tis the season for cord adding. Why are some TV viewers plugging back in now?",
+  "Who is Gadi Eisenkot, Israel’s new prime minister?",
+  "U.S. House advances resolution to halt Iran war as government shutdown looms",
+  "White House, Lisa Cook lawyer clash over evidence sharing as clock ticks before hearing",
+  "Principal outage: What to know as millions of customers can’t access 401(k)s"
  ],
  "trump": [
+  {
+   "hora": "Fri, 11 Dec 2026 00:30:21 +0000",
+   "texto": "THE FED IS KILLING THE MARKET!!! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/43931",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Thu, 10 Dec 2026 19:12:15 +0000",
+   "texto": "The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars. Their Interest Rate Policy is INSANE! If they would lower Rates, they would save 660 Billion Dollars for each point, open the Housing Market, and allow our Country to start making serious money — and immediately use that money to pay down debt. It’s almost as though they want to see our Country do badl",
+   "enlace": "https://www.trumpstruth.org/statuses/43930",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Thu, 10 Dec 2026 11:12:19 +0000",
    "texto": "RT   @ realDonaldTrump   We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT  Reposted  Donald J. Trump    We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. Bu",
@@ -176,46 +151,34 @@
    "texto": "I am pleased to inform the loved ones of those killed by Nidal Hasan that, for numerous reasons, and at the request of many, I am hereby declaring his violent and vicious attack to be an Act of Terrorism, and that the number of people killed will be, from this point forth, 14, which includes the baby of Francheska Velez. Thank you for your attention to this matter. President DONALD J. TRUMP",
    "enlace": "https://www.trumpstruth.org/statuses/43912",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 18:45:00 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43910",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Tue, 08 Dec 2026 18:44:53 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43911",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26263.5,
-  "cierre_anterior": 26884.25,
-  "cambio": -0.023089727256665138
+  "precio": 26056.75,
+  "cierre_anterior": 26015.0,
+  "cambio": 0.0016048433596003164
  },
  "sp_futuro": {
-  "precio": 7105.5,
-  "cierre_anterior": 7264.25,
-  "cambio": -0.021853598100285643
+  "precio": 7060.5,
+  "cierre_anterior": 7053.0,
+  "cambio": 0.001063377286261158
  },
  "vix": {
-  "precio": 24.42,
-  "cierre_anterior": 20.729999542236328,
-  "cambio": 0.17800292036888288
+  "precio": 26.06,
+  "cierre_anterior": 26.229999542236328,
+  "cambio": -0.006481111140036133
  },
  "vix9d": {
-  "precio": 25.89,
-  "cierre_anterior": 21.690000534057617,
-  "cambio": 0.1936375916334141
+  "precio": 28.34,
+  "cierre_anterior": 28.34000015258789,
+  "cambio": -5.38418809536978e-09
  },
  "dealers": {
-  "fecha": "2026-12-09",
-  "dix": 0.4371,
-  "dix_pct": 0.25,
-  "gex": 1.17,
-  "gex_pct": 0.1
+  "fecha": "2026-12-10",
+  "dix": 0.4573,
+  "dix_pct": 0.63,
+  "gex": -0.33,
+  "gex_pct": 0.03
  },
  "fondos": {
   "reporte": "2026-12-01",
@@ -224,26 +187,24 @@
   "lectura": "recortaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-09": 26,
-  "2026-12-10": 32
+  "2026-12-10": 31,
+  "2026-12-11": 13
  },
  "marcas": {
   "decision_fed": false,
   "minutas_fed": false,
-  "cpi": true,
+  "cpi": false,
   "empleo_nfp": false,
   "pce": false,
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
-  "gigantes_reportan_hoy_tras_cierre": [
-   "COST"
-  ],
-  "gap_nasdaq_futuro": -0.023089727256665138,
-  "vix": 24.42,
-  "vix9d_vix": 1.046,
-  "dix_pct": 0.25,
-  "gex_pct": 0.1,
+  "gigantes_reportan_hoy_tras_cierre": [],
+  "gap_nasdaq_futuro": 0.0016048433596003164,
+  "vix": 26.06,
+  "vix9d_vix": 1.08,
+  "dix_pct": 0.63,
+  "gex_pct": 0.03,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 4
+  "trump_posts_de_mercado": 6
  }
 }
