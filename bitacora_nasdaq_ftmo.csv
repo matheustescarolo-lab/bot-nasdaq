@@ -222,3 +222,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-11 14:47:20,inicio,,,,,"tramo de la mañana · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 99,301.92 · FTMO fase 1 · meta del día +10,748 · freno en equity 94,702 · cuenta FTMO · trabaja hasta las 12:50 NY"
 2026-12-11 14:47:20,filtro,,,,,ayer el Nasdaq cerró -3.06%: hoy no opera la zona de ruido ni el rango de 30 min
 2026-12-11 14:47:20,contexto,,,,,13:00 FOMC Member Waller Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 26.06
+2026-12-11 17:50:03,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
