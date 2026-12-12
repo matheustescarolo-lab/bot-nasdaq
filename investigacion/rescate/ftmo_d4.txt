@@ -1,0 +1,13 @@
+D4 en el simulador: 98 operaciones, 126 días con posición, $204.27 por día con posición por MNQ
+| Escenario | Variante | Neto 12 m promedio | Mediana | Pierde dinero | Fondeado ≤6 m | Mediana 1.ª / 2.ª mitad |
+|---|---|---|---|---|---|---|
+| realista | Bot solo | $16,183 | $16,510 | 23% | 71% | $17,014 / $13,816 |
+| realista | + D4 1 MNQ | $18,852 | $18,657 | 22% | 74% | $19,731 / $17,729 |
+| realista | + D4 1 MNQ, mitad de ventaja | $17,743 | $18,348 | 22% | 73% | $18,367 / $18,348 |
+| realista | + D4 1 MNQ, ventaja cero | $17,243 | $18,913 | 22% | 73% | $19,279 / $16,269 |
+| realista | + D4 2 MNQ | $19,859 | $18,632 | 19% | 75% | $17,547 / $21,252 |
+| mitad | Bot solo | $13,459 | $12,595 | 27% | 68% | $17,263 / $10,298 |
+| mitad | + D4 1 MNQ | $15,478 | $13,662 | 24% | 68% | $14,273 / $10,887 |
+| mitad | + D4 1 MNQ, mitad de ventaja | $15,193 | $17,343 | 25% | 70% | $17,901 / $10,479 |
+| mitad | + D4 1 MNQ, ventaja cero | $14,255 | $15,752 | 26% | 68% | $16,476 / $10,049 |
+| mitad | + D4 2 MNQ | $17,151 | $16,718 | 25% | 69% | $16,718 / $18,932 |

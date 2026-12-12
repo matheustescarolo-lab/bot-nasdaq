@@ -26,3 +26,18 @@ Pre-registros: PREREGISTRO.md, _2 y _3. Neon: AUDIT_001 RECHAZADO → Claude aud
 
 ## Siguiente paso
 D4 a sombra (papel), con un script aparte del bot, sin fin de semana. Necesita el «sí» de Matheus. R1 y R7 quedan en observación.
+
+## D4 en el simulador FTMO (`ftmo_d4.py`, `ftmo_d4.txt`; pre-registro 31933f9)
+| Escenario | Variante | Promedio 12 m | Mediana | Pierde | Mediana 1.ª / 2.ª mitad |
+|---|---|---|---|---|---|
+| realista | Bot solo | $16,183 | $16,510 | 23% | $17,014 / $13,816 |
+| realista | + D4 1 MNQ | $18,852 | $18,657 | 22% | $19,731 / $17,729 |
+| realista | + D4 1 MNQ, ventaja cero | $17,243 | $18,913 | 22% | $19,279 / $16,269 |
+| mitad | Bot solo | $13,459 | $12,595 | 27% | $17,263 / $10,298 |
+| mitad | + D4 1 MNQ | $15,478 | $13,662 | 24% | **$14,273** / $10,887 |
+| mitad | + D4 1 MNQ, ventaja cero | $14,255 | $15,752 | 26% | $16,476 / $10,049 |
+
+**Veredicto pre-registrado: ❌ no pasa.** Con la mitad de ventaja del bot, la mediana de los arranques de la 1.ª mitad baja ($17,263 → $14,273).
+- El promedio sí sube en los dos escenarios (+$2.7k y +$2.0k al año) y «pierde» baja 1–3 puntos.
+- Pero la mediana es ruidosa: D4 con ventaja cero da una mediana más alta que con ventaja completa. Parte de la mejora es la estructura del reto (varianza sin correlación), igual que con P8.
+- **Decisión:** D4 no entra al plan FTMO. Sigue en sombra. Su lugar natural sería una cuenta propia (IBKR, MNQ) sin las reglas del reto, donde cuenta la ventaja por MNQ (+$13/día) y no la estructura de FTMO.
