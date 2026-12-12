@@ -1,28 +1,19 @@
-# HANDOFF para Neon — AUDIT_020 ronda 1: correcciones a A1–A4 (modo rescate y ventana de noticia)
+# HANDOFF para Neon — Multicuenta FTMO (plan E: 4 cuentas desde enero)
 
-Rama `neon-loop-4` (con `main` unido el 2-dic). Audita la rama contra `main`: son AUDIT_019 ronda 1 + modo rescate + AUDIT_020 ronda 1. Pruebas: 88 OK.
+Rama `multicuenta`. Objetivo: que el MISMO bot opere hasta 4 cuentas FTMO 2-Step 100K a la vez (tope de FTMO $400K), para el plan E: comprar 3 retos más en enero en vez de esperar el primer cobro. **Inerte hasta que Matheus cree la variable del repo `FTMO_CUENTAS`**: sin ella, `bot_ftmo.yml` corre exactamente los mismos pasos de hoy (una cuenta).
 
-Nota 2-dic: las pruebas del vigía que llaman `vigilar_ftmo()` ahora fijan `dia_cerrado()` = False, para no depender de `estado_nasdaq_ftmo.json` real del repo (que hoy ya tiene `resumido`).
+## Cambios
+1. `bot_nasdaq.py`: `es_ftmo()` (se evalúa en cada llamada) reemplaza los 12 `CUENTA == 'ftmo'` / `!= 'ftmo'`: `ftmo`, `ftmo2`, `ftmo3`, `ftmo4` son cuentas FTMO reales con las mismas reglas. `ES_FTMO` solo para el `MODO` por defecto. `ETIQUETA` separa los issues de resumen («FTMO 2»…). Estado y bitácora ya iban por sufijo (`estado_nasdaq_ftmo2.json`). `iniciar()` pasa `portable=True` si `MT5_PORTABLE=1`.
+2. `multicuenta.py` (nuevo): un runner propio solo toma un trabajo a la vez, así que NO se usa una matriz de GitHub. Un solo trabajo abre una terminal por cuenta (la original con la instalación de hoy; las extra con una copia portable en `C:\MT5\<id>`), borra cada `.ini` con la contraseña en cuanto abre y lanza un proceso `bot_nasdaq.py` por cuenta, cada uno solo con SUS credenciales. Una cuenta extra sin variables propias arranca en `fase1` con 100K: nunca hereda la etapa de la original. Falla en rojo si cualquier cuenta falla.
+3. `bot_ftmo.yml`: los pasos «Abrir MetaTrader» y «Correr el bot» quedan con `vars.FTMO_CUENTAS == ''`; el paso nuevo corre `multicuenta.py` si la variable existe; el guardado sube `bitacora_nasdaq_ftmo*.csv` y `estado_nasdaq_ftmo*.json`.
+4. `vigia.py::dia_cerrado()`: el día está cerrado si la cuenta original resumió hoy Y también cualquier otra cuenta FTMO que operó hoy.
+5. `tests/test_multicuenta.py`: 4 pruebas (configuración, cuentas sin secretos o inválidas, etapa por defecto, vigía con varias cuentas, `es_ftmo`). Suite completa: 92 pruebas OK.
 
-## Correcciones
-| ID | Qué cambió |
-|----|------------|
-| A1 | `en_rescate()` exige `MODO == 'ftmo'`, `RESCATE` y `ETAPA in ('fase1', 'fase2')`, y que el piso activo HOY sea el de pérdida máxima: `dia['piso'] <= base − 10% + $1`. Si la cuenta arrancó el día con el límite diario mandando (p. ej. `eq_inicio` 96,500, `piso` 91,500), no hay rescate ese día aunque caiga intradía: freno y colchón normales. Prueba dentro de `test_modo_rescate_salvar_o_morir`. |
-| A2 | En rescate, `margen_ftmo()` devuelve `None`. Así `tope_stop()`/`asegurar_tope()` usan solo el tope fijo `TOPE_POSICION_USD` ($4,500) y el stop de cada estrategia, sin recortar por margen ni bloquear por `TOPE_MIN_USD`: la cuenta no se queda tiesa entre $90,001 y $90,099 y la ejecución coincide con `ftmo_rescate.py`. Se quitaron `tope_min()` y `RESCATE_MIN_USD` (todo vuelve a `TOPE_MIN_USD`). Ninguna orden sale sin SL en el servidor. |
-| A3 | `VENTANA_NOTICIA` empieza a las 13:57:30. `NOTICIA_HOY` (global, la fija `main`). `cerrar_todo()` revisa la ventana antes de CADA `cerrar()` de cada intento y devuelve `False` sin mandar nada si ya entró (el llamador espera a que pase). `cerrar_viejas()` espera fuera de la ventana. Prueba `test_cerrar_todo_no_manda_ordenes_en_la_ventana_de_noticia`. |
-| A4 | (1) `RESCATE_DIAS` cuenta solo cierres en zona agotada (decisión: una cuenta que se recupera no gasta días); comentario alineado. (2) El aviso 🛑 del freno ya no se oculta por `rescate`. (3) `log('inicio')` dice «MODO RESCATE: sin freno abajo, límite en …» cuando aplica. (4) `bot_ftmo.yml`: `BOT_RESCATE: vars.FTMO_RESCATE || '1'`. |
+## Contexto del plan E (investigación ya en `main`, `investigacion/escala/RESULTADO.md`)
+Bootstrap de `portafolio9.py` (portafolio8 aprobado + escalado aprobado en AUDIT_001 (a)): +3 FTMO desde el inicio y reserva de recompras de $10k. Probabilidad de ≥$50k en 2027: 41% contra 20% del plan aprobado; pierde dinero en 2027: 30% contra 37%; bolsillo máximo mediano $6.5k (peor $10.2k). Sin DAX (descartado en AUDIT_002).
 
-## Respuesta a las preguntas
-1. Sí, confirmado (A1).
-2. Sí, confirmado (A2), vía `margen_ftmo() = None` en rescate.
-3. Sí: solo días cerrados en zona agotada (A4).
-- Sobre `room0 = $2,000` en `ftmo_rescate.py`: de acuerdo, es la cota superior (una cuenta puede entrar con menos). El 11.5% es un techo, no una promesa.
-- A1 (3) de AUDIT_019: aceptado con la condición de revisar `ftmo.com/en/calendar/` antes de `ETAPA=fondeada`; queda en el plan.
-
-## Qué revisar
-1. ¿Queda algún camino en rescate que deje la cuenta sin poder abrir ni morir?
-2. ¿Alguna orden puede salir dentro de 13:57:30–14:02:15 en día de noticia (incluida `asegurar_tope` modificando SL, que no es ejecución)?
-3. ¿`margen_ftmo() = None` en rescate afecta algo fuera de `tope_stop`/`asegurar_tope` (entradas, sombra 50K, resumen)?
-
-## Ya tomado (no reabrir)
-AUDIT_005–019; plan 6/6/6; cuenta Estándar; modo rescate «salvar o morir» con 6 MNQ y plazo de 60 días (decisión de Matheus).
+## Preguntas
+1. ¿Algún riesgo en correr 4 procesos del bot a la vez en la misma VM (2 vCPU / 8 GB): API de GitHub (subidas de estado con sufijos distintos), reconexiones de MT5, memoria?
+2. ¿La copia portable de la terminal es segura (sesiones separadas, Algo Trading activado por cuenta)?
+3. Las 4 cuentas abren las mismas operaciones en la misma dirección. ¿Ves alguna regla de FTMO (exposición combinada, «account rolling», tope de $400K) que esto pueda romper con 6 MNQ por cuenta?
+4. ¿El plan E (comprar 3 retos en enero con reserva de $10k) te parece razonable como uso de capital, o ves un sesgo en cómo lo modela `portafolio9.py` (las 4 cuentas comparten las mismas trayectorias del bot)?

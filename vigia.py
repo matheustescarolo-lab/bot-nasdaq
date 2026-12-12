@@ -109,12 +109,24 @@ def tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas_ftmo=(), minutos=20
 
 def dia_cerrado(ahora, ruta='estado_nasdaq_ftmo.json'):
     """True si el bot FTMO ya cerró y resumió el día (p. ej. el cierre de las 13:50 por noticias de la Fed): no se relanza.
-    AUDIT_019 A2."""
-    try:
-        with open(ruta, encoding='utf-8') as f:
-            return (json.load(f).get('dia') or {}).get('resumido') == str(ahora.date())
-    except Exception:
+    AUDIT_019 A2. Multicuenta: la cuenta original debe estar resumida y también cualquier otra cuenta FTMO
+    (estado_nasdaq_ftmo2.json…) que haya operado hoy."""
+    import glob
+    def resumido(f):
+        try:
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh).get('dia') or {}
+            return d.get('resumido') == str(ahora.date()), d.get('fecha') == str(ahora.date())
+        except Exception:
+            return False, False
+    if not resumido(ruta)[0]:
         return False
+    carpeta = os.path.dirname(ruta) or '.'
+    for f in glob.glob(os.path.join(carpeta, 'estado_nasdaq_ftmo[0-9]*.json')):
+        ok, hoy = resumido(f)
+        if hoy and not ok:
+            return False
+    return True
 
 
 def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):

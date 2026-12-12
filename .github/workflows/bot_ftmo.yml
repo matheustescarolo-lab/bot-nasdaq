@@ -3,6 +3,8 @@ run-name: ${{ inputs.prueba == true && 'Bot FTMO (prueba)' || (inputs.origen == 
 # Cuenta FTMO en el servidor propio de Azure (México): FTMO prohíbe entrar a MetaTrader desde IP de EE. UU.
 # Lo lanza bot_nasdaq.yml al terminar su contexto (mismo cron-job.org). Flujo y concurrencia APARTE:
 # si la VM está apagada o caída, este trabajo espera solo, sin frenar el ensayo de Tickmill.
+# Multicuenta: si existe la variable del repo FTMO_CUENTAS (p. ej. "ftmo,ftmo2,ftmo3,ftmo4"), multicuenta.py corre el mismo bot
+# en todas esas cuentas dentro de ESTE trabajo. Sin la variable, todo funciona exactamente como antes (una cuenta).
 
 on:
   workflow_dispatch:
@@ -101,7 +103,7 @@ jobs:
           "MT5_PATH=$($exe.FullName)" >> $env:GITHUB_ENV
 
       - name: Abrir MetaTrader con la cuenta y Algo Trading activado
-        if: env.SALTAR != '1'
+        if: env.SALTAR != '1' && vars.FTMO_CUENTAS == ''
         env:
           MT5_LOGIN: ${{ secrets.FTMO_LOGIN }}
           MT5_PASSWORD: ${{ secrets.FTMO_PASSWORD }}
@@ -133,7 +135,7 @@ jobs:
           Get-Content contexto/hoy.json -TotalCount 3
 
       - name: Correr el bot (un tramo del dia)
-        if: env.SALTAR != '1'
+        if: env.SALTAR != '1' && vars.FTMO_CUENTAS == ''
         env:
           MT5_LOGIN: ${{ secrets.FTMO_LOGIN }}
           MT5_PASSWORD: ${{ secrets.FTMO_PASSWORD }}
@@ -143,6 +145,37 @@ jobs:
           PRUEBA: ${{ inputs.prueba }}
         shell: bash
         run: if [ "$PRUEBA" = "true" ]; then python bot_nasdaq.py --prueba; else python bot_nasdaq.py; fi
+
+      - name: Correr el bot en VARIAS cuentas FTMO (solo si la variable FTMO_CUENTAS existe)
+        if: env.SALTAR != '1' && vars.FTMO_CUENTAS != ''
+        env:
+          FTMO_CUENTAS: ${{ vars.FTMO_CUENTAS }}
+          FTMO_LOGIN: ${{ secrets.FTMO_LOGIN }}
+          FTMO_PASSWORD: ${{ secrets.FTMO_PASSWORD }}
+          FTMO_SERVER: ${{ secrets.FTMO_SERVER }}
+          FTMO2_LOGIN: ${{ secrets.FTMO2_LOGIN }}
+          FTMO2_PASSWORD: ${{ secrets.FTMO2_PASSWORD }}
+          FTMO2_SERVER: ${{ secrets.FTMO2_SERVER }}
+          FTMO3_LOGIN: ${{ secrets.FTMO3_LOGIN }}
+          FTMO3_PASSWORD: ${{ secrets.FTMO3_PASSWORD }}
+          FTMO3_SERVER: ${{ secrets.FTMO3_SERVER }}
+          FTMO4_LOGIN: ${{ secrets.FTMO4_LOGIN }}
+          FTMO4_PASSWORD: ${{ secrets.FTMO4_PASSWORD }}
+          FTMO4_SERVER: ${{ secrets.FTMO4_SERVER }}
+          FTMO2_ETAPA: ${{ vars.FTMO2_ETAPA }}
+          FTMO3_ETAPA: ${{ vars.FTMO3_ETAPA }}
+          FTMO4_ETAPA: ${{ vars.FTMO4_ETAPA }}
+          FTMO2_MNQ: ${{ vars.FTMO2_MNQ }}
+          FTMO3_MNQ: ${{ vars.FTMO3_MNQ }}
+          FTMO4_MNQ: ${{ vars.FTMO4_MNQ }}
+          FTMO2_INICIAL: ${{ vars.FTMO2_INICIAL }}
+          FTMO3_INICIAL: ${{ vars.FTMO3_INICIAL }}
+          FTMO4_INICIAL: ${{ vars.FTMO4_INICIAL }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+          PRUEBA: ${{ inputs.prueba }}
+        shell: bash
+        run: if [ "$PRUEBA" = "true" ]; then python multicuenta.py --prueba; else python multicuenta.py; fi
 
       - name: Cerrar MetaTrader al terminar (no deja la sesión abierta entre tramos)
         if: always() && env.SALTAR != '1'
@@ -158,7 +191,7 @@ jobs:
         run: |
           git config user.name "bot-nasdaq"
           git config user.email "bot-nasdaq@users.noreply.github.com"
-          for f in bitacora_nasdaq_ftmo.csv estado_nasdaq_ftmo.json; do
+          for f in bitacora_nasdaq_ftmo*.csv estado_nasdaq_ftmo*.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet && exit 0

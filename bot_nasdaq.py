@@ -22,7 +22,18 @@ SIMBOLOS = ['USTEC', 'US100.cash', 'NAS100', 'US100', 'USTECH', 'NDX100']
 # Cuenta: 'tickmill' (demo, 3 versiones del examen de Lucid) o 'ftmo' (reto FTMO 2-Step real: metas 10% y 5%, pérdida diaria 5%, máxima 10% fija)
 CUENTA = os.environ.get('BOT_CUENTA', 'tickmill').lower()
 SUF = '' if CUENTA == 'tickmill' else f'_{CUENTA}'
-MODO = (os.environ.get('BOT_MODO') or ('ftmo' if CUENTA == 'ftmo' else 'lucid')).lower()   # reglas que sigue: ftmo | lucid (independiente de la cuenta)
+# Multicuenta (rama multicuenta): 'ftmo' es la cuenta original; 'ftmo2', 'ftmo3', 'ftmo4' son cuentas FTMO reales adicionales
+# con su propio estado y bitácora (estado_nasdaq_ftmo2.json…). Todas siguen las mismas reglas de la cuenta FTMO real.
+ES_FTMO = re.fullmatch(r'ftmo\d*', CUENTA) is not None
+
+
+def es_ftmo():
+    """Cuenta FTMO real (ftmo, ftmo2…). Se evalúa en cada llamada (las pruebas cambian CUENTA)."""
+    return re.fullmatch(r'ftmo\d*', CUENTA) is not None
+
+
+ETIQUETA = '' if CUENTA in ('ftmo', 'tickmill') or not ES_FTMO else f' {CUENTA[4:]}'
+MODO = (os.environ.get('BOT_MODO') or ('ftmo' if ES_FTMO else 'lucid')).lower()   # reglas que sigue: ftmo | lucid (independiente de la cuenta)
 BITACORA = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'bitacora_nasdaq{SUF}.csv')
 FTMO_INICIAL = float(os.environ.get('BOT_FTMO_INICIAL', '100000'))   # capital inicial de la cuenta FTMO
 # AUDIT_019 A4: espacios, mayúsculas, «estándar» o «standard» no deben apagar en silencio la regla de noticias
@@ -92,7 +103,7 @@ def cierre_por_noticias(contexto, hoy):
     Advance GDP q/q y CPI y/y (8:30 NY, con el bot sin posiciones). Así que solo la decisión y las minutas de la Fed caen en
     horario de bolsa: ese día el bot cierra todo a las 13:50 y no opera más. Sin contexto o sin calendario, por prudencia,
     también (AUDIT_019 A1). Un tipo de cuenta desconocido en la fondeada se trata como Estándar. Devuelve la hora o None."""
-    if CUENTA != 'ftmo' or ETAPA != 'fondeada' or FTMO_TIPO == 'swing':
+    if not es_ftmo() or ETAPA != 'fondeada' or FTMO_TIPO == 'swing':
         return None
     c = contexto or {}
     m = c.get('marcas', {})
@@ -213,6 +224,7 @@ def iniciar():
     login, ruta = os.environ.get('MT5_LOGIN', '').strip(), os.environ.get('MT5_PATH', '').strip()
     kw = dict(login=int(login), password=os.environ.get('MT5_PASSWORD', ''), server=os.environ.get('MT5_SERVER', '').strip(),
               timeout=180000) if login else {}
+    if ruta and os.environ.get('MT5_PORTABLE') == '1': kw['portable'] = True     # multicuenta: una terminal portable por cuenta
     return mt5.initialize(ruta, **kw) if ruta else mt5.initialize(**kw)
 
 
@@ -535,7 +547,7 @@ def _lotes_por_margen(sym, lado, lotes, precio, clave, reserva=MARGEN_RESERVA):
     if MODO == 'ftmo':
         m1 = precio * upl / FTMO_APALANCAMIENTO
         f = (leer_estado().get('ftmo') or {})
-        eq_v = FTMO_INICIAL + acc.equity - f.get('base', acc.equity) if CUENTA != 'ftmo' else acc.equity
+        eq_v = FTMO_INICIAL + acc.equity - f.get('base', acc.equity) if not es_ftmo() else acc.equity
         usado = sum(p.volume * (p.price_current or p.price_open) * upl / FTMO_APALANCAMIENTO
                     for p in (mt5.positions_get(symbol=sym) or []) if p.magic in MAGIC.values())
         limites.append((eq_v - usado - lotes_apartados * m1, m1, f'FTMO 1:{FTMO_APALANCAMIENTO:g}'))
@@ -1227,7 +1239,7 @@ def resumen(sym, hoy):
         log('error', detalle='no pude obtener account_info para generar el resumen diario')
         return
     ds = mt5.history_deals_get(dt.datetime.now(UTC) - dt.timedelta(days=2), dt.datetime.now(UTC) + dt.timedelta(days=1)) or []
-    L = [f"📊 Update del bot Nasdaq{' FTMO' if CUENTA == 'ftmo' else ' (reglas FTMO)' if MODO == 'ftmo' else ''} — {hoy:%d-%m-%Y}", f'💰 Cuenta: ${acc.equity:,.2f}']
+    L = [f"📊 Update del bot Nasdaq{' FTMO' + ETIQUETA if es_ftmo() else ' (reglas FTMO)' if MODO == 'ftmo' else ''} — {hoy:%d-%m-%Y}", f'💰 Cuenta: ${acc.equity:,.2f}']
     total, total_ops = 0.0, 0
     for clave in MAGIC:
         mios = [d for d in ds if d.magic == MAGIC[clave] and a_ny(d.time).date() == hoy]
@@ -1516,7 +1528,7 @@ def publicar(texto):
     token, repo = os.environ.get('GH_TOKEN', ''), os.environ.get('GITHUB_REPOSITORY', '')
     if not (token and repo):
         return
-    titulo = '📊 Update diario del bot Nasdaq' + (' FTMO' if CUENTA == 'ftmo' else '')
+    titulo = '📊 Update diario del bot Nasdaq' + (' FTMO' + ETIQUETA if es_ftmo() else '')
     def gh(metodo, ruta, datos=None):
         req = urllib.request.Request(f'https://api.github.com/repos/{repo}{ruta}', method=metodo,
                                      data=json.dumps(datos).encode() if datos is not None else None,
@@ -1543,14 +1555,14 @@ def prueba():
     if not iniciar() or mt5.account_info() is None:
         print(f'❌ No pude conectar con MT5 ({mt5.last_error()}): revisa los secretos MT5_LOGIN, MT5_PASSWORD y MT5_SERVER.'); sys.exit(1)
     acc = mt5.account_info()
-    print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else ('REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)' if CUENTA == 'ftmo' and 'ftmo' in (getattr(acc, 'server', '') or '').lower() else 'REAL (el bot no operaría)')}"
+    print(f"✅ Conectado a la cuenta {cuenta_txt(acc.login)} ({acc.server}) · {'DEMO' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else ('REAL en MT5 (servidor FTMO: capital simulado, el bot sí opera)' if es_ftmo() and 'ftmo' in (getattr(acc, 'server', '') or '').lower() else 'REAL (el bot no operaría)')}"
           f" · equity {acc.equity:,.2f} {acc.currency} · apalancamiento 1:{acc.leverage}")
     if getattr(acc, 'margin_mode', None) is None:
         print('⚠️ MT5 no dijo el modo de la cuenta (margin_mode): no puedo confirmar que sea hedging')
     else:
-        print(('❌ Cuenta en modo NETTING: ORB y ruido se compensarían' + (' (en FTMO el bot NO opera así)' if CUENTA == 'ftmo' else ''))
+        print(('❌ Cuenta en modo NETTING: ORB y ruido se compensarían' + (' (en FTMO el bot NO opera así)' if es_ftmo() else ''))
               if modo_netting(acc) else '✅ Cuenta en modo hedging (ORB y ruido van por separado)')
-    if CUENTA == 'ftmo':
+    if es_ftmo():
         ok_cfg = ETAPA in ETAPAS and FTMO_TIPO in TIPOS_FTMO
         print(f"{'✅' if ok_cfg else '❌'} FTMO: etapa {ETAPA} · tipo {FTMO_TIPO} · capital inicial {FTMO_INICIAL:,.0f}"
               + (f' · en la fondeada cierra a las {CIERRE_NOTICIAS:%H:%M} los días de noticias de la Fed' if FTMO_TIPO != 'swing' else '')
@@ -1597,7 +1609,7 @@ def pais_ip():
 
 def guardia_ip():
     """FTMO prohíbe entrar a MetaTrader desde EE. UU.: se revisa ANTES de conectar. Falla cerrado (sin país verificado, no conecta)."""
-    if CUENTA != 'ftmo':
+    if not es_ftmo():
         return
     pais = pais_ip()
     if pais is None or pais == 'US':
@@ -1626,15 +1638,15 @@ def main():
         log('error', detalle=f'no pude conectar con MT5 ({mt5.last_error()})'); sys.exit(1)
     acc = mt5.account_info()
     if acc.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
-        if CUENTA == 'ftmo' and 'ftmo' in (getattr(acc, 'server', '') or '').lower():
+        if es_ftmo() and 'ftmo' in (getattr(acc, 'server', '') or '').lower():
             log('aviso', detalle=f'cuenta FTMO {cuenta_txt(acc.login)} marcada como real en MT5 (capital simulado de FTMO): opero')
         else:
             log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} NO es demo: este bot solo opera en demo'); sys.exit(1)
-    if CUENTA == 'ftmo' and (ETAPA not in ETAPAS or FTMO_TIPO not in TIPOS_FTMO):     # AUDIT_019 A4: falla cerrado
+    if es_ftmo() and (ETAPA not in ETAPAS or FTMO_TIPO not in TIPOS_FTMO):     # AUDIT_019 A4: falla cerrado
         log('error', detalle=f'configuración FTMO desconocida (etapa «{ETAPA}», tipo «{FTMO_TIPO}»): no opero. Revisa FTMO_ETAPA y FTMO_TIPO')
         sys.exit(1)
     if modo_netting(acc):
-        if CUENTA == 'ftmo':
+        if es_ftmo():
             log('error', detalle=f'la cuenta {cuenta_txt(acc.login)} está en modo netting: ORB y ruido se compensarían. No opero; pide a FTMO una cuenta hedging')
             sys.exit(1)
         log('aviso', detalle='cuenta en modo netting: ORB y ruido podrían compensarse entre sí')
@@ -1704,7 +1716,7 @@ def main():
         if f0 and f0.get('login') == acc.login:       # estado viejo con el login a la vista: se guarda como identificador
             f0['login'] = id_cuenta(acc.login)
         if not ftmo_estado_es_de(f0, acc.login, ETAPA):
-            base_ini = FTMO_INICIAL if (CUENTA == 'ftmo' or ETAPA in ('fase1', 'fase2', 'fondeada')) else acc.balance   # cuenta FTMO: el límite fijo es sobre el capital inicial
+            base_ini = FTMO_INICIAL if (es_ftmo() or ETAPA in ('fase1', 'fase2', 'fondeada')) else acc.balance   # cuenta FTMO: el límite fijo es sobre el capital inicial
             if f0:
                 log('aviso', detalle=f"cuenta o etapa nueva (cuenta {cuenta_txt(acc.login)}, etapa {ETAPA}) → reinicio el seguimiento FTMO con base {base_ini:,.2f}")
             est['ftmo'] = dict(login=id_cuenta(acc.login), etapa=ETAPA)
