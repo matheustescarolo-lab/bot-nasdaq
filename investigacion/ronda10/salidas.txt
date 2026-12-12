@@ -1,0 +1,103 @@
+### Control y primeros
+| Mercado | Hora del archivo | Días (train/test) | Estrategia | Elegida en train | Train bp/día (t) | **Test bp/día (t) · Sharpe** | Costos ×2 | Mediana malla test | Mitades test | Corr. bot | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sp500 | NY | 1970/1719 | ORB | (60, 0.25) | +1.84 (+2.0) | **+0.02 (+0.0) · 0.01** | -0.96 | +1.54 | +0.40 / -0.35 | +0.41 | ❌ |
+| sp500 | NY | 1970/1719 | Ruido | 0.75 | +1.65 (+1.8) | **+1.33 (+1.2) · 0.47** | +0.21 | +1.33 | +2.49 / +0.16 | +0.54 | ❌ |
+| nikkei | NY | 1891/2012 | ORB | (60, 0.5) | +4.85 (+3.9) | **+0.72 (+0.7) · 0.23** | -1.62 | +0.72 | +1.90 / -0.47 | -0.02 | ❌ |
+| nikkei | NY | 1891/2012 | Ruido | 0.75 | +0.64 (+0.6) | **-0.34 (-0.4) · -0.12** | -2.75 | +0.02 | +0.67 / -1.36 | +0.03 | ❌ |
+| hangseng | NY | 25/3 | ORB | (30, 0.25) | +6.40 (+0.7) | **-30.36 (-1.4) · -13.19** | -33.36 | -11.47 | -3.00 / -44.04 | — | ❌ |
+| hangseng | NY | 25/3 | Ruido | 0.75 | -1.23 (-0.2) | **-11.38 (-0.6) · -5.24** | -15.38 | -4.32 | +12.35 / -23.24 | — | ❌ |
+| asx200 | ❓ pico {'EST': {'ene': '17:00', 'jul': '10:50'}, 'NY': {'ene': '17:00', 'jul': '09:50'}, 'UTC': {'ene': '12:00', 'jul': '05:50'}} | — | no se pudo verificar la hora |
+| wti | ❓ pico {'EST': {'ene': '14:25', 'jul': '10:00'}, 'NY': {'ene': '14:25', 'jul': '09:00'}, 'UTC': {'ene': '09:25', 'jul': '05:00'}} | — | no se pudo verificar la hora |
+| brent | ❓ pico {'EST': {'ene': '18:00', 'jul': '15:25'}, 'NY': {'ene': '18:00', 'jul': '14:25'}, 'UTC': {'ene': '13:00', 'jul': '10:25'}} | — | no se pudo verificar la hora |
+| plata | NY | 2062/1911 | ORB | (60, 0.25) | +1.71 (+1.2) | **-4.20 (-2.7) · -0.98** | -7.06 | -5.20 | -2.84 / -5.57 | -0.01 | ❌ |
+| plata | NY | 2062/1911 | Ruido | 1.5 | +1.42 (+1.3) | **-0.64 (-0.5) · -0.19** | -2.58 | -2.01 | -0.20 / -1.08 | -0.01 | ❌ |
+| dolar | NY | 1987/1871 | ORB | (60, 0.5) | +0.41 (+0.4) | **-1.02 (-2.3) · -0.83** | -2.97 | -1.47 | -0.57 / -1.48 | +0.02 | ❌ |
+| dolar | NY | 1987/1871 | Ruido | 1.5 | -0.81 (-1.4) | **-1.32 (-4.8) · -1.76** | -2.47 | -2.00 | -1.26 / -1.37 | +0.03 | ❌ |
+
+### Acciones
+| Estrategia (cartera de 34) | Elegida en 2019–22 | Train bp/día (t) | **Test 2023–26 bp/día (t) · Sharpe** | Costos ×2 | Mediana malla test | Mitades test | Corr. bot | Veredicto |
+|---|---|---|---|---|---|---|---|---|
+| orb | (60, 1.0) | +1.05 (+0.8) | **-1.19 (-1.3) · -0.65** | -3.81 | -1.17 | -0.18 / -2.21 | +0.46 | ❌ |
+| ruido | (1.0,) | -2.33 (-2.7) | **-2.57 (-3.5) · -1.78** | -6.21 | -2.57 | -1.87 / -3.27 | +0.47 | ❌ |
+### FTMO DAX 2019
+Chequeo 3 (sin sacudida): 2011–18 +2.75 bp/día (t +2.2) · 2019–26 +3.02 (t +2.5)
+ERA 2019: días del Nasdaq con DAX 94% · DAX ORB +3.28 bp/día
+escenario | DAX nocional (con 6 MNQ) | neto 3 años medio · mediana · pierde | dif. vs sin DAX [IC90] · gana % | 1.ª · 2.ª mitad | fondea en ≤6 meses | quemas en fondeada
+realista  | $0k | $  83,516 · $  86,872 ·   0% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |  63% | 3.02
+realista  | $100k | $  88,785 · $  93,176 ·   0% |   +5,269 [-10,294, +23,694] ·  56% |  +31,895 ·  -21,357 |  79% | 4.93
+realista  | $200k | $ 114,258 · $ 116,550 ·   0% |  +30,742 [+11,379, +54,807] ·  63% |  +65,552 ·   -4,067 |  89% | 5.17
+realista  | $300k | $ 124,816 · $ 144,255 ·   0% |  +41,300 [+16,102, +71,283] ·  65% |  +85,397 ·   -2,797 |  92% | 5.43
+mitad     | $0k | $  74,710 · $  76,076 ·   0% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |  62% | 3.21
+mitad     | $100k | $  68,375 · $  72,077 ·   0% |   -6,335 [-13,661, -4] ·  36% |   +2,514 ·  -15,184 |  67% | 5.15
+mitad     | $200k | $  78,579 · $  88,157 ·   0% |   +3,869 [-7,006, +14,740] ·  53% |  +20,324 ·  -12,586 |  88% | 6.14
+mitad     | $300k | $ 119,511 · $ 129,026 ·   0% |  +44,801 [+26,173, +67,003] ·  81% |  +77,269 ·  +12,333 |  92% | 5.09
+costos×2  | $0k | $  51,013 · $  51,021 ·   0% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |  55% | 4.29
+costos×2  | $100k | $  48,044 · $  44,317 ·   0% |   -2,969 [-5,145, -1,117] ·  29% |   -3,337 ·   -2,601 |  63% | 4.93
+costos×2  | $200k | $  76,278 · $  89,064 ·   0% |  +25,265 [+13,684, +40,311] ·  70% |  +43,652 ·   +6,878 |  83% | 6.22
+costos×2  | $300k | $  82,507 · $ 105,528 ·   0% |  +31,495 [+12,583, +53,870] ·  65% |  +62,167 ·     +822 |  91% | 6.07
+### FTMO DAX 2011
+Chequeo 3 (sin sacudida): 2011–18 +2.75 bp/día (t +2.2) · 2019–26 +3.02 (t +2.5)
+ERA 2011: días del Nasdaq con DAX 98% · DAX ORB +2.59 bp/día
+escenario | DAX nocional (con 6 MNQ) | neto 3 años medio · mediana · pierde | dif. vs sin DAX [IC90] · gana % | 1.ª · 2.ª mitad | fondea en ≤6 meses | quemas en fondeada
+realista  | $0k | $  -5,416 · $  -6,490 ·  96% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |   0% | 0.41
+realista  | $100k | $  -2,462 · $  -3,626 ·  67% |   +2,954 [+2,012, +3,307] ·  80% |   +2,623 ·   +3,284 |  23% | 1.97
+realista  | $200k | $  12,699 · $  13,336 ·   0% |  +18,115 [+14,374, +20,107] · 100% |  +16,502 ·  +19,728 |  53% | 2.51
+realista  | $300k | $  25,693 · $  28,738 ·   2% |  +31,109 [+25,520, +34,623] · 100% |  +32,091 ·  +30,127 |  72% | 2.72
+mitad     | $0k | $  -7,534 · $  -7,670 · 100% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |   0% | 0.48
+mitad     | $100k | $  -3,522 · $  -7,312 ·  86% |   +4,012 [+447, +7,023] ·  67% |     +228 ·   +7,795 |   7% | 0.56
+mitad     | $200k | $   7,872 · $   4,776 ·  22% |  +15,406 [+11,297, +18,447] · 100% |  +12,690 ·  +18,123 |  41% | 2.30
+mitad     | $300k | $  21,087 · $  17,193 ·   1% |  +28,621 [+21,820, +33,156] · 100% |  +31,071 ·  +26,172 |  67% | 2.76
+costos×2  | $0k | $  -9,363 · $  -9,440 · 100% |       +0 [+0, +0] ·   0% |       +0 ·       +0 |   0% | 0.37
+costos×2  | $100k | $  -5,457 · $  -8,850 ·  86% |   +3,906 [+1,072, +6,151] ·  88% |     +912 ·   +6,901 |   1% | 0.12
+costos×2  | $200k | $     165 · $  -4,914 ·  72% |   +9,528 [+4,774, +12,750] ·  92% |   +5,919 ·  +13,136 |  32% | 2.36
+costos×2  | $300k | $  12,716 · $   8,996 ·  19% |  +22,079 [+16,515, +25,272] · 100% |  +20,483 ·  +23,675 |  59% | 2.80
+### dx_E_200000
+== E+DAX200000 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   59,021 · p10 $  -9,474 · p90 $  219,867 · ≥$200k  12% · ≥$100k  35% | cobros FTMO $68,347 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $  110,764 · p10 $       0 · p90 $  429,982 · ≥$200k  32% · ≥$100k  53% | cobros FTMO $72,860 · propio $8,218 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $84,955 · ≥$50k 54% · ≥$25k 66% · <0 24% · p25 $1,693 · p75 $131,943
+AÑOS 1+2: mediana $199,752 · ≥$100k 67%
+total: mediana $199,752 · p10 $-9,469 · p90 $598,267 · pierde 22% · bolsillo máx mediana $6,509 peor $10,166
+### dx_E_300000
+== E+DAX300000 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   65,955 · p10 $  -9,471 · p90 $  255,251 · ≥$200k  18% · ≥$100k  39% | cobros FTMO $77,374 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+2028: mediana $  111,986 · p10 $       0 · p90 $  496,792 · ≥$200k  36% · ≥$100k  52% | cobros FTMO $71,362 · propio $10,555 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $98,122 · ≥$50k 56% · ≥$25k 64% · <0 28% · p25 $-6,630 · p75 $155,262
+AÑOS 1+2: mediana $216,173 · ≥$100k 66%
+total: mediana $216,173 · p10 $-9,469 · p90 $699,328 · pierde 26% · bolsillo máx mediana $8,260 peor $10,186
+### dx_E_300m
+== E+DAX300-mitad · ESCALA=1 · pen $19.5 · 2000 rutas · 2 años
+2027: mediana $   48,328 · p10 $  -9,473 · p90 $  225,386 · ≥$200k  13% · ≥$100k  32% | cobros FTMO $62,140 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+2028: mediana $   63,895 · p10 $      -7 · p90 $  421,258 · ≥$200k  29% · ≥$100k  43% | cobros FTMO $46,701 · propio $2,970 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $80,683 · ≥$50k 49% · ≥$25k 59% · <0 33% · p25 $-9,190 · p75 $129,062
+AÑOS 1+2: mediana $153,570 · ≥$100k 58%
+total: mediana $153,570 · p10 $-9,473 · p90 $599,569 · pierde 32% · bolsillo máx mediana $8,993 peor $10,167
+### ff_22
+== ff22 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   23,511 · p10 $  -9,914 · p90 $  159,112 · ≥$200k   7% · ≥$100k  22% | cobros FTMO $33,966 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $   43,124 · p10 $    -678 · p90 $  279,709 · ≥$200k  17% · ≥$100k  35% | cobros FTMO $34,793 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $54,004 · ≥$50k 39% · ≥$25k 49% · <0 37% · p25 $-9,115 · p75 $90,224
+AÑOS 1+2: mediana $97,708 · ≥$100k 49%
+total: mediana $97,708 · p10 $-9,888 · p90 $399,134 · pierde 32% · bolsillo máx mediana $9,178 peor $10,739
+### ff_32
+== ff32 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   18,976 · p10 $  -9,869 · p90 $  163,114 · ≥$200k   7% · ≥$100k  22% | cobros FTMO $30,124 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $   26,104 · p10 $    -802 · p90 $  273,401 · ≥$200k  17% · ≥$100k  32% | cobros FTMO $22,839 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $53,049 · ≥$50k 37% · ≥$25k 48% · <0 39% · p25 $-9,421 · p75 $88,837
+AÑOS 1+2: mediana $81,628 · ≥$100k 47%
+total: mediana $81,628 · p10 $-9,860 · p90 $396,962 · pierde 37% · bolsillo máx mediana $9,662 peor $10,359
+### ff_g3
+== ffg3 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   29,067 · p10 $  -9,482 · p90 $  153,996 · ≥$200k   6% · ≥$100k  21% | cobros FTMO $41,050 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $   61,289 · p10 $  -2,487 · p90 $  287,988 · ≥$200k  19% · ≥$100k  38% | cobros FTMO $51,029 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $54,108 · ≥$50k 40% · ≥$25k 52% · <0 30% · p25 $-5,050 · p75 $87,963
+AÑOS 1+2: mediana $115,037 · ≥$100k 54%
+total: mediana $115,037 · p10 $-9,480 · p90 $395,891 · pierde 23% · bolsillo máx mediana $6,511 peor $10,589
+### ff_g3b
+== ffg3b · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   29,549 · p10 $  -9,482 · p90 $  154,073 · ≥$200k   6% · ≥$100k  21% | cobros FTMO $41,050 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $   63,113 · p10 $  -1,898 · p90 $  284,661 · ≥$200k  18% · ≥$100k  39% | cobros FTMO $51,500 · propio $10 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $54,121 · ≥$50k 40% · ≥$25k 52% · <0 30% · p25 $-4,884 · p75 $87,308
+AÑOS 1+2: mediana $116,863 · ≥$100k 54%
+total: mediana $116,863 · p10 $-9,480 · p90 $389,257 · pierde 22% · bolsillo máx mediana $6,493 peor $10,722

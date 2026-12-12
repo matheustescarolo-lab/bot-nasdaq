@@ -44,13 +44,15 @@ print(f"Chequeo 3 (sin sacudida): 2011–18 {sin_sac[sin_sac.index.year < 2019].
       f"2019–26 {sin_sac[sin_sac.index.year >= 2019].mean()*1e4:+.2f} (t {G['st'](sin_sac[sin_sac.index.year >= 2019])[1]:+.1f})")
 
 sys.argv = [sys.argv[0], ERA]
-os.chdir('/tmp/estudio')
+os.chdir(os.environ.get('ESTUDIO', '/tmp/estudio')); sys.path.insert(0, os.getcwd())
 src = open(os.path.join(R10, '..', 'escala', 'verificar_fondeada.py'), encoding='utf-8').read().split("starts = np.arange(0, N - H3, 2)")[0]
 exec(src)
 DXr = np.zeros(N); DXw = np.zeros(N)
 for i, d in enumerate(fechas):
     v = DX.get(pd.Timestamp(d).normalize())
     if v: DXr[i], DXw[i] = v
+np.savez(f"/tmp/dax_{ERA}.npz", r=DXr, w=DXw)
+if os.environ.get("SOLO_GUARDAR"): sys.exit()
 print(f"ERA {ERA}: días del Nasdaq con DAX {np.mean(DXr != 0):.0%} · DAX ORB {DXr.mean()*1e4:+.2f} bp/día")
 DAXN = 0.0
 

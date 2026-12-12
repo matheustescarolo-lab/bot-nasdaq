@@ -20,10 +20,18 @@ ESCALA = os.environ.get('ESCALA', '0') == '1'; TAMF = float(os.environ.get('TAMF
 BAL0 = float(os.environ.get('BAL0', -698.08))                                # reto actual al 11-dic-2026 (equity $99,301.92)
 
 
+DAXN = float(os.environ.get('DAXN', 0))
+if DAXN: _dx = np.load(os.environ.get('DAXF', '/tmp/dax_2019.npz')); DXr, DXw = _dx['r'], _dx['w']
 def camino(k, no, nr, base):
-    if not ((no > 0 and Co[k, -1] != 0) or (nr > 0 and Cr[k, -1] != 0)): return None, None
-    q = (PEN - EXTRA)*base*RAMPA
-    return no*Co[k] + nr*Cr[k] - q, no*Wo[k] + nr*Wr[k] - q
+    hay = (no > 0 and Co[k, -1] != 0) or (nr > 0 and Cr[k, -1] != 0)
+    dr = dw = 0.0
+    if DAXN and DXr[k] != 0: dr, dw = DAXN*base/6*DXr[k], DAXN*base/6*DXw[k]
+    if not hay and dr == 0: return None, None
+    q = (PEN - EXTRA)*base*RAMPA if hay else 0*RAMPA
+    c = (no*Co[k] + nr*Cr[k] - q) if hay else np.zeros(78); w = (no*Wo[k] + nr*Wr[k] - q) if hay else np.zeros(78)
+    if dr == 0 and dw == 0: return c, w
+    c2 = dr + c; w2 = np.minimum(dw, dr + w); w2[0] = min(w2[0], dw)
+    return c2, w2
 
 
 BASE_CFD = dict(dias1=0, net1=0.0, extra=0.0, t2=0.05, dd_d=0.05, trailing=False, dmin=4, buenos=False, ciclo=21, refund=1.0, lev=15, buf=0.0)
@@ -129,10 +137,10 @@ class Fut:
                 return s.split*q, False
             return 0.0, False
         if s.buenos >= 5 and s.bal > 0:
-            q = min(0.5*s.bal, s.tope)
+            q = min(s.__dict__.get('frac', 0.5)*s.bal, s.tope)
             if q >= s.min_ret:
                 s.bal -= q; s.lock = True; s.buenos = 0; s.pagos += 1
-                if s.pagos >= 5: s.nuevo(); return s.split*q, True
+                if s.pagos >= s.__dict__.get('max_pagos', 5): s.nuevo(); return s.split*q, True
                 return s.split*q, False
         return 0.0, False
 
@@ -141,6 +149,7 @@ _A = dict(be=int(os.environ.get('LE', 3)), bf=int(os.environ.get('LF', 1)))
 FIRMAS = {
     'lucid': dict(_A, precio=97, meta=3000, mll=2000, cons=0.5, dmin=2, split=0.9, tope=2000, regla='flex', max_n=5, dll=1200, bench=150, min_ret=500),
     'fnf':   dict(_A, precio=85, meta=2500, mll=1500, cons=0.4, dmin=3, split=0.95, tope=1500, regla='flex', max_n=5, dll=0, bench=200, min_ret=250),
+    'ftmof': dict(_A, precio=float(os.environ.get('FF_P', 400)), meta=6000, mll=4500, cons=0.5, dmin=1, split=0.9, tope=float(os.environ.get('FF_TOPE', 4000)), regla='flex', max_n=3, dll=1500, bench=200, min_ret=250, max_pagos=999, frac=float(os.environ.get('FF_FRAC', 0.5))),
     'mffu':  dict(_A, precio=159, meta=3000, mll=2000, cons=0.3, dmin=4, split=0.9, tope=1e9, regla='buffer', max_n=3, dll=0, bench=150, min_ret=500),
 }
 CTI_TARDE = os.environ.get('CTI_TARDE') == '1'
