@@ -2,7 +2,7 @@
 
 Paso 1 de la due diligence. Esta es la «foto» oficial: código del bot en vivo, datos y serie diaria con la que se hicieron todas las simulaciones. Cualquiera puede verificarla con `sha256sum`.
 
-- **Etiqueta git:** `bot-congelado-2026-12-12` (sobre el commit de main que contiene este manifiesto).
+- **Referencia oficial:** commit `31fbfa0` de main (31fbfa086bc3fc5080149aaf709ccedf621abd3f). La etiqueta `bot-congelado-2026-12-12` existe en la copia de trabajo, pero el entorno no permitió subirla a GitHub; se sube en enero desde la laptop (`git tag -a bot-congelado-2026-12-12 31fbfa0 && git push origin bot-congelado-2026-12-12`).
 - **Último cambio del código del bot en vivo:** commit 430e4ed (2026-12-02).
 - **Configuración en vivo:**
   - ORB 30 min con órdenes pendientes, break even +$150/MNQ, sacudida 0.6%, sin ORB en día de Fed.

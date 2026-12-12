@@ -1,0 +1,10 @@
+Bot completo $/día por MNQ base: 2019–22 25.96 · 2023–26 46.39 · 2011–18 2.97
+| BE ORB +$150 | +0.49 (t +0.3) | +7.89 (t +2.2) | +0.08 (t +0.1) | +1.52 | APORTA |
+| Sacudida ORB 0.6% | +0.46 (t +0.6) | +0.21 (t +0.2) | +0.01 (t +0.1) | +0.50 | DUDOSA |
+| Sin ORB en día de Fed | +0.10 (t +0.1) | +2.62 (t +2.8) | sin datos | +2.02 | DUDOSA |
+| Escalera ruido | -0.22 (t -0.4) | -0.23 (t -0.1) | -0.49 (t -1.5) | -1.20 | NO APORTA |
+| Tamaño por volatilidad | -3.99 (t -1.3) | +1.63 (t +0.5) | -4.32 (t -2.4) | -1.86 | NO APORTA |
+| Gigantes ×1.5 | +2.55 (t +1.7) | +5.72 (t +2.2) | sin datos | +2.80 | DUDOSA |
+| Filtro de caída | +1.78 (t +0.5) | +3.38 (t +1.3) | +0.84 (t +0.7) | +1.45 | DUDOSA |
+| Tope 2× | -0.10 (t -0.6) | -1.36 (t -2.0) | sin datos | -1.79 | NO APORTA |
+INFO stop 1% ruido (con − sin): 2019–22 +0.08 (t +0.4) · 2023–26 +0.56 (t +1.3) · 2011–18 +0.12 (t +1.8)
