@@ -1,0 +1,6 @@
+MU0 (mitad) = 18.38 $/día por MNQ base · referencia M = 9.19 · umbral h = 8500
+falsa alarma en 12 meses si el bot rinde «mitad»: 4.8%
+si el bot NO tiene ventaja: alarma en ≤60 días 0% · ≤126 3% · ≤252 26% · mediana 9999 días
+si PIERDE $20/día por MNQ base: alarma en ≤60 días 0% · ≤126 15% · ≤252 67%
+límites por MNQ base: 1 días -1,367 · 5 días -2,291 · 20 días -3,573 · 60 días -5,441
+romper algún límite en 12 meses: con ventaja «mitad» 16.3% · sin ventaja 37.3% · perdiendo $20/día 58.8%

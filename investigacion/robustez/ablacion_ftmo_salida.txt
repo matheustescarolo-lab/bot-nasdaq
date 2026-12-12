@@ -1,0 +1,9 @@
+caso · escenario | promedio | mediana | pierde | p5 | mediana 1.ª · 2.ª mitad | pierde 1.ª · 2.ª
+| Bot congelado | realista | $16,183 | $16,510 | 23% | $-2,360 | $17,014 · $13,816 | 32% · 11% |
+| Bot congelado | mitad | $13,459 | $12,595 | 27% | $-4,130 | $17,263 · $10,298 | 34% · 19% |
+| Sin escalera del ruido | realista | $16,134 | $16,629 | 26% | $-2,360 | $17,753 · $14,029 | 34% · 16% |
+| Sin escalera del ruido | mitad | $13,987 | $11,362 | 28% | $-3,982 | $11,909 · $11,207 | 34% · 21% |
+| Sin tamaño por volatilidad | realista | $15,500 | $12,343 | 20% | $-2,360 | $10,170 · $13,766 | 32% · 5% |
+| Sin tamaño por volatilidad | mitad | $10,662 | $7,481 | 29% | $-2,950 | $6,736 · $11,156 | 40% · 13% |
+| Sin tope 2× | realista | $16,789 | $17,472 | 23% | $-2,360 | $17,530 · $13,895 | 32% · 11% |
+| Sin tope 2× | mitad | $14,046 | $15,271 | 28% | $-4,720 | $18,469 · $10,569 | 34% · 19% |
