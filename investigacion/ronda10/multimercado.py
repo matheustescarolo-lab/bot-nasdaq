@@ -6,21 +6,21 @@ D = sys.argv[1] if len(sys.argv) > 1 else '.'
 
 # mercado: (archivo, zona del archivo, zona de la bolsa, apertura, cierre, costo %, división train/test)
 M = {
-    'nasdaq_control': ('nsx', 'NY', 'America/New_York', '09:30', '16:00', 0.02, 2019),
-    'sp500':   ('spxusd', None, 'America/New_York', '09:30', '16:00', 0.02, 2019),
-    'dax':     ('grxeur', None, 'Europe/Berlin', '09:00', '17:30', 0.02, 2019),
-    'cac':     ('frxeur', None, 'Europe/Paris', '09:00', '17:30', 0.02, 2019),
-    'stoxx50': ('etxeur', None, 'Europe/Berlin', '09:00', '17:30', 0.02, 2019),
-    'ftse':    ('ukxgbp', None, 'Europe/London', '08:00', '16:30', 0.02, 2019),
-    'nikkei':  ('jpxjpy', None, 'Asia/Tokyo', '09:00', '15:00', 0.02, 2019),
-    'hangseng': ('hkxhkd', None, 'Asia/Hong_Kong', '09:30', '16:00', 0.02, 2019),
+    'nasdaq_control': ('nsx', 'NY', 'America/New_York', '09:30', '16:00', 0.01, 2019),
+    'sp500':   ('spxusd', None, 'America/New_York', '09:30', '16:00', 0.01, 2019),
+    'dax':     ('grxeur', None, 'Europe/Berlin', '09:00', '17:30', 0.008, 2019),
+    'cac':     ('frxeur', None, 'Europe/Paris', '09:00', '17:30', 0.015, 2019),
+    'stoxx50': ('etxeur', None, 'Europe/Berlin', '09:00', '17:30', 0.015, 2019),
+    'ftse':    ('ukxgbp', None, 'Europe/London', '08:00', '16:30', 0.0125, 2019),
+    'nikkei':  ('jpxjpy', None, 'Asia/Tokyo', '09:00', '15:00', 0.025, 2019),
+    'hangseng': ('hkxhkd', None, 'Asia/Hong_Kong', '09:30', '16:00', 0.03, 2019),
     'asx200':  ('auxaud', None, 'Australia/Sydney', '10:00', '16:00', 0.02, 2019),
-    'wti':     ('wtiusd', None, 'America/New_York', '09:00', '14:30', 0.04, 2019),
-    'brent':   ('bcousd', None, 'America/New_York', '09:00', '14:30', 0.04, 2019),
-    'plata':   ('xagusd', None, 'America/New_York', '08:25', '13:25', 0.04, 2019),
+    'wti':     ('wtiusd', None, 'America/New_York', '09:00', '14:30', 0.03, 2019),
+    'brent':   ('bcousd', None, 'America/New_York', '09:00', '14:30', 0.03, 2019),
+    'plata':   ('xagusd', None, 'America/New_York', '08:25', '13:25', 0.03, 2019),
     'dolar':   ('udxusd', None, 'America/New_York', '08:20', '15:00', 0.02, 2019),
-    'oro':     ('xauusd', None, 'America/New_York', '08:20', '13:30', 0.02, 2019),
-    'dow':     ('m5_usa30idxusd', 'NY', 'America/New_York', '09:30', '16:00', 0.02, 2023),
+    'oro':     ('xauusd', None, 'America/New_York', '08:20', '13:30', 0.01, 2019),
+    'dow':     ('m5_usa30idxusd', 'NY', 'America/New_York', '09:30', '16:00', 0.01, 2023),
     'bitcoin': ('btcusdt', 'UTC', 'America/New_York', '09:30', '16:00', 0.06, 2023),
 }
 ZONAS = {'EST': 'Etc/GMT+5', 'NY': 'America/New_York', 'UTC': 'UTC'}
@@ -31,7 +31,7 @@ def leer(nombre):
     if not pat: return None
     fr = []
     for f in sorted(pat):
-        x = pd.read_csv(f); c = x.columns[0]
+        x = pd.read_csv(f); c = next((k for k in ('t', 'est', 'ny', 'utc') if k in x.columns), x.columns[0])
         x['t'] = pd.to_datetime(x[c], format='mixed'); fr.append(x[['t', 'open', 'high', 'low', 'close']])
     x = pd.concat(fr).drop_duplicates('t').sort_values('t').set_index('t')
     return x
@@ -48,7 +48,12 @@ def verificar_hora(x, zona_bolsa, apertura):
             s = loc[mes == mm].groupby(hm[mes == mm]).mean()
             pico[nm] = s.idxmax() if len(s) else '-'
         out[nz] = pico
-    ok = [nz for nz, p in out.items() if p['ene'] == apertura and p['jul'] == apertura]
+    def anclas(mes):
+        a = {apertura}
+        for hny in ('08:30', '09:30', '10:00'):
+            a.add(pd.Timestamp(f'2020-{mes:02d}-15 {hny}').tz_localize('America/New_York').tz_convert(zona_bolsa).strftime('%H:%M'))
+        return a
+    ok = [nz for nz, p in out.items() if p['ene'] == p['jul'] and p['ene'] in anclas(1) and p['jul'] in anclas(7)]
     return out, ok
 
 
@@ -64,35 +69,55 @@ def sesiones(x, zona_archivo, zona_bolsa, ap, ci):
 
 
 def orb(g, m, b, cost):
-    o, h, l, c = g.open.values, g.high.values, g.low.values, g.close.values; n = m//5
-    if len(c) <= n + 1: return 0.0
-    hi, lo = h[:n].max(), l[:n].min(); w = hi - lo
-    if w <= 0: return 0.0
-    for i in range(n, len(c) - 1):
+    """Port en % de orb_x del bot: lado más cercano a la apertura si una vela rompe los dos; sacudida 0.6% en una vela; BE a b% del precio."""
+    o, h, l, c = g.open.values, g.high.values, g.low.values, g.close.values; n = m//5; F = len(c) - 1
+    if F <= n: return 0.0
+    hi, lo = h[:n].max(), l[:n].min()
+    for i in range(n, F + 1):
         up, dn = h[i] > hi, l[i] < lo
-        if up and dn: return -w/o[0] - cost/100
+        if up and dn:
+            s = 1 if abs(o[i]-hi) <= abs(o[i]-lo) else -1; e = max(hi, o[i]) if s == 1 else min(lo, o[i])
+            return s*((lo if s == 1 else hi) - e)/e - cost/100
         if up or dn:
-            s = 1 if up else -1; e = max(hi, o[i]) if up else min(lo, o[i]); st = lo if up else hi
+            s = 1 if up else -1; st = lo if up else hi; e = max(hi, o[i]) if up else min(lo, o[i])
             if (s == 1 and c[i] <= st) or (s == -1 and c[i] >= st): return s*(st - e)/e - cost/100
-            be = False
-            if b and s*(c[i] - e) >= b*w: st = e; be = True
-            for j in range(i + 1, len(c)):
-                if (s == 1 and l[j] <= st) or (s == -1 and h[j] >= st): return s*(st - e)/e - cost/100
-                if b and not be and s*((h[j] if s == 1 else l[j]) - e) >= b*w: st = e; be = True
-            return s*(c[-1] - e)/e - cost/100
+            if i > 0 and s*(c[i]/c[i-1]-1) < -0.006: return s*(c[i] - e)/e - cost/100
+            maxp = max(0.0, s*(c[i]-e)/e)
+            for j in range(i+1, F + 1):
+                piso = st
+                if b and maxp >= b/100: piso = max(st, e) if s == 1 else min(st, e)
+                if (s == 1 and l[j] <= piso) or (s == -1 and h[j] >= piso):
+                    x = min(piso, o[j]) if s == 1 else max(piso, o[j]); return s*(x - e)/e - cost/100
+                maxp = max(maxp, s*((h[j] if s == 1 else l[j]) - e)/e)
+                if s*(c[j]/c[j-1]-1) < -0.006: return s*(c[j] - e)/e - cost/100
+            return s*(c[F] - e)/e - cost/100
     return 0.0
 
 
-def ruido_dia(g, sig, prev_close, k, cost):
-    o0 = g.open.values[0]; c = g.close.values; up = max(o0, prev_close)*(1 + k*sig); dn = min(o0, prev_close)*(1 - k*sig)
-    pos, e, r = 0, 0.0, 0.0
-    for i in range(5, len(c) - 1, 6):                                  # cada 30 min desde apertura + 30
-        if pos == 1 and c[i] < up[i]: r += (c[i] - e)/e - cost/100; pos = 0
-        elif pos == -1 and c[i] > dn[i]: r += (e - c[i])/e - cost/100; pos = 0
+def ruido_dia(g, sig, prev_close, k, cost, activa=0.0067, paso=0.0033, stop=0.01):
+    """Port en % de ruido_x del bot: revisión cada 30 min desde apertura+30, salida si vuelve tras max(banda, VWAP),
+    escalera (se activa a +0.67%, escalones de 0.33%) y stop de 1%, revisados en cada vela."""
+    o, h, l, c = g.open.values, g.high.values, g.low.values, g.close.values; F = len(c) - 1; op = o[0]
+    ub = max(op, prev_close)*(1 + k*sig); lb = min(op, prev_close)*(1 - k*sig)
+    tp = (h + l + c)/3; vw = np.cumsum(tp)/np.arange(1, len(c)+1)
+    pos, e, ie, maxp, r = 0, 0.0, 0, 0.0, 0.0
+    for i in range(F):
+        if pos and i > ie:
+            niv = [e*(1 - pos*stop)]
+            if maxp >= activa: niv.append(e*(1 + pos*((maxp//paso)*paso - paso)))
+            malo = max(niv) if pos == 1 else min(niv)
+            if (pos == 1 and l[i] <= malo) or (pos == -1 and h[i] >= malo):
+                x = min(malo, o[i]) if pos == 1 else max(malo, o[i]); r += pos*(x - e)/e - cost/100; pos = 0
+            else: maxp = max(maxp, pos*((h[i] if pos == 1 else l[i]) - e)/e)
+        if (i + 1) % 6: continue
+        old = pos
+        if pos == 1 and c[i] < max(ub[i], vw[i]): r += (c[i] - e)/e - cost/100; pos = 0
+        elif pos == -1 and c[i] > min(lb[i], vw[i]): r += (e - c[i])/e - cost/100; pos = 0
         if pos == 0:
-            if c[i] > up[i]: pos, e = 1, c[i]
-            elif c[i] < dn[i]: pos, e = -1, c[i]
-    if pos: r += pos*(c[-1] - e)/e - cost/100
+            s = 1 if c[i] > ub[i] else -1 if c[i] < lb[i] else 0
+            if s and old == s: r -= (c[i] - e)/e*s - cost/100; pos = s          # seguía en la misma dirección: no se cerró
+            elif s: pos, e, ie, maxp = s, c[i], i, 0.0
+    if pos: r += pos*(c[F] - e)/e - cost/100
     return r
 
 
@@ -104,7 +129,7 @@ def series(dias, n_esp, cost):
         mov.append(np.pad(v, (0, max(0, n_esp - len(v))), constant_values=np.nan)[:n_esp])
     mov = np.array(mov)
     for m in (15, 30, 60):
-        for b in (0.5, 1.0, None):
+        for b in (0.25, 0.5, 1.0):
             orbs[(m, b)] = np.array([orb(dias[d], m, b, cost) for d in fechas])
     for k in (0.75, 1.0, 1.5):
         out = np.zeros(len(fechas))
@@ -137,6 +162,7 @@ if __name__ == '__main__':
             picos, ok = verificar_hora(x, zb, ap)
             if not ok: print(f'| {mk} | ❓ pico {picos} | — | no se pudo verificar la hora |', flush=True); continue
             zf = ok[0]
+            if len(ok) > 1: zf = 'NY' if 'NY' in ok else ok[0]
         res = {}
         for cm in (1, 2):
             dias, n_esp = sesiones(x, zf, zb, ap, ci); res[cm] = series(dias, n_esp, cost*cm)
