@@ -1,0 +1,12 @@
+P0_inicial 14 - 5000 -
+P1_planE 14 ftmo,ftmo,ftmo 10000 -
+K5_1ftmo 14 ftmo 5000 audacity,t5,cti,blueberry,e8pro,fn25
+K5_3ftmo 14 ftmo,ftmo,ftmo 5000 audacity,t5,cti,blueberry,e8pro,fn25
+K20_3ftmo 14 ftmo,ftmo,ftmo 20000 audacity,t5,cti,blueberry,e8pro,fn25
+K20_top3 14 ftmo,ftmo,ftmo,audacity,t5,cti 20000 audacity,t5,cti,blueberry,e8pro,fn25
+P0_inicial 19.5 - 5000 -
+P1_planE 19.5 ftmo,ftmo,ftmo 10000 -
+K5_1ftmo 19.5 ftmo 5000 audacity,t5,cti,blueberry,e8pro,fn25
+K5_3ftmo 19.5 ftmo,ftmo,ftmo 5000 audacity,t5,cti,blueberry,e8pro,fn25
+K20_3ftmo 19.5 ftmo,ftmo,ftmo 20000 audacity,t5,cti,blueberry,e8pro,fn25
+K20_top3 19.5 ftmo,ftmo,ftmo,audacity,t5,cti 20000 audacity,t5,cti,blueberry,e8pro,fn25
