@@ -39,6 +39,9 @@ def P():
     return firmas.perfil(CUENTA)
 
 
+SECRETOS = 'FTMO_*' if CUENTA in ('ftmo', 'tickmill') else f'{CUENTA.upper()}_*'      # secretos de esta cuenta en GitHub
+
+
 def nombre_cta():
     f = firmas.firma_de(CUENTA)
     return 'FTMO' + ETIQUETA if f in (None, 'ftmo') else f"{P()['nombre']} ({CUENTA})"
@@ -1444,14 +1447,14 @@ def ftmo_cierre(equity, hoy, opero=None):
     if opero and p['dia_rentable'] is not None:              # The5ers/CTI: solo cuenta el día que cerró ganando ≥0.5% del capital
         opero = equity - f.get('cierre_prev', f['base']) >= p['dia_rentable'] * ini
     if d.get('quemado') and not agotado:
-        L.append(f"🛑 Reto FTMO fase {f['fase']}: tocó el freno 0.4% antes del límite (equity {equity:,.0f}); la cuenta sigue viva, mañana sigue.")
+        L.append(f"🛑 Reto {nombre_cta()} fase {f['fase']}: tocó el freno 0.4% antes del límite (equity {equity:,.0f}); la cuenta sigue viva, mañana sigue.")
     if agotado and RESCATE and ETAPA in ('fase1', 'fase2') and equity > f['base'] - mx * ini:
         if not f.get('rescate'):
             f['rescate'] = str(hoy); f['rescate_dias'] = 0
             L.append(f"🚑 Fase {f['fase']} AGOTADA (equity {equity:,.0f}): entra en MODO RESCATE «salvar o morir». El bot sigue con su tamaño "
                      f"normal y sin freno abajo hasta revivir (meta), morir (tocar el límite) o cumplir {RESCATE_DIAS} días hábiles. "
                      f"Plan: (1) compra ya el reto nuevo; (2) mientras no haya segundo MetaTrader en el servidor, deja terminar el rescate "
-                     f"(suele decidirse en ~6 días) y luego cambia los secretos FTMO_* a la cuenta nueva; (3) avisa a Claude para montar el segundo MT5.")
+                     f"(suele decidirse en ~6 días) y luego cambia los secretos {SECRETOS} a la cuenta nueva; (3) avisa a Claude para montar el segundo MT5.")
         f['rescate_dias'] = f.get('rescate_dias', 0) + 1
         if f['rescate_dias'] < RESCATE_DIAS:
             if f['rescate_dias'] > 1:
@@ -1464,11 +1467,11 @@ def ftmo_cierre(equity, hoy, opero=None):
         e.setdefault('historial_ftmo', []).append(dict(fase=f['fase'], etapa=ETAPA, inicio=f['inicio'], fin=str(hoy), resultado='agotado',
                                                        dias=f['dias'] + (1 if opero else 0)))
         if ETAPA == 'reto':
-            L.append(f"🔥 Reto FTMO fase {f['fase']} AGOTADO: quedan menos de {umbral:.1%} antes de la pérdida máxima. "
+            L.append(f"🔥 Reto {nombre_cta()} fase {f['fase']} AGOTADO: quedan menos de {umbral:.1%} antes de la pérdida máxima. "
                      f"En real = reto perdido. Mañana arranca un reto nuevo (como comprar otro).")
             ftmo_fase_nueva(e, 1, equity, hoy); guardar_estado(e); return L
         f['aprobada'] = 'agotado'
-        quien = 'Cuenta FTMO fondeada' if ETAPA == 'fondeada' else f"Reto FTMO fase {f['fase']}"
+        quien = f'Cuenta {nombre_cta()} fondeada' if ETAPA == 'fondeada' else f"Reto {nombre_cta()} fase {f['fase']}"
         L.append(f"🔥 {quien} AGOTADA (equity {equity:,.0f}; quedan menos de {umbral:.1%} antes de la pérdida máxima): el bot deja de operar esta cuenta. "
                  f"Compra un reto nuevo, cambia los secretos y BOT_FTMO_ETAPA.")
         guardar_estado(e); return L
@@ -1484,7 +1487,7 @@ def ftmo_cierre(equity, hoy, opero=None):
         if ETAPA in ('fase1', 'fase2'):
             f['aprobada'] = True
             L.append(f"🏆 FASE {f['fase']} APROBADA en {f['dias']} días (+${gan:,.0f}). El bot deja de operar esta cuenta: "
-                     f"pide la siguiente en FTMO, cambia los secretos FTMO_* y BOT_FTMO_ETAPA.")
+                     f"pide la siguiente en {P()['nombre']}, cambia los secretos {SECRETOS} y la etapa de la cuenta.")
         elif f['fase'] == 1 and not firmas.una_fase(p):
             L.append(f"🏆 FASE 1 APROBADA en {f['dias']} días (+${gan:,.0f}). Mañana arranca la fase 2 (meta +{p['metas'][1]:.0%}).")
             ftmo_fase_nueva(e, 2, equity, hoy)
@@ -1694,8 +1697,9 @@ def pais_ip():
 
 
 def guardia_ip():
-    """FTMO prohíbe entrar a MetaTrader desde EE. UU.: se revisa ANTES de conectar. Falla cerrado (sin país verificado, no conecta)."""
-    if not es_ftmo():
+    """FTMO prohíbe entrar a MetaTrader desde EE. UU.: se revisa ANTES de conectar. Falla cerrado (sin país verificado, no conecta).
+    Solo en firmas con solo_fuera_us (AUDIT_003 A1); las demás corren igual en la VM de México."""
+    if not es_ftmo() or not P().get('solo_fuera_us', True):
         return
     pais = pais_ip()
     if pais is None or pais == 'US':

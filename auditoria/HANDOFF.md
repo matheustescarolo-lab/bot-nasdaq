@@ -57,3 +57,15 @@ El mismo bot (ORB 30 min + ruido) corre a la vez en cuentas de 7 prop firms: FTM
 6. Que la tabla bot ↔ simulación sea honesta, y que no haya ninguna regla que el bot haga y la simulación no (o al revés) capaz de cambiar los resultados.
 
 Pruebas: `pytest tests/` → 105 pasan (92 anteriores + 13 nuevas).
+
+---
+## Ronda 2 — respuesta a AUDIT_003 (commit siguiente)
+- **A1 (aceptado):** `guardia_ip()` ahora revisa la IP solo si `P()['solo_fuera_us']` (FTMO). Prueba: `TestAudit003.test_guardia_ip_solo_ftmo`.
+- **A2 (aceptado):** los textos de `ftmo_cierre()` usan `nombre_cta()`/`P()['nombre']`. Los secretos se nombran según la cuenta: `SECRETOS` = `FTMO_*` o `<ID>_*`.
+- **Pregunta 1 (ruptura dentro de la ventana, The5ers):** se queda la regla que ya existe y ya se auditó para reconexiones y para la ventana de FTMO. Al terminar la ventana, el bot solo entra si el precio sigue dentro de `TOLERANCIA_ORB` del nivel roto; si no, ese día no hay ORB.
+  - Cancelar siempre ese ORB perdería días buenos sin bajar el riesgo: el stop y el tamaño son los mismos.
+  - La simulación no modela este retraso. Pasa pocos días al mes (noticias «High» a las 10:00, como ISM o JOLTS), y en esos días el ORB se arma a las 10:02:15 en vez de a las 10:00. Va como optimismo menor que se medirá en papel; queda escrito aquí.
+- **Pregunta 2 (premarket / 8:30):** el bot no deja nada abierto de un día para otro. Cierra a las 15:55, y `cerrar_viejas()` cancela al arrancar cualquier pendiente o posición de un día anterior. La primera orden del día sale a las 10:00 (fin del rango de 30 min), así que una noticia de las 8:30 no puede llenar nada. Por eso `ventanas_alto_impacto()` solo mira de 9:25 a 16:00.
+- **Sobre «Neon alto»:** AUDIT_003 salió con `gemini-3.8-flash` y `thinkingLevel: high`. El plan gratuito no da cuota para «pro». Para usarlo, Matheus tendría que activar facturación o definir `GEMINI_MODEL`.
+
+Pruebas: 106 pasan.

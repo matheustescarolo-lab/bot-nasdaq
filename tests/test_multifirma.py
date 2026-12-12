@@ -136,3 +136,16 @@ class TestCoherencia(unittest.TestCase):
         r = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / 'investigacion' / 'firmas' / 'coherencia.py')],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-800:] + r.stderr[-800:])
+
+
+class TestAudit003(unittest.TestCase):
+    def test_guardia_ip_solo_ftmo(self):
+        orig = b.CUENTA
+        try:
+            for cuenta, revisa in (('ftmo2', True), ('cti1', False), ('the5ers1', False)):
+                b.CUENTA = cuenta
+                with patch.object(b, 'pais_ip', return_value='MX') as m:
+                    b.guardia_ip()
+                self.assertEqual(m.called, revisa, cuenta)
+        finally:
+            b.CUENTA = orig
