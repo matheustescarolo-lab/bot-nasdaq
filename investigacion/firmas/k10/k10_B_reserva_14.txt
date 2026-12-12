@@ -1,0 +1,15 @@
+== B_reserva · ESCALA=1 · pen $14.0 · 1500 rutas · 5 años
+2027: mediana $   33,007 · p10 $  -9,462 · p90 $  162,725 · ≥$200k   7% · ≥$100k  23% | cobros FTMO $46,234 · propio $0 · capital FTMO fondeado al cierre: mediana $100,000 p90 $500,000
+2028: mediana $   87,528 · p10 $  -2,431 · p90 $  372,687 · ≥$200k  28% · ≥$100k  47% | cobros FTMO $55,984 · propio $918 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2029: mediana $   81,897 · p10 $    -406 · p90 $  452,853 · ≥$200k  32% · ≥$100k  47% | cobros FTMO $35,415 · propio $9,499 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2030: mediana $   86,092 · p10 $       0 · p90 $  507,893 · ≥$200k  35% · ≥$100k  48% | cobros FTMO $28,684 · propio $22,284 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2031: mediana $   88,424 · p10 $       0 · p90 $  540,327 · ≥$200k  35% · ≥$100k  48% | cobros FTMO $16,387 · propio $37,615 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+TABLA|2027|11823|33007|0.715|0.419|33007|0.715|-3039|92316
+TABLA|2028|16229|87528|0.735|0.593|148945|0.789|0|221991
+TABLA|2029|15507|81897|0.687|0.559|293913|0.791|0|249271
+TABLA|2030|13887|86092|0.689|0.558|463862|0.791|0|294334
+TABLA|2031|12457|88424|0.688|0.569|648623|0.791|0|291933
+BOLSILLO|9494|2360|10750
+AÑO 1: media $58,592 · ≥$50k 42% · ≥$25k 55% · <0 28% · p25 $-3,039 · p75 $92,316
+AÑOS 1+2: mediana $148,945 · ≥$100k 60%
+total: mediana $648,623 · p10 $-9,471 · p90 $1,623,518 · pierde 21% · bolsillo máx mediana $9,494 peor $10,750
