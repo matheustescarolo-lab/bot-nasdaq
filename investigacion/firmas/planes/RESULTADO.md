@@ -11,3 +11,15 @@ Simulador: `portafolio9.py` (rama multifirma), 1,500 rutas, 5 años, ESCALA=1, s
 | $20k: 4 FTMO + firmas con cobros | v2_K20_3ftmo | $38.4k / $21.4k | $176k / $111k | $790k / $479k | 8% / 15% | 1.4 / 1.9 |
 | $20k: 4 FTMO + top 3 en enero | v2_K20_top3 | $68.4k / $39.6k | $232k / $148k | $860k / $496k | 12% / 21% | 1.2 / 1.6 |
 (realista / mitad; medianas)
+
+## Probabilidad de perder según el dinero disponible (12-dic-2026; `v2_K30000/40000/60000_3ftmo_*.txt`)
+Mismo plan: 3 FTMO en enero + firmas con cobros. LIM = tope de dinero propio que se puede gastar.
+
+| Disponible | Pierde (realista / mitad) | Gasto propio mediano | Gasto en el peor caso | 5 años (realista / mitad) |
+|---|---|---|---|---|
+| $20k | 8% / 15% | $11.3k / $16.3k | $20.7k | $790k / $479k |
+| $30k | 3% / 8% | $11.3k / $16.3k | $30.7k | $821k / $534k |
+| $40k | 1% / 4% | $11.3k / $16.3k | $40.5k | $826k / $555k |
+| $60k | 0% / 2% | $11.3k / $16.3k | $60.3k | $827k / $564k |
+
+Para llegar a ≤5% hacen falta ~$30k disponibles (realista) o ~$40k (mitad). Todo supone que el bot conserva al menos la mitad de su ventaja: con ventaja cero, más reserva = más pérdida, por eso hace falta una regla de paro.

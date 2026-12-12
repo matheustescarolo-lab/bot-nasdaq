@@ -1,0 +1,6 @@
+K30000_3ftmo 14 ftmo,ftmo,ftmo 30000 audacity,t5,cti,blueberry,e8pro,fn25
+K40000_3ftmo 14 ftmo,ftmo,ftmo 40000 audacity,t5,cti,blueberry,e8pro,fn25
+K60000_3ftmo 14 ftmo,ftmo,ftmo 60000 audacity,t5,cti,blueberry,e8pro,fn25
+K30000_3ftmo 19.5 ftmo,ftmo,ftmo 30000 audacity,t5,cti,blueberry,e8pro,fn25
+K40000_3ftmo 19.5 ftmo,ftmo,ftmo 40000 audacity,t5,cti,blueberry,e8pro,fn25
+K60000_3ftmo 19.5 ftmo,ftmo,ftmo 60000 audacity,t5,cti,blueberry,e8pro,fn25
