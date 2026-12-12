@@ -912,10 +912,15 @@ def cancelar_pendientes(sym, clave, motivo):
 
 def ruptura_tick(info, t, hi, lo):
     """Para firmas sin órdenes pendientes: +1 si el ask ya pasó el alto del rango, −1 si el bid ya pasó el bajo, 0 si sigue dentro
-    (o falta el tick). Mismo nivel que las pendientes (un punto más allá del rango)."""
+    (o falta el tick). Mismo nivel que las pendientes (un punto más allá del rango); 0 si el precio ya está a más de TOLERANCIA_ORB
+    del nivel (como la rama «activo»: no se persigue la ruptura)."""
     if info is None or t is None or not t.bid or not t.ask:
         return 0
     pt = info.point or 0.01
+    if t.ask >= hi + pt and t.bid <= lo - pt:          # AUDIT_005 A1: spread que cruza los dos lados = sin señal
+        return 0
+    if t.ask - (hi + pt) > TOLERANCIA_ORB * hi or (lo - pt) - t.bid > TOLERANCIA_ORB * lo:
+        return 0                                       # AUDIT_005 A2: ya se fue más de 0.1% del nivel: no se persigue
     if t.ask >= hi + pt:
         return 1
     if t.bid <= lo - pt:

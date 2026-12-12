@@ -77,3 +77,11 @@ Pruebas: 106 pasan.
   - En enero, con la laptop, Matheus bajará de su panel el instalador propio de cada firma que compre y lo pondrá en la variable `<FIRMA>_INSTALADOR`. Así `carpeta_base()` usa el instalador de la firma, que ya trae sus servidores. El genérico de MetaQuotes queda solo como respaldo.
   - Antes de encender cada cuenta se corre `prueba=true`: el bot conecta, lee la cuenta y se detiene sin operar. Si el servidor no aparece, la cuenta no arranca: `iniciar()` falla cerrado y no se opera.
   - Esto queda en el checklist de enero.
+
+---
+## Ronda 4: respuesta a AUDIT_005
+- **A1 (aceptado):** `ruptura_tick()` devuelve 0 si el spread cruza los dos extremos a la vez.
+- **A2 (aceptado):** `ruptura_tick()` devuelve 0 si el precio ya está a más de `TOLERANCIA_ORB` del nivel, igual que la rama «activo». Así CTI no persigue la ruptura.
+  - Nota para la simulación: CTI se simuló con un costo extra de $2 por operación por la entrada a mercado (`extra=2.0`), pero no con las rupturas que se saltan por estar lejos.
+  - Con el ciclo de 10 s pasa poco, y se medirá en la demo de CTI antes de comprar.
+- Las dos tienen pruebas nuevas en `test_ruptura_tick`.

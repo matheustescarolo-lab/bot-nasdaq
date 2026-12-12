@@ -112,6 +112,9 @@ class TestBotFirmas(unittest.TestCase):
         self.assertEqual(b.ruptura_tick(info, MagicMock(bid=98.98, ask=99.2), 101.0, 99.0), -1)
         self.assertEqual(b.ruptura_tick(info, MagicMock(bid=100.0, ask=100.1), 101.0, 99.0), 0)
         self.assertEqual(b.ruptura_tick(info, None, 101.0, 99.0), 0)
+        self.assertEqual(b.ruptura_tick(info, MagicMock(bid=98.0, ask=102.0), 101.0, 99.0), 0)      # cruza ambos lados
+        self.assertEqual(b.ruptura_tick(MagicMock(point=0.25), MagicMock(bid=21020.0, ask=21021.0), 21000.0, 20900.0), 1)
+        self.assertEqual(b.ruptura_tick(MagicMock(point=0.25), MagicMock(bid=21030.0, ask=21031.0), 21000.0, 20900.0), 0)   # +0.15%: lejos
 
 
 class TestMulticuentaFirmas(unittest.TestCase):
