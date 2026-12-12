@@ -149,7 +149,7 @@ CFD_EXTRA = [f for f in os.environ.get('CFDX', '').split(',') if f]
 
 
 def ruta(idx, bal0=BAL0):
-    cfd = [CFD(bal0, 'ftmo')]; fut = []; cola = []
+    cfd = [CFD(bal0, 'ftmo')]; fut = []; cola = [x for x in os.environ.get('INI', '').split(',') if x]
     FTMO_VIVAS.clear(); FTMO_VIVAS.extend(a for a in cfd if a.f == 'ftmo')
     caja = 0.0; caja_min = 0.0; propio = 0.0; ahorro = 0.0; abierto = False; base_p = 0
     g1 = g2 = None; g3 = g4 = g5 = cti2 = False; cum = 0.0; Y = H//252
@@ -227,5 +227,8 @@ if __name__ == '__main__':
         v = NE[:, y]
         print(f"{2027+y}: mediana ${np.median(v):>9,.0f} · p10 ${np.percentile(v,10):>8,.0f} · p90 ${np.percentile(v,90):>9,.0f} · ≥$200k {np.mean(v>=200_000):4.0%} · ≥$100k {np.mean(v>=100_000):4.0%} | "
               f"cobros FTMO ${np.median(AN[:,y,5]):,.0f} · propio ${np.median(AN[:,y,2]):,.0f} · capital FTMO fondeado al cierre: mediana ${np.median(AN[:,y,3]):,.0f} p90 ${np.percentile(AN[:,y,3],90):,.0f}")
+    v1 = NE[:, 0]
+    print(f"AÑO 1: media ${v1.mean():,.0f} · ≥$50k {np.mean(v1>=50_000):.0%} · ≥$25k {np.mean(v1>=25_000):.0%} · <0 {np.mean(v1<0):.0%} · p25 ${np.percentile(v1,25):,.0f} · p75 ${np.percentile(v1,75):,.0f}")
+    if H//252 > 1: v2 = NE[:, :2].sum(1); print(f"AÑOS 1+2: mediana ${np.median(v2):,.0f} · ≥$100k {np.mean(v2>=100_000):.0%}")
     tot = NE.sum(1)
     print(f"total: mediana ${np.median(tot):,.0f} · p10 ${np.percentile(tot,10):,.0f} · p90 ${np.percentile(tot,90):,.0f} · pierde {np.mean(tot<0):.0%} · bolsillo máx mediana ${-np.median(CM):,.0f} peor ${-CM.min():,.0f}")
