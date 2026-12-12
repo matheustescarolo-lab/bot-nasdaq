@@ -58,3 +58,9 @@ CANDIDATO, sin cambio al bot. Falta:
 3. Módulo del DAX en el bot + pruebas en demo.
 4. Auditoría de Neon + «sí» de Matheus.
 Es 1 pase entre ~30 pruebas (por azar se espera ~0.7); lo que lo separa del azar es la malla 36/36 positiva y que funciona en las dos eras.
+
+## Segunda fuente: Tickmill DE40 (12-dic, `dax_tickmill.py`, datos en `extra/de40_m5_tickmill.csv`)
+- 367 días (jul-2025 → dic-2026); 347 en común con HistData. Correlación diaria del ORB **0.83**, mismo signo el 96% de los días. Media en las fechas comunes: Tickmill +2.55 bp/día contra HistData +2.91 → **la segunda fuente confirma el resultado**.
+- Pico de volatilidad a las 9:00 de Fráncfort (la hora está bien).
+- Spread real de Tickmill: 0.6 puntos de 9:00 a 9:30 y 0.5 después (~0.0021% del precio por lado). El backtest supone 0.008% ida y vuelta, así que es conservador. Falta medir el de FTMO.
+- Ojo, lo más reciente está flojo: 2025 +4.83 bp/día, 2026 +0.43, y los últimos 20 días (después de HistData) −8.98. Es una muestra chica, pero se vigila.
