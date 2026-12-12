@@ -46,6 +46,9 @@ def pedir(url, cuerpo=None, intentos=4):
 def generar(llave, modelo, prompt):
     """Pide la auditoría en modo streaming (SSE): la conexión no se queda muda 10+ min esperando la respuesta completa."""
     cuerpo = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'temperature': 0.2}}
+    nivel = os.environ.get('NEON_NIVEL', 'alto').strip().lower()          # «Neon alto»: razonamiento máximo del modelo
+    if nivel == 'alto':
+        cuerpo['generationConfig']['thinkingConfig'] = {'thinkingLevel': 'high'}
     for k in range(5):                                   # 503 «alta demanda» suele durar minutos: 5 intentos con espera creciente
         req = urllib.request.Request(f'{API}/{modelo}:streamGenerateContent?alt=sse&key={llave}',
                                      data=json.dumps(cuerpo).encode(), headers={'Content-Type': 'application/json'})
@@ -66,6 +69,9 @@ def generar(llave, modelo, prompt):
             return ''.join(texto).strip()
         except urllib.error.HTTPError as e:
             detalle = e.read().decode(errors='replace')[:500]
+            if e.code == 400 and 'thinking' in detalle.lower() and 'thinkingConfig' in cuerpo['generationConfig']:
+                print(f'::warning::{modelo} no acepta thinkingLevel; sigo sin él', flush=True)
+                cuerpo['generationConfig'].pop('thinkingConfig'); continue
             if e.code == 429 and 'exceeded your current quota' in detalle.lower():
                 raise SinCuota(detalle)
             if e.code in (429, 500, 503) and k < 4:

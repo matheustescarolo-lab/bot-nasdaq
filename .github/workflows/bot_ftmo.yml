@@ -3,8 +3,8 @@ run-name: ${{ inputs.prueba == true && 'Bot FTMO (prueba)' || (inputs.origen == 
 # Cuenta FTMO en el servidor propio de Azure (México): FTMO prohíbe entrar a MetaTrader desde IP de EE. UU.
 # Lo lanza bot_nasdaq.yml al terminar su contexto (mismo cron-job.org). Flujo y concurrencia APARTE:
 # si la VM está apagada o caída, este trabajo espera solo, sin frenar el ensayo de Tickmill.
-# Multicuenta: si existe la variable del repo FTMO_CUENTAS (p. ej. "ftmo,ftmo2,ftmo3,ftmo4"), multicuenta.py corre el mismo bot
-# en todas esas cuentas dentro de ESTE trabajo. Sin la variable, todo funciona exactamente como antes (una cuenta).
+# Multicuenta / multifirma: si existe la variable del repo FTMO_CUENTAS (p. ej. "ftmo,ftmo2,cti1,the5ers1"), multicuenta.py corre el
+# mismo bot en todas esas cuentas (de FTMO y de otras prop firms, cada una con sus reglas de firmas.py) dentro de ESTE trabajo. Sin la variable, todo funciona exactamente como antes (una cuenta).
 
 on:
   workflow_dispatch:
@@ -146,7 +146,7 @@ jobs:
         shell: bash
         run: if [ "$PRUEBA" = "true" ]; then python bot_nasdaq.py --prueba; else python bot_nasdaq.py; fi
 
-      - name: Correr el bot en VARIAS cuentas FTMO (solo si la variable FTMO_CUENTAS existe)
+      - name: Correr el bot en VARIAS cuentas de prop firms (solo si la variable FTMO_CUENTAS existe)
         if: env.SALTAR != '1' && vars.FTMO_CUENTAS != ''
         env:
           FTMO_CUENTAS: ${{ vars.FTMO_CUENTAS }}
@@ -162,18 +162,73 @@ jobs:
           FTMO4_LOGIN: ${{ secrets.FTMO4_LOGIN }}
           FTMO4_PASSWORD: ${{ secrets.FTMO4_PASSWORD }}
           FTMO4_SERVER: ${{ secrets.FTMO4_SERVER }}
+          AUDACITY1_LOGIN: ${{ secrets.AUDACITY1_LOGIN }}
+          AUDACITY1_PASSWORD: ${{ secrets.AUDACITY1_PASSWORD }}
+          AUDACITY1_SERVER: ${{ secrets.AUDACITY1_SERVER }}
+          THE5ERS1_LOGIN: ${{ secrets.THE5ERS1_LOGIN }}
+          THE5ERS1_PASSWORD: ${{ secrets.THE5ERS1_PASSWORD }}
+          THE5ERS1_SERVER: ${{ secrets.THE5ERS1_SERVER }}
+          CTI1_LOGIN: ${{ secrets.CTI1_LOGIN }}
+          CTI1_PASSWORD: ${{ secrets.CTI1_PASSWORD }}
+          CTI1_SERVER: ${{ secrets.CTI1_SERVER }}
+          CTI2_LOGIN: ${{ secrets.CTI2_LOGIN }}
+          CTI2_PASSWORD: ${{ secrets.CTI2_PASSWORD }}
+          CTI2_SERVER: ${{ secrets.CTI2_SERVER }}
+          BLUEBERRY1_LOGIN: ${{ secrets.BLUEBERRY1_LOGIN }}
+          BLUEBERRY1_PASSWORD: ${{ secrets.BLUEBERRY1_PASSWORD }}
+          BLUEBERRY1_SERVER: ${{ secrets.BLUEBERRY1_SERVER }}
+          E8PRO1_LOGIN: ${{ secrets.E8PRO1_LOGIN }}
+          E8PRO1_PASSWORD: ${{ secrets.E8PRO1_PASSWORD }}
+          E8PRO1_SERVER: ${{ secrets.E8PRO1_SERVER }}
+          FN1_LOGIN: ${{ secrets.FN1_LOGIN }}
+          FN1_PASSWORD: ${{ secrets.FN1_PASSWORD }}
+          FN1_SERVER: ${{ secrets.FN1_SERVER }}
           FTMO2_ETAPA: ${{ vars.FTMO2_ETAPA }}
-          FTMO3_ETAPA: ${{ vars.FTMO3_ETAPA }}
-          FTMO4_ETAPA: ${{ vars.FTMO4_ETAPA }}
           FTMO2_MNQ: ${{ vars.FTMO2_MNQ }}
-          FTMO3_MNQ: ${{ vars.FTMO3_MNQ }}
-          FTMO4_MNQ: ${{ vars.FTMO4_MNQ }}
           FTMO2_INICIAL: ${{ vars.FTMO2_INICIAL }}
-          FTMO3_INICIAL: ${{ vars.FTMO3_INICIAL }}
-          FTMO4_INICIAL: ${{ vars.FTMO4_INICIAL }}
           FTMO2_TIPO: ${{ vars.FTMO2_TIPO }}
+          FTMO3_ETAPA: ${{ vars.FTMO3_ETAPA }}
+          FTMO3_MNQ: ${{ vars.FTMO3_MNQ }}
+          FTMO3_INICIAL: ${{ vars.FTMO3_INICIAL }}
           FTMO3_TIPO: ${{ vars.FTMO3_TIPO }}
+          FTMO4_ETAPA: ${{ vars.FTMO4_ETAPA }}
+          FTMO4_MNQ: ${{ vars.FTMO4_MNQ }}
+          FTMO4_INICIAL: ${{ vars.FTMO4_INICIAL }}
           FTMO4_TIPO: ${{ vars.FTMO4_TIPO }}
+          AUDACITY1_ETAPA: ${{ vars.AUDACITY1_ETAPA }}
+          AUDACITY1_MNQ: ${{ vars.AUDACITY1_MNQ }}
+          AUDACITY1_INICIAL: ${{ vars.AUDACITY1_INICIAL }}
+          AUDACITY1_TIPO: ${{ vars.AUDACITY1_TIPO }}
+          THE5ERS1_ETAPA: ${{ vars.THE5ERS1_ETAPA }}
+          THE5ERS1_MNQ: ${{ vars.THE5ERS1_MNQ }}
+          THE5ERS1_INICIAL: ${{ vars.THE5ERS1_INICIAL }}
+          THE5ERS1_TIPO: ${{ vars.THE5ERS1_TIPO }}
+          CTI1_ETAPA: ${{ vars.CTI1_ETAPA }}
+          CTI1_MNQ: ${{ vars.CTI1_MNQ }}
+          CTI1_INICIAL: ${{ vars.CTI1_INICIAL }}
+          CTI1_TIPO: ${{ vars.CTI1_TIPO }}
+          CTI2_ETAPA: ${{ vars.CTI2_ETAPA }}
+          CTI2_MNQ: ${{ vars.CTI2_MNQ }}
+          CTI2_INICIAL: ${{ vars.CTI2_INICIAL }}
+          CTI2_TIPO: ${{ vars.CTI2_TIPO }}
+          BLUEBERRY1_ETAPA: ${{ vars.BLUEBERRY1_ETAPA }}
+          BLUEBERRY1_MNQ: ${{ vars.BLUEBERRY1_MNQ }}
+          BLUEBERRY1_INICIAL: ${{ vars.BLUEBERRY1_INICIAL }}
+          BLUEBERRY1_TIPO: ${{ vars.BLUEBERRY1_TIPO }}
+          E8PRO1_ETAPA: ${{ vars.E8PRO1_ETAPA }}
+          E8PRO1_MNQ: ${{ vars.E8PRO1_MNQ }}
+          E8PRO1_INICIAL: ${{ vars.E8PRO1_INICIAL }}
+          E8PRO1_TIPO: ${{ vars.E8PRO1_TIPO }}
+          FN1_ETAPA: ${{ vars.FN1_ETAPA }}
+          FN1_MNQ: ${{ vars.FN1_MNQ }}
+          FN1_INICIAL: ${{ vars.FN1_INICIAL }}
+          FN1_TIPO: ${{ vars.FN1_TIPO }}
+          AUDACITY_INSTALADOR: ${{ vars.AUDACITY_INSTALADOR }}
+          THE5ERS_INSTALADOR: ${{ vars.THE5ERS_INSTALADOR }}
+          CTI_INSTALADOR: ${{ vars.CTI_INSTALADOR }}
+          BLUEBERRY_INSTALADOR: ${{ vars.BLUEBERRY_INSTALADOR }}
+          E8PRO_INSTALADOR: ${{ vars.E8PRO_INSTALADOR }}
+          FN_INSTALADOR: ${{ vars.FN_INSTALADOR }}
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
           PRUEBA: ${{ inputs.prueba }}
@@ -194,7 +249,7 @@ jobs:
         run: |
           git config user.name "bot-nasdaq"
           git config user.email "bot-nasdaq@users.noreply.github.com"
-          for f in bitacora_nasdaq_ftmo*.csv estado_nasdaq_ftmo*.json; do
+          for f in bitacora_nasdaq_*.csv estado_nasdaq_*.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet && exit 0

@@ -120,7 +120,9 @@ def dia_cerrado(ahora, ruta='estado_nasdaq_ftmo.json'):
         except Exception:
             return False, False
     carpeta = os.path.dirname(ruta) or '.'
-    archivos = [ruta] + sorted(glob.glob(os.path.join(carpeta, 'estado_nasdaq_ftmo[0-9]*.json')))
+    otras = [f for f in glob.glob(os.path.join(carpeta, 'estado_nasdaq_*.json'))      # multifirma: todas las cuentas de prop firms
+             if os.path.abspath(f) != os.path.abspath(ruta)]
+    archivos = [ruta] + sorted(otras)
     operaron = 0
     for f in archivos:                                           # AUDIT_001 A1 (multicuenta): la original no es obligatoria
         ok, hoy = resumido(f)

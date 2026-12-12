@@ -13,6 +13,7 @@ import os, re, sys, csv, json, math, time, base64, hashlib, threading, datetime 
 from zoneinfo import ZoneInfo
 import pandas as pd
 import MetaTrader5 as mt5
+import firmas                                             # multifirma: reglas de cada prop firm
 from estrategias import niveles_orb, modelo_orb, modelo_ruido, piso_usd, LOOK, VELAS_DIA_MIN, T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,17 +23,28 @@ SIMBOLOS = ['USTEC', 'US100.cash', 'NAS100', 'US100', 'USTECH', 'NDX100']
 # Cuenta: 'tickmill' (demo, 3 versiones del examen de Lucid) o 'ftmo' (reto FTMO 2-Step real: metas 10% y 5%, pérdida diaria 5%, máxima 10% fija)
 CUENTA = os.environ.get('BOT_CUENTA', 'tickmill').lower()
 SUF = '' if CUENTA == 'tickmill' else f'_{CUENTA}'
-# Multicuenta (rama multicuenta): 'ftmo' es la cuenta original; 'ftmo2', 'ftmo3', 'ftmo4' son cuentas FTMO reales adicionales
-# con su propio estado y bitácora (estado_nasdaq_ftmo2.json…). Todas siguen las mismas reglas de la cuenta FTMO real.
-ES_FTMO = re.fullmatch(r'ftmo\d*', CUENTA) is not None
+# Multicuenta / multifirma: 'ftmo' es la cuenta original; 'ftmo2'… son cuentas FTMO adicionales y 'audacity1', 'the5ers1',
+# 'cti1', 'blueberry1', 'e8pro1', 'fn1'… cuentas reales de otras prop firms, cada una con su estado y bitácora
+# (estado_nasdaq_cti1.json…) y las reglas de su firma (firmas.py). El código sigue llamando «FTMO» a las reglas de prop firm.
+ES_FTMO = firmas.firma_de(CUENTA) is not None
 
 
 def es_ftmo():
-    """Cuenta FTMO real (ftmo, ftmo2…). Se evalúa en cada llamada (las pruebas cambian CUENTA)."""
-    return re.fullmatch(r'ftmo\d*', CUENTA) is not None
+    """Cuenta real de prop firm (ftmo, ftmo2, cti1…). Se evalúa en cada llamada (las pruebas cambian CUENTA)."""
+    return firmas.firma_de(CUENTA) is not None
 
 
-ETIQUETA = '' if CUENTA in ('ftmo', 'tickmill') or not ES_FTMO else f' {CUENTA[4:]}'
+def P():
+    """Reglas de la firma de esta cuenta (firmas.py); la demo de Tickmill ensaya las de FTMO."""
+    return firmas.perfil(CUENTA)
+
+
+def nombre_cta():
+    f = firmas.firma_de(CUENTA)
+    return 'FTMO' + ETIQUETA if f in (None, 'ftmo') else f"{P()['nombre']} ({CUENTA})"
+
+
+ETIQUETA = '' if CUENTA in ('ftmo', 'tickmill') or firmas.firma_de(CUENTA) != 'ftmo' else f' {CUENTA[4:]}'
 MODO = (os.environ.get('BOT_MODO') or ('ftmo' if ES_FTMO else 'lucid')).lower()   # reglas que sigue: ftmo | lucid (independiente de la cuenta)
 BITACORA = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'bitacora_nasdaq{SUF}.csv')
 FTMO_INICIAL = float(os.environ.get('BOT_FTMO_INICIAL', '100000'))   # capital inicial de la cuenta FTMO
@@ -103,7 +115,7 @@ def cierre_por_noticias(contexto, hoy):
     Advance GDP q/q y CPI y/y (8:30 NY, con el bot sin posiciones). Así que solo la decisión y las minutas de la Fed caen en
     horario de bolsa: ese día el bot cierra todo a las 13:50 y no opera más. Sin contexto o sin calendario, por prudencia,
     también (AUDIT_019 A1). Un tipo de cuenta desconocido en la fondeada se trata como Estándar. Devuelve la hora o None."""
-    if not es_ftmo() or ETAPA != 'fondeada' or FTMO_TIPO == 'swing':
+    if not es_ftmo() or P()['noticias'] != 'ftmo' or ETAPA != 'fondeada' or FTMO_TIPO == 'swing':
         return None
     c = contexto or {}
     m = c.get('marcas', {})
@@ -113,9 +125,50 @@ def cierre_por_noticias(contexto, hoy):
     return None
 
 
+VENTANAS_HOY = []                                                     # multifirma: ventanas (desde, hasta) de noticias de hoy sin órdenes
+
+
 def en_ventana_noticia(c_noticias, hora):
-    """True si hoy hay noticia restringida y la hora cae en la ventana donde FTMO no permite ejecutar órdenes."""
+    """True si hoy hay noticia restringida y la hora cae en la ventana donde FTMO no permite ejecutar órdenes.
+    (La regla de The5ers solo prohíbe ABRIR: va aparte, en bloquea_entrada(), y no frena cierres ni el freno.)"""
     return bool(c_noticias) and VENTANA_NOTICIA[0] <= hora < VENTANA_NOTICIA[1]
+
+
+def bloquea_entrada(clave, pendiente=False):
+    """Firmas con ±2 min por noticia de alto impacto (The5ers): True si ahora no se puede abrir. Una orden pendiente tampoco se pone
+    si una ventana empieza en menos de 90 s (podría llenarse dentro). Cerrar, mover el stop y el freno no se bloquean."""
+    if not VENTANAS_HOY:
+        return False
+    h = ahora_ny().time()
+    if ventana_proxima(h, 90 if pendiente else 0):
+        log_cada('ventana_t5', 'filtro', NOMBRE[clave], detalle='ventana de noticia de alto impacto (±2 min): no abro ni pongo órdenes hasta que pase', cada=120)
+        return True
+    return False
+
+
+def ventana_proxima(hora, segundos):
+    """True si alguna ventana de VENTANAS_HOY empieza dentro de los próximos `segundos` (o ya empezó)."""
+    h = dt.datetime.combine(dt.date(2000, 1, 1), hora)
+    return any(h <= dt.datetime.combine(dt.date(2000, 1, 1), a) <= h + dt.timedelta(seconds=segundos) or a <= hora < b
+               for a, b in VENTANAS_HOY)
+
+
+def ventanas_alto_impacto(contexto):
+    """Ventanas ±2 min (con 30 s antes y 15 s después de margen, como la de FTMO) de cada noticia USD de alto impacto entre 9:25 y
+    16:00 NY. Sin calendario, por prudencia, las horas típicas de datos y de la Fed: 10:00 y 14:00."""
+    c = contexto or {}
+    sin_cal = c.get('calendario') is None or 'calendario' in (c.get('errores') or {})
+    horas = ['10:00', '14:00'] if sin_cal else [e.get('hora_ny') for e in c.get('calendario') or [] if e.get('impacto') == 'High']
+    out = []
+    for h in horas:
+        try:
+            t = dt.datetime.combine(dt.date(2000, 1, 1), T(h))
+        except Exception:
+            continue
+        a, b = (t - dt.timedelta(minutes=2, seconds=30)).time(), (t + dt.timedelta(minutes=2, seconds=15)).time()
+        if T('09:25') <= t.time() <= T('16:00'):
+            out.append((a, b))
+    return sorted(out)
 
 
 def modo_netting(acc):
@@ -854,8 +907,23 @@ def cancelar_pendientes(sym, clave, motivo):
             log('error', NOMBRE[clave], detalle=f"no pude cancelar la pendiente {o.ticket}: {r.retcode if r else mt5.last_error()}")
 
 
+def ruptura_tick(info, t, hi, lo):
+    """Para firmas sin órdenes pendientes: +1 si el ask ya pasó el alto del rango, −1 si el bid ya pasó el bajo, 0 si sigue dentro
+    (o falta el tick). Mismo nivel que las pendientes (un punto más allá del rango)."""
+    if info is None or t is None or not t.bid or not t.ask:
+        return 0
+    pt = info.point or 0.01
+    if t.ask >= hi + pt:
+        return 1
+    if t.bid <= lo - pt:
+        return -1
+    return 0
+
+
 def poner_pendiente(sym, clave, lado, lotes, precio, sl, motivo):
     """Orden stop en el servidor: se llena en cuanto el precio toca el nivel (sin esperar al ciclo de 10 s del bot)."""
+    if bloquea_entrada(clave, pendiente=True):
+        return False
     info = mt5.symbol_info(sym)
     if info is None:
         log('error', NOMBRE[clave], detalle=f'sin info del símbolo para orden pendiente ({mt5.last_error()})')
@@ -936,7 +1004,7 @@ def en_rescate():
         e = leer_estado(); f = e.get('ftmo') or {}; d = e.get('dia') or {}
         if not f.get('rescate') or 'piso' not in d:
             return False
-        return d['piso'] <= f['base'] - 0.10 * FTMO_INICIAL + 1.0
+        return d['piso'] <= f['base'] - P()['maxima'][firmas.fase_idx(f.get('fase', 1), ETAPA)] * FTMO_INICIAL + 1.0
     except Exception:
         return False
 
@@ -974,6 +1042,8 @@ def cerrar_todo(sym, motivo, intentos=1):
 
 
 def abrir(sym, clave, lado, lotes, sl, motivo, ref=None):
+    if bloquea_entrada(clave):
+        return
     t = mt5.symbol_info_tick(sym)
     if t is None or t.bid <= 0 or t.ask <= 0:
         log('error', NOMBRE[clave], detalle=f'sin precio para entrar ({mt5.last_error()}): no abro'); return
@@ -1036,6 +1106,14 @@ def sincronizar(sym, df, hoy, ahora, lotes, cierre=CIERRE):
         elif opero_hoy('orb', hoy) or est in ('stop', 'ambos') or ahora.time() >= cierre:
             if pend:
                 cancelar_pendientes(sym, 'orb', 'el rango ya se operó o ya no aplica hoy')
+        elif est == 'esperando' and es_ftmo() and P()['sin_pendientes']:
+            # CTI prohíbe el «bracketing» (órdenes stop en los dos lados): sin pendientes; entra a mercado en cuanto el precio rompe
+            if pend:
+                cancelar_pendientes(sym, 'orb', 'esta firma no permite órdenes pendientes en los dos lados')
+            lado_t = ruptura_tick(mt5.symbol_info(sym), mt5.symbol_info_tick(sym), hi, lo)
+            if lado_t and lotes['orb'] > 0 and plano(sym, 'orb') and not opero_hoy('orb', hoy):
+                abrir(sym, 'orb', lado_t, lotes['orb'], lo if lado_t > 0 else hi,
+                      f'rompió el rango de 30 min ({lo:,.2f}–{hi:,.2f}): entra a mercado (firma sin órdenes pendientes)')
         elif est == 'esperando':
             tiene_buy = any(o.type == mt5.ORDER_TYPE_BUY_STOP for o in pend)
             tiene_sell = any(o.type == mt5.ORDER_TYPE_SELL_STOP for o in pend)
@@ -1328,13 +1406,18 @@ def balance_medianoche(acc, cierre_prev=None):
 
 def ftmo_dia(e, eq, hoy, ref=None):
     """Meta y pisos del día en el reto FTMO. La fase 2 se simula sobre la misma cuenta, con nueva base."""
-    f = e['ftmo']; ini = FTMO_INICIAL
-    obj = f['base'] + (0.10 if f['fase'] == 1 else 0.05) * ini
-    piso = max((eq if ref is None else ref) - 0.05 * ini, f['base'] - 0.10 * ini)   # pérdida diaria (vs saldo al empezar el día; sin posiciones de noche) o máxima (fija)
+    f = e['ftmo']; ini = FTMO_INICIAL; p = P(); i = firmas.fase_idx(f['fase'], ETAPA)
+    mf = firmas.meta_fase(p, f['fase'])
+    obj = f['base'] + (mf if mf is not None else 1e9) * ini
+    piso = max((eq if ref is None else ref) - p['diaria'][i] * ini, f['base'] - p['maxima'][i] * ini)   # pérdida diaria (vs saldo al empezar el día; sin posiciones de noche) o máxima (fija)
     if ETAPA == 'fondeada':
         meta = 1e12                                         # cuenta fondeada: sin meta del día
     else:
         meta = 50.0 * ESCALA_FTMO if f['listo'] else max(obj - eq + 50.0 * ESCALA_FTMO, 100.0 * ESCALA_FTMO)   # 100K: $50 / $100
+        if f['listo'] and p['dia_rentable']:                # The5ers/CTI: el día solo cuenta si gana ≥0.5%: el relleno apunta a eso
+            meta = (p['dia_rentable'] + 0.0005) * ini
+    if p['tope_dia']:                                       # E8 Pro: ganancia máxima por día
+        meta = min(meta, p['tope_dia'] * ini)
     return dict(fecha=str(hoy), eq_inicio=eq, min_eq=eq, cerrado=False, quemado=False, meta=meta, piso=piso, obj=obj)
 
 
@@ -1354,13 +1437,15 @@ def ftmo_cierre(equity, hoy, opero=None):
     e = leer_estado(); f = e.get('ftmo'); d = e.get('dia', {})
     if not f:
         return []
-    ini = FTMO_INICIAL; L = []
+    ini = FTMO_INICIAL; L = []; p = P(); i = firmas.fase_idx(f['fase'], ETAPA); mx = p['maxima'][i]
     umbral = AGOTADO_FONDEADA if ETAPA == 'fondeada' else AGOTADO
-    agotado = equity <= f['base'] - (0.10 - umbral) * ini
+    agotado = equity <= f['base'] - (mx - umbral) * ini
     opero = hubo_operaciones(hoy) if opero is None else bool(opero)   # FTMO solo cuenta como día de trading el que tiene al menos una operación
+    if opero and p['dia_rentable'] is not None:              # The5ers/CTI: solo cuenta el día que cerró ganando ≥0.5% del capital
+        opero = equity - f.get('cierre_prev', f['base']) >= p['dia_rentable'] * ini
     if d.get('quemado') and not agotado:
         L.append(f"🛑 Reto FTMO fase {f['fase']}: tocó el freno 0.4% antes del límite (equity {equity:,.0f}); la cuenta sigue viva, mañana sigue.")
-    if agotado and RESCATE and ETAPA in ('fase1', 'fase2') and equity > f['base'] - 0.10 * ini:
+    if agotado and RESCATE and ETAPA in ('fase1', 'fase2') and equity > f['base'] - mx * ini:
         if not f.get('rescate'):
             f['rescate'] = str(hoy); f['rescate_dias'] = 0
             L.append(f"🚑 Fase {f['fase']} AGOTADA (equity {equity:,.0f}): entra en MODO RESCATE «salvar o morir». El bot sigue con su tamaño "
@@ -1371,7 +1456,7 @@ def ftmo_cierre(equity, hoy, opero=None):
         if f['rescate_dias'] < RESCATE_DIAS:
             if f['rescate_dias'] > 1:
                 L.append(f"🚑 Modo rescate fase {f['fase']}: día {f['rescate_dias']} de {RESCATE_DIAS} · equity {equity:,.0f} · "
-                         f"le quedan {equity - (f['base'] - 0.10 * ini):,.0f} antes del límite")
+                         f"le quedan {equity - (f['base'] - mx * ini):,.0f} antes del límite")
             agotado = False                                 # sigue el flujo normal (días, meta) sin pararse
         else:
             L.append(f"⌛ Modo rescate fase {f['fase']}: se cumplieron {RESCATE_DIAS} días hábiles sin revivir. La cuenta se abandona.")
@@ -1388,27 +1473,28 @@ def ftmo_cierre(equity, hoy, opero=None):
                  f"Compra un reto nuevo, cambia los secretos y BOT_FTMO_ETAPA.")
         guardar_estado(e); return L
     f['dias'] += 1 if opero else 0; f['cierre_prev'] = equity
-    gan = equity - f['base']; obj = (0.10 if f['fase'] == 1 else 0.05) * ini
+    mf = firmas.meta_fase(p, f['fase']); obj = (mf if mf is not None else 1e9) * ini
+    gan = equity - f['base']; dmin = firmas.dias_min_fase(p, f['fase'])
     if ETAPA == 'fondeada':
-        L.append(f"💼 Cuenta FTMO fondeada · día {f['dias']} · {gan:+,.0f} desde el inicio · pérdida máxima en {f['base'] - 0.10 * ini:,.0f}")
+        L.append(f"💼 Cuenta {nombre_cta()} fondeada · día {f['dias']} · {gan:+,.0f} desde el inicio · pérdida máxima en {f['base'] - mx * ini:,.0f}")
         guardar_estado(e); return L
-    f['listo'] = gan >= obj          # se recalcula cada día: si cae debajo de la meta antes de los 4 días, ya no está lista
-    if f['listo'] and f['dias'] >= 4:
+    f['listo'] = gan >= obj          # se recalcula cada día: si cae debajo de la meta antes de los días mínimos, ya no está lista
+    if f['listo'] and f['dias'] >= dmin:
         e.setdefault('historial_ftmo', []).append(dict(fase=f['fase'], inicio=f['inicio'], fin=str(hoy), resultado='aprobada', dias=f['dias']))
         if ETAPA in ('fase1', 'fase2'):
             f['aprobada'] = True
             L.append(f"🏆 FASE {f['fase']} APROBADA en {f['dias']} días (+${gan:,.0f}). El bot deja de operar esta cuenta: "
                      f"pide la siguiente en FTMO, cambia los secretos FTMO_* y BOT_FTMO_ETAPA.")
-        elif f['fase'] == 1:
-            L.append(f"🏆 FASE 1 APROBADA en {f['dias']} días (+${gan:,.0f}). Mañana arranca la fase 2 (meta +5%).")
+        elif f['fase'] == 1 and not firmas.una_fase(p):
+            L.append(f"🏆 FASE 1 APROBADA en {f['dias']} días (+${gan:,.0f}). Mañana arranca la fase 2 (meta +{p['metas'][1]:.0%}).")
             ftmo_fase_nueva(e, 2, equity, hoy)
         else:
-            L.append(f"🏆🏆 FASE 2 APROBADA en {f['dias']} días (+${gan:,.0f}): en FTMO real ya serías cuenta fondeada.")
+            L.append(f"🏆🏆 FASE {f['fase']} APROBADA en {f['dias']} días (+${gan:,.0f}): en {nombre_cta()} real ya serías cuenta fondeada.")
             ftmo_fase_nueva(e, 1, equity, hoy)
     else:
-        piso = max(equity - 0.05 * ini, f['base'] - 0.10 * ini)
-        L.append(f"🎯 Reto FTMO fase {f['fase']} · día {f['dias']} · lleva {gan:+,.0f} de +{obj:,.0f}"
-                 f"{' (meta lograda, completa los 4 días mínimos)' if f['listo'] else ''} · margen mañana ${equity - piso:,.0f}")
+        piso = max(equity - p['diaria'][i] * ini, f['base'] - mx * ini)
+        L.append(f"🎯 Reto {nombre_cta()} fase {f['fase']} · día {f['dias']} · lleva {gan:+,.0f} de +{obj:,.0f}"
+                 f"{f' (meta lograda, completa los {dmin} días mínimos)' if f['listo'] else ''} · margen mañana ${equity - piso:,.0f}")
     guardar_estado(e)
     return L
 
@@ -1528,7 +1614,7 @@ def publicar(texto):
     token, repo = os.environ.get('GH_TOKEN', ''), os.environ.get('GITHUB_REPOSITORY', '')
     if not (token and repo):
         return
-    titulo = '📊 Update diario del bot Nasdaq' + (' FTMO' + ETIQUETA if es_ftmo() else '')
+    titulo = '📊 Update diario del bot Nasdaq' + (' ' + nombre_cta() if es_ftmo() else '')
     def gh(metodo, ruta, datos=None):
         req = urllib.request.Request(f'https://api.github.com/repos/{repo}{ruta}', method=metodo,
                                      data=json.dumps(datos).encode() if datos is not None else None,
@@ -1738,12 +1824,13 @@ def main():
                     est['dia']['sombra_50k'] = s50_dia(est, hoy)
                 except Exception as ex:
                     log('aviso', detalle=f'sombra 50K: no pude iniciar el día ({ex})')
-        if est['ftmo']['listo'] and ETAPA != 'fondeada':                     # relleno hasta los 4 días: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K
+        if est['ftmo']['listo'] and ETAPA != 'fondeada' and not P()['dia_rentable']:   # relleno hasta los días mínimos: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K
+            # (The5ers/CTI: el día solo cuenta si gana ≥0.5%, así que siguen con el tamaño normal y meta del día +0.55%, como en la simulación)
             n_mnq = 1 if ESCALA_FTMO == 1.0 else ESCALA_FTMO
             lotes = lotes_ruido = lotes_relleno(info)
         guardar_estado(est)
         dd = est['dia']
-        meta_txt = f"FTMO {'fondeada · sin meta' if ETAPA == 'fondeada' else 'fase ' + str(est['ftmo']['fase']) + ' · meta del día +' + format(dd['meta'], ',.0f')} · " + ('MODO RESCATE: sin freno abajo, límite en ' + format(dd['piso'], ',.0f') if en_rescate() else 'freno en equity ' + format(dd['piso'] + FTMO_FRENO * FTMO_INICIAL, ',.0f'))
+        meta_txt = f"{nombre_cta()} {'fondeada · sin meta' if ETAPA == 'fondeada' else 'fase ' + str(est['ftmo']['fase']) + ' · meta del día +' + format(dd['meta'], ',.0f')} · " + ('MODO RESCATE: sin freno abajo, límite en ' + format(dd['piso'], ',.0f') if en_rescate() else 'freno en equity ' + format(dd['piso'] + FTMO_FRENO * FTMO_INICIAL, ',.0f'))
     for v in (VERSIONES if MODO != 'ftmo' else {}):
         if v not in est.get('versiones', {}):
             examen_nuevo(est, v, hoy)
@@ -1759,8 +1846,12 @@ def main():
     lotes_txt = (f'{lotes:g} lotes por estrategia (≈{n_mnq:g} MNQ)' if lotes == lotes_ruido
                  else f'ORB {lotes:g} lotes (≈{n_mnq:g} MNQ) · ruido {lotes_ruido:g} lotes (≈{n_ruido:g} MNQ)')
     tipo_cta = 'cuenta demo' if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else f'cuenta {CUENTA.upper()}'
-    global NOTICIA_HOY
+    global NOTICIA_HOY, VENTANAS_HOY
     c_noticias = NOTICIA_HOY = cierre_por_noticias(CONTEXTO, hoy)
+    VENTANAS_HOY = ventanas_alto_impacto(CONTEXTO) if (es_ftmo() and P()['noticias'] == 'alto_impacto_2min') else []
+    if VENTANAS_HOY:
+        log('filtro', detalle='noticias de alto impacto: ninguna orden en ' + ', '.join(f'{a:%H:%M:%S}–{b:%H:%M:%S}' for a, b in VENTANAS_HOY)
+                              + f' NY ({P()["nombre"]}: ±2 min); las órdenes pendientes se cancelan antes y se vuelven a poner después')
     if c_noticias and c_noticias < cierre:
         cierre = c_noticias
         if tramo == 'tarde':     # reintentos de cierre hasta las 14:10, sin mandar órdenes en la ventana 13:57:30–14:02:15 (AUDIT_019 A3)
@@ -1873,6 +1964,8 @@ def main():
                     cerrar(sym, clave, 'las 3 versiones terminaron su día (meta o quemado)')
                 d['cerrado'] = True
                 guardar_estado(est)
+            if VENTANAS_HOY and pendientes(sym, 'orb') and ventana_proxima(ahora.time(), 90):
+                cancelar_pendientes(sym, 'orb', 'noticia de alto impacto en menos de 90 s (la firma prohíbe ejecutar órdenes ±2 min)')
             df = velas(sym)
             if df is not None and not no_opera and not d['cerrado'] and not d.get('quemado') and not d.get('meta_ok'):
                 sincronizar(sym, df, hoy, ahora, {'orb': lotes, 'ruido': lotes_ruido}, cierre=cierre)

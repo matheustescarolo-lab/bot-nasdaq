@@ -1,0 +1,67 @@
+| Firma | Regla | Bot (firmas.py) | Simulación (portafolio9.py) | Pega |
+|---|---|---|---|---|
+| FTMO 2-Step | meta f1 | 0.1 | 0.1 | ✓ |
+| FTMO 2-Step | meta f2 | 0.05 | 0.05 | ✓ |
+| FTMO 2-Step | diaria f1 | 0.05 | 0.05 | ✓ |
+| FTMO 2-Step | diaria fondeada | 0.05 | 0.05 | ✓ |
+| FTMO 2-Step | máxima f1 | 0.1 | 0.1 | ✓ |
+| FTMO 2-Step | máxima fondeada | 0.1 | 0.1 | ✓ |
+| FTMO 2-Step | días mín. | 4 | 4 | ✓ |
+| FTMO 2-Step | día rentable 0.5% | False | False | ✓ |
+| FTMO 2-Step | tope ganancia/día | None | None | ✓ |
+| Audacity Ability Challenge | meta f1 | 0.1 | 0.1 | ✓ |
+| Audacity Ability Challenge | meta f2 | 0.05 | 0.05 | ✓ |
+| Audacity Ability Challenge | diaria f1 | 0.075 | 0.075 | ✓ |
+| Audacity Ability Challenge | diaria fondeada | 0.05 | 0.05 | ✓ |
+| Audacity Ability Challenge | máxima f1 | 0.15 | 0.15 | ✓ |
+| Audacity Ability Challenge | máxima fondeada | 0.1 | 0.1 | ✓ |
+| Audacity Ability Challenge | días mín. | 4 | 4 | ✓ |
+| Audacity Ability Challenge | día rentable 0.5% | False | False | ✓ |
+| Audacity Ability Challenge | tope ganancia/día | None | None | ✓ |
+| The5ers High Stakes | meta f1 | 0.08 | 0.08 | ✓ |
+| The5ers High Stakes | meta f2 | 0.05 | 0.05 | ✓ |
+| The5ers High Stakes | diaria f1 | 0.05 | 0.05 | ✓ |
+| The5ers High Stakes | diaria fondeada | 0.05 | 0.05 | ✓ |
+| The5ers High Stakes | máxima f1 | 0.1 | 0.1 | ✓ |
+| The5ers High Stakes | máxima fondeada | 0.1 | 0.1 | ✓ |
+| The5ers High Stakes | días mín. | 3 | 3 | ✓ |
+| The5ers High Stakes | día rentable 0.5% | True | True | ✓ |
+| The5ers High Stakes | tope ganancia/día | None | None | ✓ |
+| CTI 2-Step | meta f1 | 0.1 | 0.1 | ✓ |
+| CTI 2-Step | meta f2 | 0.05 | 0.05 | ✓ |
+| CTI 2-Step | diaria f1 | 0.05 | 0.05 | ✓ |
+| CTI 2-Step | diaria fondeada | 0.05 | 0.05 | ✓ |
+| CTI 2-Step | máxima f1 | 0.1 | 0.1 | ✓ |
+| CTI 2-Step | máxima fondeada | 0.1 | 0.1 | ✓ |
+| CTI 2-Step | días mín. | 3 | 3 | ✓ |
+| CTI 2-Step | día rentable 0.5% | True | True | ✓ |
+| CTI 2-Step | tope ganancia/día | None | None | ✓ |
+| Blueberry Prime | meta f1 | 0.08 | 0.08 | ✓ |
+| Blueberry Prime | meta f2 | 0.06 | 0.06 | ✓ |
+| Blueberry Prime | diaria f1 | 0.04 | 0.04 | ✓ |
+| Blueberry Prime | diaria fondeada | 0.04 | 0.04 | ✓ |
+| Blueberry Prime | máxima f1 | 0.1 | 0.1 | ✓ |
+| Blueberry Prime | máxima fondeada | 0.1 | 0.1 | ✓ |
+| Blueberry Prime | días mín. | 3 | 3 | ✓ |
+| Blueberry Prime | día rentable 0.5% | False | False | ✓ |
+| Blueberry Prime | tope ganancia/día | None | None | ✓ |
+| E8 Pro | meta f1 | 0.08 | 0.08 | ✓ |
+| E8 Pro | meta f2 | None | None | ✓ |
+| E8 Pro | diaria f1 | 0.025 | 0.025 | ✓ |
+| E8 Pro | diaria fondeada | 0.025 | 0.025 | ✓ |
+| E8 Pro | máxima f1 | 0.08 | 0.08 | ✓ |
+| E8 Pro | máxima fondeada | 0.08 | 0.08 | ✓ |
+| E8 Pro | días mín. | 1 | 1 | ✓ |
+| E8 Pro | día rentable 0.5% | False | False | ✓ |
+| E8 Pro | tope ganancia/día | 0.02 | 0.02 | ✓ |
+| FundedNext Stellar 2-Step | meta f1 | 0.08 | 0.08 | ✓ |
+| FundedNext Stellar 2-Step | meta f2 | 0.05 | 0.05 | ✓ |
+| FundedNext Stellar 2-Step | diaria f1 | 0.05 | 0.05 | ✓ |
+| FundedNext Stellar 2-Step | diaria fondeada | 0.05 | 0.05 | ✓ |
+| FundedNext Stellar 2-Step | máxima f1 | 0.1 | 0.1 | ✓ |
+| FundedNext Stellar 2-Step | máxima fondeada | 0.1 | 0.1 | ✓ |
+| FundedNext Stellar 2-Step | días mín. | 5 | 5 | ✓ |
+| FundedNext Stellar 2-Step | día rentable 0.5% | False | False | ✓ |
+| FundedNext Stellar 2-Step | tope ganancia/día | None | None | ✓ |
+
+Todo pega: el bot opera con las mismas reglas que se simularon.
