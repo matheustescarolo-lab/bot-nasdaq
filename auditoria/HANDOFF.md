@@ -69,3 +69,11 @@ Pruebas: `pytest tests/` → 105 pasan (92 anteriores + 13 nuevas).
 - **Sobre «Neon alto»:** AUDIT_003 salió con `gemini-3.8-flash` y `thinkingLevel: high`. El plan gratuito no da cuota para «pro». Para usarlo, Matheus tendría que activar facturación o definir `GEMINI_MODEL`.
 
 Pruebas: 106 pasan.
+
+---
+## Ronda 3: respuesta a AUDIT_004
+- **A1 (aceptado):** `ventanas_alto_impacto()` devuelve `sorted(set(out))`, así que dos noticias a la misma hora dan una sola ventana. Hay prueba nueva.
+- **Pregunta 1 (servidores en la terminal genérica):** no está verificado y no se da por hecho.
+  - En enero, con la laptop, Matheus bajará de su panel el instalador propio de cada firma que compre y lo pondrá en la variable `<FIRMA>_INSTALADOR`. Así `carpeta_base()` usa el instalador de la firma, que ya trae sus servidores. El genérico de MetaQuotes queda solo como respaldo.
+  - Antes de encender cada cuenta se corre `prueba=true`: el bot conecta, lee la cuenta y se detiene sin operar. Si el servidor no aparece, la cuenta no arranca: `iniciar()` falla cerrado y no se opera.
+  - Esto queda en el checklist de enero.

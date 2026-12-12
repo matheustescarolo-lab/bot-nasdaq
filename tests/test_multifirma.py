@@ -93,7 +93,8 @@ class TestBotFirmas(unittest.TestCase):
                             dict(hora_ny='11:00', impacto='Medium'), dict(hora_ny='14:00', impacto='High')]}
         v = b.ventanas_alto_impacto(c)
         self.assertEqual(v, [(dt.time(9, 57, 30), dt.time(10, 2, 15)), (dt.time(13, 57, 30), dt.time(14, 2, 15))])
-        self.assertEqual(len(b.ventanas_alto_impacto({'calendario': None})), 2)          # sin calendario: 10:00 y 14:00
+        self.assertEqual(len(b.ventanas_alto_impacto({'calendario': None})), 2)
+        self.assertEqual(len(b.ventanas_alto_impacto({'calendario': [dict(hora_ny='10:00', impacto='High')] * 2})), 1)          # sin calendario: 10:00 y 14:00
         b.VENTANAS_HOY[:] = v
         self.assertFalse(b.en_ventana_noticia(None, dt.time(10, 1)))     # The5ers solo prohíbe abrir: cerrar y el freno siguen
         with patch.object(b, 'ahora_ny', return_value=dt.datetime(2027, 1, 6, 10, 1)):

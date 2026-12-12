@@ -171,7 +171,7 @@ def ventanas_alto_impacto(contexto):
         a, b = (t - dt.timedelta(minutes=2, seconds=30)).time(), (t + dt.timedelta(minutes=2, seconds=15)).time()
         if T('09:25') <= t.time() <= T('16:00'):
             out.append((a, b))
-    return sorted(out)
+    return sorted(set(out))                                            # AUDIT_004 A1: dos noticias a la misma hora = una ventana
 
 
 def modo_netting(acc):
