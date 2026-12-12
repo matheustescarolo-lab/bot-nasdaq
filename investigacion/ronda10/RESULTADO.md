@@ -89,3 +89,9 @@ Lectura: el DAX convierte una época tipo 2011–18 (donde el Nasdaq solo pierde
 | + DAX m15, $200k | 58% (49% con mitad de ventaja) | 21% (27%) | $223k |
 | + DAX m15, $300k | 59% | 25% | $251k |
 | + DAX m30 sin BE (malla original), $200k | 48% | 29% | $159k |
+
+## AUDIT_002 de Neon (12-dic): DAX DESCARTADO para operar
+- Neon: con el protocolo pre-registrado falla el criterio 1 (m30 sin BE, t 0.7); la m15 BE 0.25% es minería después de ver los datos; lo reciente en Tickmill está plano o negativo; y sube las quemas de la fondeada (3.0 → 5.2). Recomendación: descartar y archivar como hipótesis observacional. **Aceptado.**
+- Corregido igual (para que el código archivado sea correcto): A1 (`ordenes()` mide el BE desde la vela de entrada aunque la posición siga abierta; 8 pruebas), A2 (`portafolio9`: el DAX no entra en cuentas de futuros y suma sus unidades al colchón), A3 (`verificar_fondeada`: colchón 0.4% del capital; el escalado sigue +$15.0k [+11.4k, +20.4k], sin cambio).
+- Siguiente paso: prueba hacia adelante en papel (`ADELANTE.md`), evaluación única en ~junio 2027.
+- **Plan año 1 sin DAX:** 41% de llegar a $50k en 2027 (plan E).

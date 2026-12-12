@@ -32,7 +32,7 @@ def dia2(k, base, meta, room, pen, m=1.0, relleno=False):
     if not ((no > 0 and np.any(Co[k] != 0)) or (nr > 0 and np.any(Cr[k] != 0))): return 0.0, False, False
     mm = no + nr; q = pen*(base if not relleno else mm/2)*RAMPA
     c = no*Co[k] + nr*Cr[k] - q; w = no*Wo[k] + nr*Wr[k] - q
-    fr = room - max(400.0, 60*mm)
+    fr = room - max(0.004*C0*m, 60*mm)                                   # AUDIT_002 A3: colchón 0.4% del capital actual
     if fr <= 0: return 0.0, False, False
     for t in range(78):
         if w[t] <= -room: return -room, True, True

@@ -23,12 +23,12 @@ BAL0 = float(os.environ.get('BAL0', -698.08))                                # r
 DAXN = float(os.environ.get('DAXN', 0))                               # AUDIT_001 A2: DAX y Nasdaq sumados vela a vela (rejilla de 2:00 NY, 168 velas)
 if DAXN: _dx = np.load(os.environ.get('DAXF', '/tmp/daxc_m15b025_2019.npz')); DC, DW = _dx['c'], _dx['w']
 P0 = 90
-def camino(k, no, nr, base):
+def camino(k, no, nr, base, dax=True):
     hay = (no > 0 and Co[k, -1] != 0) or (nr > 0 and Cr[k, -1] != 0)
-    hay_dx = bool(DAXN) and bool(np.any(DC[k] != 0))
+    hay_dx = dax and bool(DAXN) and bool(np.any(DC[k] != 0))
     if not (hay or hay_dx): return None, None
     q = (PEN - EXTRA)*base*RAMPA
-    if not DAXN: return no*Co[k] + nr*Cr[k] - q, no*Wo[k] + nr*Wr[k] - q
+    if not hay_dx: return (no*Co[k] + nr*Cr[k] - q, no*Wo[k] + nr*Wr[k] - q) if hay else (None, None)
     c = DAXN*base/6*DC[k]; w = DAXN*base/6*DW[k]
     if hay: c[P0:] += no*Co[k] + nr*Cr[k] - q; w[P0:] += no*Wo[k] + nr*Wr[k] - q
     return c, w
@@ -73,7 +73,7 @@ class CFD:
         if listo: no, nr = (1 if MO[k] > 0 else 0), (1 if MR[k] > 0 else 0); base = (no+nr)/2
         else:
             b6 = (TAMF if s.etapa == 3 else 6)*mm; no = int(np.round(b6*MO[k])); nr = int(min(np.round(b6*MR[k]), max(mxm-no, 0))); base = b6
-        room = min(s.dd_d*C0, s.bal - s.piso()); m = no + nr
+        room = min(s.dd_d*C0, s.bal - s.piso()); m = no + nr + (DAXN*base/6/40_000 if (DAXN and np.any(DC[k] != 0)) else 0)   # AUDIT_002 A2
         c, w = camino(k, no, nr, base); r, quema, opero = 0.0, False, False
         if c is not None and s.extra: c = c - s.extra*base*rampa(len(c)); w = w - s.extra*base*rampa(len(c))
         fr = room - max(0.004*C0, 60*m)                                  # AUDIT_001 A5: colchón 0.4% del capital actual
@@ -115,7 +115,7 @@ class Fut:
     def piso(s): return 100.0 if s.lock else min(s.best - s.mll, 100.0)
     def dia(s, k):
         b = s.be if s.etapa == 1 else s.bf; no = int(np.round(b*MO[k])); nr = int(np.round(b*MR[k])); m = no + nr
-        c, w = camino(k, no, nr, b)
+        c, w = camino(k, no, nr, b, dax=False)                          # AUDIT_002 A2: las cuentas de futuros no operan el DAX
         if c is None: return 0.0, False
         room = s.bal - s.piso(); fr = min(room, s.dll) if s.dll else room
         if room <= 25*m: s.nuevo(); return 0.0, True
