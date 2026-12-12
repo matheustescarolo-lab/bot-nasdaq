@@ -1,0 +1,75 @@
+name: Datos de otros mercados HistData (laboratorio, ramas datos-mundo-*)
+# Ronda 10: baja índices, petróleo, plata y dólar de 1 min (2011–2026) de histdata.com, los deja en 5 min (hora tal cual de HistData)
+# y los guarda en ramas aparte datos-mundo-g1/g2/g3 (no toca main ni el bot). No opera.
+on:
+  push:
+    branches: [main]
+    paths: ['investigacion/ronda10/orden.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - g: g1
+            pares: grxeur ukxgbp frxeur etxeur
+          - g: g2
+            pares: jpxjpy hkxhkd auxaud spxusd
+          - g: g3
+            pares: wtiusd bcousd xagusd udxusd
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar y convertir
+        env:
+          PARES: ${{ matrix.pares }}
+        run: |
+          pip install -q histdata pandas
+          mkdir -p tmp_m out && cd tmp_m
+          python3 - <<'PY'
+          import time, os
+          from histdata import download_hist_data as dl
+          from histdata.api import Platform as P, TimeFrame as TF
+          for par in os.environ['PARES'].split():
+              os.makedirs(par, exist_ok=True); os.chdir(par)
+              for y in range(2011, 2027):
+                  ok = False
+                  for i in range(3):
+                      try: print(par, y, dl(year=str(y), month=None, pair=par, platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE), flush=True); ok = True; break
+                      except Exception as e: print('reintento', par, y, e, flush=True); time.sleep(10)
+                  if not ok:
+                      for m in range(1, 13):
+                          try: print(par, y, m, dl(year=str(y), month=str(m), pair=par, platform=P.GENERIC_ASCII, time_frame=TF.ONE_MINUTE), flush=True)
+                          except Exception as e: print('sin', par, y, m, e, flush=True)
+                          time.sleep(2)
+                  time.sleep(3)
+              os.chdir('..')
+          PY
+          python3 - <<'PY'
+          import glob, zipfile, pandas as pd, os
+          for par in os.environ['PARES'].split():
+              fr = []
+              for z in sorted(glob.glob(f'{par}/*.zip')):
+                  with zipfile.ZipFile(z) as zf:
+                      for n in zf.namelist():
+                          if n.lower().endswith('.csv'):
+                              fr.append(pd.read_csv(zf.open(n), sep=';', header=None, names=['t', 'open', 'high', 'low', 'close', 'v']))
+              if not fr: print('::warning::SIN DATOS', par); continue
+              d = pd.concat(fr); d['est'] = pd.to_datetime(d.t, format='%Y%m%d %H%M%S')
+              d = d.set_index('est').sort_index(); d = d[~d.index.duplicated()]
+              m5 = d.resample('5min', label='left', closed='left').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+              m5.reset_index().to_csv(f'../out/{par}_m5.csv.gz', index=False)
+              print(f'::warning::{par} {len(m5)} velas {m5.index.min()} -> {m5.index.max()}')
+          PY
+          ls -la ../out
+      - name: Guardar en rama aparte
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan datos-mundo-${{ matrix.g }}
+          git rm -rq --cached . ; mkdir -p mundo && mv out/*.csv.gz mundo/
+          printf 'HistData 1 min -> 5 min, hora tal cual de HistData. Ronda 10 (investigacion/ronda10 en main).\n' > mundo/LEEME.txt
+          git add mundo && git commit -q -m "Datos mundo ${{ matrix.g }} HistData 5 min 2011-2026" && git push -q -f origin datos-mundo-${{ matrix.g }}
