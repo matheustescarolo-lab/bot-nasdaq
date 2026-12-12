@@ -9,4 +9,4 @@ La única prueba que no puede estar contaminada son los datos que todavía no ex
   2. m30 sin BE (la variante registrada): media ≥ 0.
   Si no se cumplen las dos, se descarta para siempre. Ni las reglas ni la fecha se cambian después de ver resultados.
 - Referencia: con 120 sesiones y ~11 bp de desviación diaria, una ventaja real de +3 bp/día daría t ≈ 3; una de +1 bp, t ≈ 1.
-- Pendiente de decisión de Matheus: si la descarga de los sábados se automatiza o se lanza a mano con `orden_dax.txt`.
+- Descarga automática cada sábado (`exportar_dax.yml`, autorizada por Matheus el 12-dic-2026). No opera.

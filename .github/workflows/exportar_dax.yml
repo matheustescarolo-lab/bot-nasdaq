@@ -1,8 +1,10 @@
 name: Exportar DAX de Tickmill (ronda 10, no opera)
 
-# Segunda fuente del DAX para la ronda 10: baja la historia de 5 min de DE40 de Tickmill (no opera). Se lanza con un push
-# a investigacion/ronda10/orden_dax.txt (solo con la bolsa cerrada).
+# DAX (ronda 10): baja la historia de 5 min de DE40 de Tickmill y anota la prueba hacia adelante EN PAPEL (no opera).
+# Cada sábado con la bolsa cerrada (autorizado por Matheus el 12-dic-2026), o con un push a investigacion/ronda10/orden_dax.txt.
 on:
+  schedule:
+    - cron: '47 16 * * 6'          # sábado ~10:47 CDMX, 1.5 h después del export del Nasdaq
   push:
     branches: [main]
     paths: ['investigacion/ronda10/orden_dax.txt']
@@ -73,10 +75,15 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python investigacion/ronda10/exportar_dax.py
 
+      - name: Anotar la prueba hacia adelante (papel, no opera)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python investigacion/ronda10/dax_adelante.py
+
       - name: Guardar en el repositorio
         shell: bash
         run: |
           git config user.name "bot-nasdaq"
           git config user.email "bot-nasdaq@users.noreply.github.com"
-          git add extra/de40_m5_tickmill.csv
+          git add extra/de40_m5_tickmill.csv investigacion/ronda10/adelante.csv
           git diff --cached --quiet || (git commit -m "Historia DE40 5 min de Tickmill (ronda 10)" && git pull -q --rebase && git push)
