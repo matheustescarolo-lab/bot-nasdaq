@@ -1,0 +1,15 @@
+## C1 D4 ejecutable a las 15:55 (muestras nuevas)
+| Muestra | Días | $/día por unidad equivalente a 1 MNQ (t) | Sin fin de semana (t) |
+|---|---|---|---|
+| NQ 2011–18 | 1964 | +4.82 (+2.15) | +3.15 (+1.69) |
+| S&P 2019–26 | 1951 | +5.74 (+2.24) | +5.14 (+2.21) |
+| Dow 2019–26 | 1953 | +0.87 (+0.34) | +0.36 (+0.16) |
+| S&P 2011–18 (HistData) | 1851 | +1.49 (+0.67) | +0.86 (+0.45) |
+Stouffer de las 4: +2.70 → ✅ PASA
+
+## C2 R12 como capa del bot (1 MNQ cada uno)
+| Época | Sharpe bot | Sharpe bot + R12 | 1.ª mitad (bot → +R12) | 2.ª mitad | Corr. |
+|---|---|---|---|---|---|
+| 2019–26 | 1.69 | 1.54 | 1.70 → 1.67 | 1.73 → 1.50 | +0.44 |
+| 2011–18 | 0.55 | 0.64 | 0.32 → 0.37 | 0.71 → 0.83 | +0.31 |
+→ ❌ NO PASA
