@@ -1,0 +1,4 @@
+top3 14 audacity,t5,cti ""
+top3 19.5 audacity,t5,cti ""
+todas 14 audacity,t5,cti,blueberry,e8pro,fn25 ""
+todas 19.5 audacity,t5,cti,blueberry,e8pro,fn25 ""

@@ -37,20 +37,27 @@ def camino(k, no, nr, base, dax=True):
 def rampa(n): return RAMPA if n == 78 else np.concatenate([np.zeros(n - 78), RAMPA])
 
 
-BASE_CFD = dict(dias1=0, net1=0.0, extra=0.0, t2=0.05, dd_d=0.05, trailing=False, dmin=4, buenos=False, ciclo=21, refund=1.0, lev=15, buf=0.0)
+BASE_CFD = dict(dias1=0, net1=0.0, extra=0.0, t2=0.05, dd_d=0.05, trailing=False, dmin=4, buenos=False, ciclo=21, refund=1.0, lev=15, buf=0.0,
+                cap=100_000, maxdd=0.10, dd_d1=None, maxdd1=None, cap_dia=None, una_fase=False, frac_pago=1.0, min_pago=0.0)   # 12-dic: reglas por firma
 CFDS = {'ftmo': dict(BASE_CFD, t1=0.10, precio=590, split=0.8, tope=1e12, max_n=4),
         'fxify': dict(BASE_CFD, t1=0.10, precio=400, split=0.8, tope=1e12, max_n=int(os.environ.get('FX_N', 4)),
                       dd_d=0.04, trailing=True, dmin=5, lev=10, buf=6000.0),
         't5': dict(BASE_CFD, t1=0.08, precio=545, split=0.8, tope=4000, max_n=1, dmin=3, buenos=True, ciclo=10, refund=0.7),
         'cti': dict(BASE_CFD, t1=0.10, precio=549, split=0.8, tope=1e12, max_n=2, dmin=3, buenos=True, refund=0.0, extra=2.0, lev=10,
                     dias1=7, net1=2000.0),
-        'fintokei': dict(BASE_CFD, t1=0.08, t2=0.06, precio=679, split=0.8, tope=1e12, max_n=4, dmin=3, ciclo=10, refund=0.0)}
+        'fintokei': dict(BASE_CFD, t1=0.08, t2=0.06, precio=679, split=0.8, tope=1e12, max_n=4, dmin=3, ciclo=10, refund=0.0),
+        # 12-dic-2026 (claude/propfirms-bots-dic2026.md): reglas públicas verificadas; lo no publicado, supuesto prudente
+        'audacity': dict(BASE_CFD, t1=0.10, t2=0.05, dd_d1=0.075, maxdd1=0.15, precio=549, split=0.75, tope=1e12, max_n=1, ciclo=10, refund=1.0),
+        'blueberry': dict(BASE_CFD, t1=0.08, t2=0.06, dd_d=0.04, precio=893, split=0.8, tope=1e12, max_n=1, dmin=3, ciclo=10, refund=0.0, lev=10),
+        'e8pro': dict(BASE_CFD, t1=0.08, una_fase=True, dd_d=0.025, maxdd=0.08, cap_dia=0.02, precio=488, split=0.8, tope=1e12, max_n=1, dmin=1,
+                      ciclo=1, frac_pago=0.5, min_pago=0.01, refund=0.0),
+        'fn25': dict(BASE_CFD, cap=25_000, t1=0.08, t2=0.05, precio=260, split=0.8, tope=1e12, max_n=1, dmin=5, ciclo=10, refund=200/260)}
 FTMO_VIVAS = []                                                                  # para el tope de $2M entre cuentas FTMO
 
 class CFD:
     def __init__(s, bal0=0.0, f='ftmo'):
         s.f = f; P = CFDS[f]; s.__dict__.update({k: v for k, v in P.items() if k not in ('precio', 'max_n')})
-        s.precio_reto = P['precio']; s.C00 = 100_000; s.m = 1.0
+        s.precio_reto = P['precio']; s.C00 = P['cap']; s.m = 1.0
         s.etapa, s.bal, s.n, s.pausa, s.k, s.reemb = 1, bal0, 0, 0, 0, False; s.best = max(bal0, 0.0); s.lock = False; s.d1 = 0
         s.ven = 0; s.gan = 0.0; s.ncob = 0; s.split0 = s.split
     @property
@@ -60,7 +67,8 @@ class CFD:
         s.m = 1.0; s.split = s.split0; s.ven = 0; s.gan = 0.0; s.ncob = 0
     def piso(s):
         if s.lock: return 0.0
-        return min(s.best - 0.10*s.C0, 0.0) if s.trailing else -0.10*s.C0
+        md = s.maxdd1 if (s.etapa == 1 and s.maxdd1) else s.maxdd
+        return min(s.best - md*s.C0, 0.0) if s.trailing else -md*s.C0
 
     def dia(s, k):
         if s.pausa: s.pausa -= 1; return 0.0, False
@@ -70,10 +78,15 @@ class CFD:
             mf = (s.t1 if s.etapa == 1 else s.t2)*C0; listo = (s.bal >= mf) and not s.buenos
             if s.bal >= mf and s.buenos: meta = 0.0055*C0
             else: meta = None if listo else max(mf - s.bal, 100)
-        if listo: no, nr = (1 if MO[k] > 0 else 0), (1 if MR[k] > 0 else 0); base = (no+nr)/2
-        else:
+        kx = s.C00/100_000
+        if s.cap_dia: meta = s.cap_dia*C0 if meta is None else min(meta, s.cap_dia*C0)
+        if listo: no, nr = (kx if MO[k] > 0 else 0), (kx if MR[k] > 0 else 0); base = (no+nr)/2
+        elif kx == 1:
             b6 = (TAMF if s.etapa == 3 else 6)*mm; no = int(np.round(b6*MO[k])); nr = int(min(np.round(b6*MR[k]), max(mxm-no, 0))); base = b6
-        room = min(s.dd_d*C0, s.bal - s.piso()); m = no + nr + (DAXN*base/6/40_000 if (DAXN and np.any(DC[k] != 0)) else 0)   # AUDIT_002 A2
+        else:                                                            # cuentas chicas: lotes CFD fraccionarios
+            b6 = (TAMF if s.etapa == 3 else 6)*mm*kx; no = b6*MO[k]; nr = min(b6*MR[k], max(mxm-no, 0)); base = b6
+        ddd = s.dd_d1 if (s.etapa == 1 and s.dd_d1) else s.dd_d
+        room = min(ddd*C0, s.bal - s.piso()); m = no + nr + (DAXN*base/6/40_000 if (DAXN and np.any(DC[k] != 0)) else 0)   # AUDIT_002 A2
         c, w = camino(k, no, nr, base); r, quema, opero = 0.0, False, False
         if c is not None and s.extra: c = c - s.extra*base*rampa(len(c)); w = w - s.extra*base*rampa(len(c))
         fr = room - max(0.004*C0, 60*m)                                  # AUDIT_001 A5: colchón 0.4% del capital actual
@@ -88,17 +101,18 @@ class CFD:
         agot = 0.02 if s.etapa < 3 else 0.008
         if quema or s.bal + r - s.piso() < agot*C0: return 0.0, True
         s.bal += r; s.n += (r >= 0.005*C0) if s.buenos else opero; s.best = max(s.best, s.bal)
-        if s.trailing and s.best >= 0.10*C0: s.lock = True
+        if s.trailing and s.best >= s.maxdd*C0: s.lock = True
         if s.etapa < 3:
             if s.bal >= mf and s.n >= s.dmin:
+                if s.una_fase: s.etapa = 2
                 s.etapa += 1; s.bal = 0.0; s.best = 0.0; s.lock = False; s.n = 0; s.pausa = 2 if s.etapa == 2 else 5; s.k = 0
                 if s.etapa == 3: s.ven = 0; s.gan = 0.0; s.ncob = 0
             return 0.0, False
         s.k += 1; s.d1 += r >= 0.005*C0; s.ven += 1; s.gan += r
         primero_ok = s.reemb or (s.d1 >= s.dias1 and s.bal >= s.net1)
         pago = 0.0
-        if primero_ok and (s.k >= s.ciclo or (not s.reemb and s.dias1)) and s.bal - s.buf > 0:
-            q = min(s.bal - s.buf, s.tope/s.split); pago = s.split*q + (0 if s.reemb else s.refund*s.precio_reto); s.reemb = True; s.bal -= q; s.k = 0
+        if primero_ok and (s.k >= s.ciclo or (not s.reemb and s.dias1)) and s.bal - s.buf > max(0.0, s.min_pago*C0):
+            q = min(s.frac_pago*(s.bal - s.buf), s.tope/s.split); pago = s.split*q + (0 if s.reemb else s.refund*s.precio_reto); s.reemb = True; s.bal -= q; s.k = 0
             s.ncob += 1
             if s.trailing: s.lock = True
         if ESCALA and s.f == 'ftmo' and s.ven >= 84 and s.gan >= 0.10*C0 and s.ncob >= 2 and s.bal >= 0:
@@ -150,8 +164,10 @@ class Fut:
 
 _A = dict(be=int(os.environ.get('LE', 3)), bf=int(os.environ.get('LF', 1)))
 FIRMAS = {
-    'lucid': dict(_A, precio=97, meta=3000, mll=2000, cons=0.5, dmin=2, split=0.9, tope=2000, regla='flex', max_n=5, dll=1200, bench=150, min_ret=500),
+    'lucid': dict(_A, precio=float(os.environ.get('LUCID_P', 126)), meta=3000, mll=2000, cons=0.5, dmin=2, split=0.9, tope=2000, regla='flex', max_n=5,
+                  dll=float(os.environ.get('LUCID_DLL', 0)), bench=150, min_ret=500),   # LucidFlex 50K (12-dic-2026: $126 lista, MLL $2,000 EOD, 50% de la ganancia hasta $2,000 por cobro)
     'fnf':   dict(_A, precio=85, meta=2500, mll=1500, cons=0.4, dmin=3, split=0.95, tope=1500, regla='flex', max_n=5, dll=0, bench=200, min_ret=250),
+    'lucid100': dict(_A, precio=215, meta=6000, mll=3000, cons=0.5, dmin=2, split=0.9, tope=2500, regla='flex', max_n=5, dll=0, bench=200, min_ret=500),
     'ftmof': dict(_A, precio=float(os.environ.get('FF_P', 400)), meta=6000, mll=4500, cons=0.5, dmin=1, split=0.9, tope=float(os.environ.get('FF_TOPE', 4000)), regla='flex', max_n=3, dll=1500, bench=200, min_ret=250, max_pagos=999, frac=float(os.environ.get('FF_FRAC', 0.5))),
     'mffu':  dict(_A, precio=159, meta=3000, mll=2000, cons=0.3, dmin=4, split=0.9, tope=1e9, regla='buffer', max_n=3, dll=0, bench=150, min_ret=500),
 }
@@ -168,7 +184,7 @@ def ruta(idx, bal0=BAL0):
     an = np.zeros((Y, 6))                                                       # cobros, gastos, P&L propio, capital FTMO, cuentas, cobros FTMO
     def costo(x): return CFDS[x]['precio'] if x in CFDS else FIRMAS[x]['precio']
     def lleno(x): return (sum(a.f == x for a in cfd) if x in CFDS else sum(a.f == x for a in fut)) >= (CFDS[x] if x in CFDS else FIRMAS[x])['max_n']
-    prio = {'ftmo': 0, 't5': 1, 'cti': 2, 'fintokei': 3, 'fxify': 4}
+    prio = {'ftmo': 0, 't5': 1, 'cti': 2, 'audacity': 1, 'blueberry': 3, 'e8pro': 3, 'fn25': 3, 'fintokei': 4, 'fxify': 4}
     for t, k in enumerate(idx):
         y = t // 252; pago = gasto = 0.0
         for a in list(cfd):
@@ -239,6 +255,11 @@ if __name__ == '__main__':
         v = NE[:, y]
         print(f"{2027+y}: mediana ${np.median(v):>9,.0f} · p10 ${np.percentile(v,10):>8,.0f} · p90 ${np.percentile(v,90):>9,.0f} · ≥$200k {np.mean(v>=200_000):4.0%} · ≥$100k {np.mean(v>=100_000):4.0%} | "
               f"cobros FTMO ${np.median(AN[:,y,5]):,.0f} · propio ${np.median(AN[:,y,2]):,.0f} · capital FTMO fondeado al cierre: mediana ${np.median(AN[:,y,3]):,.0f} p90 ${np.percentile(AN[:,y,3],90):,.0f}")
+    if os.environ.get('TABLA'):
+        G = AN[:, :, 1]; acum = NE.cumsum(1)
+        for y in range(H//252):
+            print(f"TABLA|{2027+y}|{np.median(G[:,y]):.0f}|{np.median(NE[:,y]):.0f}|{np.mean(NE[:,y]>0):.3f}|{np.mean(NE[:,y]>=50_000):.3f}|{np.median(acum[:,y]):.0f}|{np.mean(acum[:,y]>0):.3f}|{np.percentile(NE[:,y],25):.0f}|{np.percentile(NE[:,y],75):.0f}")
+        print(f"BOLSILLO|{-np.median(CM):.0f}|{-np.percentile(CM,90):.0f}|{-CM.min():.0f}")
     v1 = NE[:, 0]
     print(f"AÑO 1: media ${v1.mean():,.0f} · ≥$50k {np.mean(v1>=50_000):.0%} · ≥$25k {np.mean(v1>=25_000):.0%} · <0 {np.mean(v1<0):.0%} · p25 ${np.percentile(v1,25):,.0f} · p75 ${np.percentile(v1,75):,.0f}")
     if H//252 > 1: v2 = NE[:, :2].sum(1); print(f"AÑOS 1+2: mediana ${np.median(v2):,.0f} · ≥$100k {np.mean(v2>=100_000):.0%}")

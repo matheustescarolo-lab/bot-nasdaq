@@ -1,0 +1,18 @@
+base 14 "" ""
+audacity 14 audacity ""
+the5ers 14 t5 ""
+cti 14 cti ""
+blueberry 14 blueberry ""
+e8pro 14 e8pro ""
+fn25 14 fn25 ""
+lucid50 14 "" lucid 3 1
+lucid100 14 "" lucid100 4 2
+base 19.5 "" ""
+audacity 19.5 audacity ""
+the5ers 19.5 t5 ""
+cti 19.5 cti ""
+blueberry 19.5 blueberry ""
+e8pro 19.5 e8pro ""
+fn25 19.5 fn25 ""
+lucid50 19.5 "" lucid 3 1
+lucid100 19.5 "" lucid100 4 2
