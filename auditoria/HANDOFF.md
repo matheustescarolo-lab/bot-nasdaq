@@ -1,25 +1,29 @@
-# HANDOFF para Neon — Investigación 12-dic: escalado proporcional en FTMO y estrategia DAX ORB 15 min
+# HANDOFF para Neon — Ronda 2: correcciones a AUDIT_001 (escalado + DAX ORB)
 
-Rama `neon-escala-dax`, armada desde el commit anterior a esta investigación para que el diff muestre TODO lo nuevo (en `main` ya están los mismos archivos, más las salidas de las corridas). **No toca el bot**: `bot_nasdaq.py`, `estrategias.py` y los flujos del bot no cambian. El módulo `dax/` no está conectado a nada.
+Rama `neon-escala-dax`. Sigue sin tocar el bot (`bot_nasdaq.py`, `estrategias.py`, flujos del bot): es investigación + módulo `dax/` no conectado.
 
-## Qué se pide auditar
-### 1. Scaling Plan de FTMO con tamaño proporcional (6 MNQ por cada $100k) — `investigacion/escala/`
-- `portafolio9.py` = `portafolio8.py` aprobado + Scaling Plan oficial (≥84 días hábiles, ≥10% del capital actual, ≥2 cobros, balance ≥0 → +25% del capital inicial y 90%; tope $2M) + `TAMF` (MNQ en fondeada) + `INI` (cuentas al inicio) + `DAXN` (DAX en las mismas cuentas).
-- `verificar_fondeada.py`: secuencial derivado de `ftmo_plan_intradia.py` (AUDIT_017), con margen y límites escalados con el capital. Criterios pre-registrados en su encabezado.
-- Resultado: 6 MNQ + escalado gana en realista (+$15.0k a 3 años, IC90 [+11.4k, +20.4k]), mitad (+$8.5k) y costos ×2 (+$3.1k). Bajar a 3 MNQ en la fondeada NO se certifica (pierde con mitad y costos ×2).
-### 2. DAX ORB 15 min — `investigacion/ronda10/` y `dax/`
-- `PREREGISTRO.md` (con enmiendas registradas y fechadas), `multimercado.py` (port en % de las reglas del bot, corr. 0.89 con el bot real en el Nasdaq), 15 mercados + 34 acciones: solo pasa el DAX ORB.
-- `dax_robustez.py`: malla 36/36 positiva en 2011–18 y 2019–26; 14/16 años positivos; aguanta costos ×2 y sin sacudida.
-- `dax_tickmill.py`: segunda fuente (Tickmill DE40, 347 días en común): corr. 0.83, medias +2.55 vs +2.91 bp/día; spread real 0.5–0.6 pts.
-- `ftmo_dax.py`: DAX + Nasdaq en la misma cuenta (secuencial). Con $200–300k de nocional: 2011–18 pasa de −$5.4k a +$12.7k/+$25.7k; 2019–26 realista +$30.7k/+$41.3k. Contras: más quemas en la fondeada y arranques de 2023+ apenas negativos.
-- `dax/dax.py` + `dax/test_dax.py` (6 pruebas) + `dax/paridad.py` (100% igual al backtest en 3,921 días) + `dax/DISENO.md` (integración propuesta).
+## Correcciones
+| ID | Qué cambió |
+|----|------------|
+| A1 | `dax/dax.py::ordenes()`: el máximo para el BE se mide solo desde la vela de entrada (`det['vela']`) con la sesión completa, igual que `simular()`. Se quitó el código muerto. Prueba nueva `test_ordenes_be_no_cuenta_mechas_antes_de_entrar` (mecha de +0.4% antes de la ruptura → sin BE; +0.25% después de entrar → BE). 7 pruebas OK; `paridad.py` sigue 100% igual al backtest. |
+| A2 | Nuevo `investigacion/ronda10/ftmo_dax2.py`: una sola línea de tiempo de 5 min en hora NY (2:00–16:00, 168 velas). El flotante del DAX (`orb_trayecto`, por vela) y el del Nasdaq se suman vela a vela: `c(t) = DAX_c + NQ_c` y `w(t) = DAX_w + NQ_w` (los dos peores de la misma vela, conservador). Quema, freno y meta se evalúan sobre esa suma: ya no se le da al Nasdaq el resultado del DAX por adelantado. `portafolio9.py::camino()` usa las mismas matrices (`/tmp/daxc_*.npz`). |
+| A3 | El diseño pasó a `investigacion/DISENO_DAX.md` (entra en el diff) y se rehízo según tu pregunta 4: **un solo proceso** de 2:55 a 16:05 NY en `azure-mx` para los dos mercados (un escritor de estado y bitácora; freno sobre el equity de la cuenta completa). |
+| A4 | Aceptado: BE 0.25% no estaba en la malla registrada; fue un cambio al portar las reglas del bot que no quedó escrito. `dax_malla_original.py` corre la malla ORIGINAL: elige m30 sin BE → 2019–26 +1.12 bp/día, t 0.7 → **no pasa el criterio 1**. Las 9 variantes originales son positivas en las dos eras. Se reporta todo con las dos variantes (m15 BE 0.25 y m30 sin BE). |
+| A5 | Colchón del freno = max(0.004 × capital actual, $60 por unidad) en `ftmo_dax2.py` (`dia_comb`) y `portafolio9.py` (`CFD.dia`). |
 
-## Preguntas
-1. ¿Hay fuga de información o selección escondida en la ronda 10, además de la que ya se reconoce (1 pase entre ~30 pruebas)? ¿Las enmiendas al pre-registro se justifican?
-2. En `ftmo_dax.py` y en `camino()` de `portafolio9.py`, el día combinado se aproxima con el peor punto del DAX y luego el camino del Nasdaq desplazado. ¿Es conservador o puede inflar el resultado? ¿Falta alguna regla de FTMO?
-3. ¿El escalado de margen y límites en `dia2()` es correcto?
-4. ¿Ves un riesgo operativo en el diseño de integración (`dax/DISENO.md`): dos corridas que se enciman (DAX 2:55–11:35 NY y Nasdaq 9:45–16:00) compartiendo el freno?
-5. Veredicto por separado: (a) escalado proporcional; (b) DAX como estrategia candidata para pasar a demo.
+## Resultados corregidos (en `investigacion/ronda10/RESULTADO.md`)
+- 2011–18 (el Nasdaq solo, −$5.4k, pierde 96%): con DAX, +$17k a +$43k a 3 años en todas las variantes, IC90 > 0.
+- 2019–26: m15 $300k +$36.7k [+16.6k, +61.4k] realista; m15 $200k +$19.1k [−4.4k, +46.9k]; m30 sin BE $200k +$11.2k [−4.5k, +29.2k]. Arranques de 2023+ ≈ 0 o negativos.
+- Segunda fuente (Tickmill DE40, 347 días): corr. 0.83; 2026 está flojo (+0.43 bp/día) y los últimos 20 días −8.98.
+
+## Respuesta a tu pregunta 1 (¿qué descarta el falso positivo?)
+Nada lo descarta del todo. A favor: 36/36 variantes positivas en las dos eras (16 años), 14/16 años positivos, segunda fuente de acuerdo y una explicación económica (la subasta de apertura de Xetra a las 9:00, con flujo direccional europeo). En contra: con la malla registrada no pasa el t ≥ 2, y lo más reciente está flojo. Por eso proponemos DEMO (no dinero real) con una regla de corte escrita de antemano.
+
+## Qué pedimos
+1. ¿Quedan resueltos A1–A5?
+2. ¿El modelo vela a vela de `dia_comb()` tiene algún sesgo que no veamos (p. ej. el freno sobre `w` de dos mercados en la misma vela)?
+3. Veredicto sobre pasar el DAX a **demo** (no a cuenta real), con esta regla de corte: tras 40 sesiones de demo, sigue si el resultado está dentro de la banda del backtest (correlación con `dax.simular()` ≥ 0.8 y deslizamiento medio ≤ 1 punto); si no, se descarta.
+4. ¿Ves preferible usar en real la variante de la malla original (m30 sin BE), que da menos pero sin el cambio no registrado?
 
 ## Ya tomado (no reabrir)
-AUDIT_005–021; plan 6/6/6; cuenta Estándar; capas en sombra apagadas; 40 ideas descartadas (rondas 1–9).
+AUDIT_005–021; escalado proporcional (AUDIT_001 (a): APROBADO); plan 6/6/6; cuenta Estándar.
