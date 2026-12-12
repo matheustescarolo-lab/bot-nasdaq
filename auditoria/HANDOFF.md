@@ -1,28 +1,25 @@
-# HANDOFF para Neon — AUDIT_020 ronda 1: correcciones a A1–A4 (modo rescate y ventana de noticia)
+# HANDOFF para Neon — Investigación 12-dic: escalado proporcional en FTMO y estrategia DAX ORB 15 min
 
-Rama `neon-loop-4` (con `main` unido el 2-dic). Audita la rama contra `main`: son AUDIT_019 ronda 1 + modo rescate + AUDIT_020 ronda 1. Pruebas: 88 OK.
+Rama `neon-escala-dax`, armada desde el commit anterior a esta investigación para que el diff muestre TODO lo nuevo (en `main` ya están los mismos archivos, más las salidas de las corridas). **No toca el bot**: `bot_nasdaq.py`, `estrategias.py` y los flujos del bot no cambian. El módulo `dax/` no está conectado a nada.
 
-Nota 2-dic: las pruebas del vigía que llaman `vigilar_ftmo()` ahora fijan `dia_cerrado()` = False, para no depender de `estado_nasdaq_ftmo.json` real del repo (que hoy ya tiene `resumido`).
+## Qué se pide auditar
+### 1. Scaling Plan de FTMO con tamaño proporcional (6 MNQ por cada $100k) — `investigacion/escala/`
+- `portafolio9.py` = `portafolio8.py` aprobado + Scaling Plan oficial (≥84 días hábiles, ≥10% del capital actual, ≥2 cobros, balance ≥0 → +25% del capital inicial y 90%; tope $2M) + `TAMF` (MNQ en fondeada) + `INI` (cuentas al inicio) + `DAXN` (DAX en las mismas cuentas).
+- `verificar_fondeada.py`: secuencial derivado de `ftmo_plan_intradia.py` (AUDIT_017), con margen y límites escalados con el capital. Criterios pre-registrados en su encabezado.
+- Resultado: 6 MNQ + escalado gana en realista (+$15.0k a 3 años, IC90 [+11.4k, +20.4k]), mitad (+$8.5k) y costos ×2 (+$3.1k). Bajar a 3 MNQ en la fondeada NO se certifica (pierde con mitad y costos ×2).
+### 2. DAX ORB 15 min — `investigacion/ronda10/` y `dax/`
+- `PREREGISTRO.md` (con enmiendas registradas y fechadas), `multimercado.py` (port en % de las reglas del bot, corr. 0.89 con el bot real en el Nasdaq), 15 mercados + 34 acciones: solo pasa el DAX ORB.
+- `dax_robustez.py`: malla 36/36 positiva en 2011–18 y 2019–26; 14/16 años positivos; aguanta costos ×2 y sin sacudida.
+- `dax_tickmill.py`: segunda fuente (Tickmill DE40, 347 días en común): corr. 0.83, medias +2.55 vs +2.91 bp/día; spread real 0.5–0.6 pts.
+- `ftmo_dax.py`: DAX + Nasdaq en la misma cuenta (secuencial). Con $200–300k de nocional: 2011–18 pasa de −$5.4k a +$12.7k/+$25.7k; 2019–26 realista +$30.7k/+$41.3k. Contras: más quemas en la fondeada y arranques de 2023+ apenas negativos.
+- `dax/dax.py` + `dax/test_dax.py` (6 pruebas) + `dax/paridad.py` (100% igual al backtest en 3,921 días) + `dax/DISENO.md` (integración propuesta).
 
-## Correcciones
-| ID | Qué cambió |
-|----|------------|
-| A1 | `en_rescate()` exige `MODO == 'ftmo'`, `RESCATE` y `ETAPA in ('fase1', 'fase2')`, y que el piso activo HOY sea el de pérdida máxima: `dia['piso'] <= base − 10% + $1`. Si la cuenta arrancó el día con el límite diario mandando (p. ej. `eq_inicio` 96,500, `piso` 91,500), no hay rescate ese día aunque caiga intradía: freno y colchón normales. Prueba dentro de `test_modo_rescate_salvar_o_morir`. |
-| A2 | En rescate, `margen_ftmo()` devuelve `None`. Así `tope_stop()`/`asegurar_tope()` usan solo el tope fijo `TOPE_POSICION_USD` ($4,500) y el stop de cada estrategia, sin recortar por margen ni bloquear por `TOPE_MIN_USD`: la cuenta no se queda tiesa entre $90,001 y $90,099 y la ejecución coincide con `ftmo_rescate.py`. Se quitaron `tope_min()` y `RESCATE_MIN_USD` (todo vuelve a `TOPE_MIN_USD`). Ninguna orden sale sin SL en el servidor. |
-| A3 | `VENTANA_NOTICIA` empieza a las 13:57:30. `NOTICIA_HOY` (global, la fija `main`). `cerrar_todo()` revisa la ventana antes de CADA `cerrar()` de cada intento y devuelve `False` sin mandar nada si ya entró (el llamador espera a que pase). `cerrar_viejas()` espera fuera de la ventana. Prueba `test_cerrar_todo_no_manda_ordenes_en_la_ventana_de_noticia`. |
-| A4 | (1) `RESCATE_DIAS` cuenta solo cierres en zona agotada (decisión: una cuenta que se recupera no gasta días); comentario alineado. (2) El aviso 🛑 del freno ya no se oculta por `rescate`. (3) `log('inicio')` dice «MODO RESCATE: sin freno abajo, límite en …» cuando aplica. (4) `bot_ftmo.yml`: `BOT_RESCATE: vars.FTMO_RESCATE || '1'`. |
-
-## Respuesta a las preguntas
-1. Sí, confirmado (A1).
-2. Sí, confirmado (A2), vía `margen_ftmo() = None` en rescate.
-3. Sí: solo días cerrados en zona agotada (A4).
-- Sobre `room0 = $2,000` en `ftmo_rescate.py`: de acuerdo, es la cota superior (una cuenta puede entrar con menos). El 11.5% es un techo, no una promesa.
-- A1 (3) de AUDIT_019: aceptado con la condición de revisar `ftmo.com/en/calendar/` antes de `ETAPA=fondeada`; queda en el plan.
-
-## Qué revisar
-1. ¿Queda algún camino en rescate que deje la cuenta sin poder abrir ni morir?
-2. ¿Alguna orden puede salir dentro de 13:57:30–14:02:15 en día de noticia (incluida `asegurar_tope` modificando SL, que no es ejecución)?
-3. ¿`margen_ftmo() = None` en rescate afecta algo fuera de `tope_stop`/`asegurar_tope` (entradas, sombra 50K, resumen)?
+## Preguntas
+1. ¿Hay fuga de información o selección escondida en la ronda 10, además de la que ya se reconoce (1 pase entre ~30 pruebas)? ¿Las enmiendas al pre-registro se justifican?
+2. En `ftmo_dax.py` y en `camino()` de `portafolio9.py`, el día combinado se aproxima con el peor punto del DAX y luego el camino del Nasdaq desplazado. ¿Es conservador o puede inflar el resultado? ¿Falta alguna regla de FTMO?
+3. ¿El escalado de margen y límites en `dia2()` es correcto?
+4. ¿Ves un riesgo operativo en el diseño de integración (`dax/DISENO.md`): dos corridas que se enciman (DAX 2:55–11:35 NY y Nasdaq 9:45–16:00) compartiendo el freno?
+5. Veredicto por separado: (a) escalado proporcional; (b) DAX como estrategia candidata para pasar a demo.
 
 ## Ya tomado (no reabrir)
-AUDIT_005–019; plan 6/6/6; cuenta Estándar; modo rescate «salvar o morir» con 6 MNQ y plazo de 60 días (decisión de Matheus).
+AUDIT_005–021; plan 6/6/6; cuenta Estándar; capas en sombra apagadas; 40 ideas descartadas (rondas 1–9).

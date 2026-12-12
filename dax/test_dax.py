@@ -1,0 +1,40 @@
+import datetime as dt, pandas as pd, numpy as np, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+import dax
+
+def dia(precios, inicio='2026-03-02 09:00'):
+    idx = pd.date_range(inicio, periods=len(precios), freq='5min')
+    o, h, l, c = zip(*precios)
+    return pd.DataFrame({'o': o, 'h': h, 'l': l, 'c': c}, index=idx)
+
+def plano(n, p=100.0):
+    return [(p, p + 0.05, p - 0.05, p)]*n
+
+def test_rango_y_sin_ruptura():
+    d = dia([(100, 101, 99, 100)]*3 + plano(99))
+    assert dax.niveles(d) == (101, 99)
+    r, det = dax.simular(d, 0.0); assert r == 0.0 and det['estado'] == 'sin ruptura'
+    assert dax.ordenes(d)['accion'] == 'pendientes'
+
+def test_compra_al_cierre():
+    v = [(100, 101, 99, 100)]*3 + [(100.5, 101.5, 100.4, 101.4)] + [(101.4, 101.8, 101.3, 101.7)]*98
+    r, det = dax.simular(dia(v), 0.0)
+    assert det['lado'] == 1 and det['estado'] == 'cierre' and abs(r - (101.7 - 101)/101) < 1e-12
+
+def test_break_even():
+    v = [(100, 101, 99, 100)]*3 + [(100.9, 101.4, 100.9, 101.3)] + [(101.3, 101.4, 100.8, 100.9)] + plano(97)
+    r, det = dax.simular(dia(v), 0.0)
+    assert det['estado'] == 'be' and abs(r) < 1e-12           # tocó +0.25% (101.2525) y regresó a la entrada
+
+def test_stop_y_ambos():
+    v = [(100, 101, 99, 100)]*3 + [(100.9, 101.2, 100.9, 101.1)] + [(101.1, 101.1, 98.8, 99.0)] + plano(97)
+    r, det = dax.simular(dia(v), 0.0); assert det['estado'] == 'stop' and abs(r - (99 - 101)/101) < 1e-12
+    v2 = [(100, 101, 99, 100)]*3 + [(100.8, 101.5, 98.5, 100.0)] + plano(98)
+    r2, det2 = dax.simular(dia(v2), 0.0); assert det2['estado'] == 'ambos' and r2 < 0
+
+def test_sacudida():
+    v = [(100, 101, 99, 100)]*3 + [(100.9, 101.3, 100.9, 101.2)] + [(101.2, 101.2, 100.5, 100.55)] + plano(97)
+    r, det = dax.simular(dia(v), 0.0); assert det['estado'] == 'sacudida'
+
+def test_lotes():
+    assert dax.lotes(200_000, 24_000, 1.08) == round(np.floor(200_000/(24_000*1.08)/0.01)*0.01, 2)
