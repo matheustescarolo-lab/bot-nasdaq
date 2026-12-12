@@ -66,11 +66,12 @@ def ordenes(dia):
     r, det = simular(dia, 0.0)
     if det['estado'] == 'sin ruptura': return {'accion': 'pendientes', 'compra': hi, 'stop_compra': lo, 'venta': lo, 'stop_venta': hi}
     if det['estado'] == 'cierre' and d.index[-1].time() < dt.time(17, 25):
-        lado, e = det['lado'], det['entrada']; c = d.c.values; h, l = d.h.values, d.l.values
-        k = int(np.argmax(d.index.values >= s.index.values[det['vela']])) if False else None
-        maxp = max(0.0, max((lado*((hh if lado == 1 else ll) - e)/e) for hh, ll in zip(h, l)))
+        lado, e = det['lado'], det['entrada']; i = det['vela']                  # AUDIT_001 A1: el BE se mide SOLO desde la vela de entrada
+        h, l, c = s.h.values, s.l.values, s.c.values
+        maxp = max(0.0, lado*(c[i] - e)/e)
+        for j in range(i + 1, len(s)): maxp = max(maxp, lado*((h[j] if lado == 1 else l[j]) - e)/e)
         stop = (max(lo, e) if maxp >= BE else lo) if lado == 1 else (min(hi, e) if maxp >= BE else hi)
-        return {'accion': 'posicion', 'lado': lado, 'entrada': e, 'stop': stop, 'be': maxp >= BE}
+        return {'accion': 'posicion', 'lado': lado, 'entrada': e, 'stop': stop, 'be': bool(maxp >= BE)}
     return {'accion': 'fuera', 'estado': det['estado']}
 
 

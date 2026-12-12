@@ -38,3 +38,11 @@ def test_sacudida():
 
 def test_lotes():
     assert dax.lotes(200_000, 24_000, 1.08) == round(np.floor(200_000/(24_000*1.08)/0.01)*0.01, 2)
+
+def test_ordenes_be_no_cuenta_mechas_antes_de_entrar():
+    # AUDIT_001 A1: una mecha de +0.4% ANTES de la ruptura no debe activar el BE de la posición
+    v = [(100, 101, 99, 100)]*3 + [(100, 100.9, 99.2, 100.5)] + [(100.5, 101.05, 100.4, 101.02)] + [(101.02, 101.1, 101.0, 101.05)]*3
+    o = dax.ordenes(dia(v))
+    assert o['accion'] == 'posicion' and o['lado'] == 1 and o['be'] is False and o['stop'] == 99
+    v2 = v + [(101.05, 101.4, 101.0, 101.3)]                        # ahora sí sube +0.25% desde la entrada (101)
+    o2 = dax.ordenes(dia(v2)); assert o2['be'] is True and o2['stop'] == 101
