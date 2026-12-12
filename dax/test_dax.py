@@ -46,3 +46,9 @@ def test_ordenes_be_no_cuenta_mechas_antes_de_entrar():
     assert o['accion'] == 'posicion' and o['lado'] == 1 and o['be'] is False and o['stop'] == 99
     v2 = v + [(101.05, 101.4, 101.0, 101.3)]                        # ahora sí sube +0.25% desde la entrada (101)
     o2 = dax.ordenes(dia(v2)); assert o2['be'] is True and o2['stop'] == 101
+
+def test_ordenes_be_se_mantiene_si_el_precio_regresa():
+    # AUDIT_002 A1: la vela i+2 alcanza +0.25% y la i+4 regresa por debajo: el stop debe quedarse en la entrada
+    v = [(100, 101, 99, 100)]*3 + [(100.9, 101.1, 100.9, 101.05)] + [(101.05, 101.1, 101.0, 101.08)] \
+        + [(101.08, 101.4, 101.05, 101.3)] + [(101.3, 101.32, 101.1, 101.15)] + [(101.15, 101.2, 101.02, 101.05)]
+    o = dax.ordenes(dia(v)); assert o['accion'] == 'posicion' and o['be'] is True and o['stop'] == 101

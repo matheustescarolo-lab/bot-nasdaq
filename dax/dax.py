@@ -51,7 +51,7 @@ def simular(dia, costo=0.00008):
                 maxp = max(maxp, lado*((h[j] if lado == 1 else l[j]) - e)/e)
                 if lado*(c[j]/c[j-1] - 1) < -SACUDIDA:
                     return lado*(c[j] - e)/e - costo, {'estado': 'sacudida', 'lado': lado, 'entrada': e, 'vela': j}
-            return lado*(c[F] - e)/e - costo, {'estado': 'cierre', 'lado': lado, 'entrada': e, 'vela': F}
+            return lado*(c[F] - e)/e - costo, {'estado': 'cierre', 'lado': lado, 'entrada': e, 'vela': F, 'vela_entrada': i}
     return 0.0, {'estado': 'sin ruptura'}
 
 
@@ -66,7 +66,7 @@ def ordenes(dia):
     r, det = simular(dia, 0.0)
     if det['estado'] == 'sin ruptura': return {'accion': 'pendientes', 'compra': hi, 'stop_compra': lo, 'venta': lo, 'stop_venta': hi}
     if det['estado'] == 'cierre' and d.index[-1].time() < dt.time(17, 25):
-        lado, e = det['lado'], det['entrada']; i = det['vela']                  # AUDIT_001 A1: el BE se mide SOLO desde la vela de entrada
+        lado, e = det['lado'], det['entrada']; i = det['vela_entrada']          # AUDIT_002 A1: desde la vela de ENTRADA (no la última)
         h, l, c = s.h.values, s.l.values, s.c.values
         maxp = max(0.0, lado*(c[i] - e)/e)
         for j in range(i + 1, len(s)): maxp = max(maxp, lado*((h[j] if lado == 1 else l[j]) - e)/e)
