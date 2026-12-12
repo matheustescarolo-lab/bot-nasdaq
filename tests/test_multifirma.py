@@ -153,3 +153,10 @@ class TestAudit003(unittest.TestCase):
                 self.assertEqual(m.called, revisa, cuenta)
         finally:
             b.CUENTA = orig
+
+
+class TestRevisionClaude(unittest.TestCase):
+    def test_mnq_extra_no_hereda_escalado_de_la_original(self):
+        env = {'FTMO_CUENTAS': 'ftmo,ftmo2,fn1', 'BOT_MNQ': '12', 'FTMO_LOGIN': '1', 'FTMO2_LOGIN': '2', 'FN1_LOGIN': '3'}
+        r = dict(mc.cuentas(env))
+        self.assertEqual(r['ftmo']['BOT_MNQ'], '12'); self.assertEqual(r['ftmo2']['BOT_MNQ'], '6'); self.assertEqual(r['fn1']['BOT_MNQ'], '1.5')

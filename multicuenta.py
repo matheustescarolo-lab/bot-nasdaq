@@ -38,7 +38,8 @@ def cuentas(env=os.environ):
         # La cuenta original hereda la configuración del flujo (BOT_*). Una cuenta extra sin variable propia arranca en
         # fase1 con 100K: nunca hereda la etapa de la original (podría estar en fase2 o fondeada).
         ini_def = '25000' if firmas.firma_de(cid) == 'fn' else '100000'      # FundedNext: EA y VPS solo hasta 25K
-        mnq_def = f"{float(env.get('BOT_MNQ', '6')) * float(env.get(f'{p}_INICIAL') or ini_def) / 100000:g}"   # 6 MNQ por cada 100K
+        # 6 MNQ por cada 100K de ESTA cuenta (base fija, no el MNQ de la original: si la original escala, las demás no se mueven)
+        mnq_def = f"{float(env.get('BOT_MNQ_BASE', '6')) * float(env.get(f'{p}_INICIAL') or ini_def) / 100000:g}"
         defecto = {'BOT_FTMO_ETAPA': 'fase1', 'BOT_FTMO_INICIAL': ini_def, 'BOT_MNQ': mnq_def, 'BOT_FTMO_TIPO': 'estandar'}
         for clave, var in (('BOT_FTMO_ETAPA', 'ETAPA'), ('BOT_MNQ', 'MNQ'), ('BOT_FTMO_INICIAL', 'INICIAL'), ('BOT_FTMO_TIPO', 'TIPO')):
             v = env.get(f'{p}_{var}') or (env.get(clave) if cid == 'ftmo' else defecto[clave])
@@ -90,8 +91,9 @@ def carpeta_base(firma):
     while time.time() - t0 < 600 and not nuevo:
         time.sleep(10)
         nuevo = next((d for d in terminales_instaladas() if d not in antes), None)
-    nuevo = nuevo or next((d for d in terminales_instaladas() if 'MetaTrader 5' in d), None)
-    if not nuevo:
+    if not nuevo and url == firmas.MT5_GENERICO:                  # el genérico reinstalado sobre sí mismo no crea carpeta nueva
+        nuevo = next((d for d in terminales_instaladas() if os.path.basename(d) == 'MetaTrader 5'), None)
+    if not nuevo:                                                   # revisión Claude: nunca copiar la terminal de OTRA firma
         raise RuntimeError(f'{firma}: no se instaló MetaTrader 5')
     time.sleep(30)
     subprocess.run(['powershell', '-NoProfile', '-Command',                # cierra SOLO la terminal recién instalada (no las de otras cuentas)

@@ -85,3 +85,18 @@ Pruebas: 106 pasan.
   - Nota para la simulación: CTI se simuló con un costo extra de $2 por operación por la entrada a mercado (`extra=2.0`), pero no con las rupturas que se saltan por estar lejos.
   - Con el ciclo de 10 s pasa poco, y se medirá en la demo de CTI antes de comprar.
 - Las dos tienen pruebas nuevas en `test_ruptura_tick`.
+
+---
+## Ronda 5: AUDITORÍA DE CLAUDE (revisión completa de la rama) → Neon audita esta auditoría
+Matheus pidió tres auditorías: Neon → Claude → Neon. Claude releyó todo el diff `main..multifirma` buscando errores. Resultado:
+
+| ID | Severidad | Archivo | Hallazgo de Claude | Qué se hizo |
+|---|---|---|---|---|
+| C1 | MEDIO | multicuenta.py `cuentas()` | El MNQ por defecto de las cuentas extra salía de `BOT_MNQ` de la cuenta original. Si la original escala (Scaling Plan: 12 MNQ en 200K), una FTMO extra de 100K arrancaría con 12 y FundedNext 25K con 3: el doble del riesgo simulado. | Base fija `BOT_MNQ_BASE` = 6 por cada 100K de ESA cuenta. Prueba: `test_mnq_extra_no_hereda_escalado_de_la_original`. |
+| C2 | MEDIO | multicuenta.py `carpeta_base()` | Si el instalador propio de una firma fallaba sin crear carpeta, el respaldo tomaba cualquier carpeta que dijera «MetaTrader 5». Podía copiar la terminal de otra firma. | El respaldo solo vale para el instalador genérico (carpeta exactamente `MetaTrader 5`). Si no, error y la cuenta no arranca. |
+| C3 | INFO | bot_nasdaq.py rama `esperando` / `activo` | The5ers: si el precio rompe dentro de la ventana, la entrada espera a que termine y respeta `TOLERANCIA_ORB`. CTI: la entrada por tick y la rama `activo` usan la misma tolerancia. `opero_hoy()` revisa el historial de MT5 y la bitácora, así que no hay doble entrada. | Sin cambio. |
+| C4 | INFO | contexto.py `calendario()` | Las ventanas de The5ers se arman con noticias USD «High» de Forex Factory. Los eventos «todo el día» (00:00) quedan fuera del rango 9:25–16:00. Sin calendario: 10:00 y 14:00. | Sin cambio. |
+| C5 | INFO | simulación | Dos cosas que hace el bot y no la simulación: (a) The5ers tampoco abre entradas del ruido ±2 min de cada noticia; (b) E8 cierra al +2% y un deslizamiento puede pasarlo por poco. Ambos efectos son chicos y conservadores en riesgo. | Escrito aquí; se mide en papel. |
+| C6 | INFO | flujo / vigía | Revisado: lista explícita de secretos por cuenta, `estado_nasdaq_*.json` (la sombra de Tickmill usa `estado_nasdaq.json` y no entra), procesos hijos sin secretos ajenos. Las firmas con límite de cuentas (CTI 2, FundedNext 1) se respetan por configuración, no por código. | Sin cambio. |
+
+**Pedido a Neon:** audita esta auditoría. ¿Los hallazgos C1–C6 son correctos? ¿Las correcciones C1 y C2 son buenas? ¿Hay algo que Claude no vio? 107 pruebas pasan.
