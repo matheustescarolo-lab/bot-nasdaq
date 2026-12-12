@@ -13,7 +13,7 @@ M = {
     'stoxx50': ('etxeur', None, 'Europe/Berlin', '09:00', '17:30', 0.015, 2019),
     'ftse':    ('ukxgbp', None, 'Europe/London', '08:00', '16:30', 0.0125, 2019),
     'nikkei':  ('jpxjpy', None, 'Asia/Tokyo', '09:00', '15:00', 0.025, 2019),
-    'hangseng': ('hkxhkd', None, 'Asia/Hong_Kong', '09:30', '16:00', 0.03, 2019),
+    'hangseng': ('hkxhkd', None, 'Asia/Hong_Kong', '09:30', '12:00', 0.03, 2019),
     'asx200':  ('auxaud', None, 'Australia/Sydney', '10:00', '16:00', 0.02, 2019),
     'wti':     ('wtiusd', None, 'America/New_York', '09:00', '14:30', 0.03, 2019),
     'brent':   ('bcousd', None, 'America/New_York', '09:00', '14:30', 0.03, 2019),
@@ -42,6 +42,8 @@ def verificar_hora(x, zona_bolsa, apertura):
     r = (x.close/x.open - 1).abs(); out = {}
     for nz, z in ZONAS.items():
         loc = r.copy(); loc.index = loc.index.tz_localize(z, ambiguous='NaT', nonexistent='NaT').tz_convert(zona_bolsa); loc = loc[loc.index.notna()]
+        a0 = pd.Timestamp(f'2000-01-01 {apertura}'); hh = loc.index.hour*60 + loc.index.minute; m0 = a0.hour*60 + a0.minute
+        loc = loc[(hh >= m0 - 60) & (hh <= m0 + 60)]                      # pico buscado solo cerca de la apertura (±1 h)
         hm = loc.index.strftime('%H:%M'); mes = loc.index.month
         pico = {}
         for mm, nm in ((1, 'ene'), (7, 'jul')):
@@ -49,11 +51,11 @@ def verificar_hora(x, zona_bolsa, apertura):
             pico[nm] = s.idxmax() if len(s) else '-'
         out[nz] = pico
     def anclas(mes):
-        a = {apertura}
+        a0 = pd.Timestamp(f'2000-01-01 {apertura}'); a = {(a0 + pd.Timedelta(minutes=d)).strftime('%H:%M') for d in (-10, -5, 0, 5)}
         for hny in ('08:30', '09:30', '10:00'):
             a.add(pd.Timestamp(f'2020-{mes:02d}-15 {hny}').tz_localize('America/New_York').tz_convert(zona_bolsa).strftime('%H:%M'))
         return a
-    ok = [nz for nz, p in out.items() if p['ene'] == p['jul'] and p['ene'] in anclas(1) and p['jul'] in anclas(7)]
+    ok = [nz for nz, p in out.items() if p['ene'] in anclas(1) and p['jul'] in anclas(7)]
     return out, ok
 
 

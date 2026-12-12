@@ -24,3 +24,16 @@ La hora de cada archivo se verifica con el pico de volatilidad de la apertura en
 4. Las dos mitades del periodo de prueba > 0.
 Se reporta la correlación diaria con el bot del Nasdaq (no es filtro: iría en cuentas aparte, pero define cuánto diversifica).
 Ojo con las pruebas múltiples: ~16 mercados × 2 estrategias → por azar se esperan ~0.7 falsos t ≥ 2. Un pase aislado se toma como candidato, no como certeza, y después pasa por el simulador de FTMO y por Neon.
+
+## Enmiendas registradas durante la corrida (antes de ver cada mercado afectado)
+- Control del Nasdaq: la primera versión genérica no reproducía al bot. Se portaron sus reglas exactas en % (lado más cercano si rompe los dos, sacudida 0.6%, escalera, stop 1%, VWAP) y se fijaron costos realistas por mercado. El port correlaciona 0.89 con el bot real (ORB y ruido). Solo se había corrido el control.
+- Verificación de hora: el pico se busca ±1 h alrededor de la apertura (antes tomaba picos de otras sesiones, p. ej. el dato de las 8:30 en el oro).
+- Hang Seng: solo la sesión de la mañana (9:30–12:00) por la pausa del almuerzo.
+
+## Chequeos extra para cualquier ✅ (definidos al ver el primer ✅, DAX ORB, antes de correrlos)
+1. Malla completa en prueba (los 9 pares m × b) y vecinos fuera de la malla (m 10/20/25, BE 0.15/0.35).
+2. Resultado por año (2011–2026): ≥ 70% de los años positivos.
+3. Sin la sacudida y sin el break even (que la ventaja no dependa de una regla).
+4. Positivo en las dos eras por separado: 2011–18 y 2019–26.
+5. Con costo de 0.016% (×2).
+Si pasa, se mide en el simulador de FTMO junto al bot del Nasdaq en las mismas cuentas.
