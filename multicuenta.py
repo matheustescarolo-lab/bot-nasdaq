@@ -158,7 +158,7 @@ def main():
     finally:
         borrar_ini(terminales)                                      # AUDIT_001 A2: también si algo falló al arrancar
         for p, ini in terminales:
-            if p.poll() is None:
+            if p is not None and p.poll() is None:              # AUDIT_007 A1
                 p.terminate()
 
 
