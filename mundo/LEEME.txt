@@ -1,0 +1,1 @@
+HistData 1 min -> 5 min, hora tal cual de HistData. Ronda 10 (investigacion/ronda10 en main).
