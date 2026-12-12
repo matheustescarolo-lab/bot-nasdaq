@@ -20,18 +20,21 @@ ESCALA = os.environ.get('ESCALA', '0') == '1'; TAMF = float(os.environ.get('TAMF
 BAL0 = float(os.environ.get('BAL0', -698.08))                                # reto actual al 11-dic-2026 (equity $99,301.92)
 
 
-DAXN = float(os.environ.get('DAXN', 0))
-if DAXN: _dx = np.load(os.environ.get('DAXF', '/tmp/dax_2019.npz')); DXr, DXw = _dx['r'], _dx['w']
+DAXN = float(os.environ.get('DAXN', 0))                               # AUDIT_001 A2: DAX y Nasdaq sumados vela a vela (rejilla de 2:00 NY, 168 velas)
+if DAXN: _dx = np.load(os.environ.get('DAXF', '/tmp/daxc_m15b025_2019.npz')); DC, DW = _dx['c'], _dx['w']
+P0 = 90
 def camino(k, no, nr, base):
     hay = (no > 0 and Co[k, -1] != 0) or (nr > 0 and Cr[k, -1] != 0)
-    dr = dw = 0.0
-    if DAXN and DXr[k] != 0: dr, dw = DAXN*base/6*DXr[k], DAXN*base/6*DXw[k]
-    if not hay and dr == 0: return None, None
-    q = (PEN - EXTRA)*base*RAMPA if hay else 0*RAMPA
-    c = (no*Co[k] + nr*Cr[k] - q) if hay else np.zeros(78); w = (no*Wo[k] + nr*Wr[k] - q) if hay else np.zeros(78)
-    if dr == 0 and dw == 0: return c, w
-    c2 = dr + c; w2 = np.minimum(dw, dr + w); w2[0] = min(w2[0], dw)
-    return c2, w2
+    hay_dx = bool(DAXN) and bool(np.any(DC[k] != 0))
+    if not (hay or hay_dx): return None, None
+    q = (PEN - EXTRA)*base*RAMPA
+    if not DAXN: return no*Co[k] + nr*Cr[k] - q, no*Wo[k] + nr*Wr[k] - q
+    c = DAXN*base/6*DC[k]; w = DAXN*base/6*DW[k]
+    if hay: c[P0:] += no*Co[k] + nr*Cr[k] - q; w[P0:] += no*Wo[k] + nr*Wr[k] - q
+    return c, w
+
+
+def rampa(n): return RAMPA if n == 78 else np.concatenate([np.zeros(n - 78), RAMPA])
 
 
 BASE_CFD = dict(dias1=0, net1=0.0, extra=0.0, t2=0.05, dd_d=0.05, trailing=False, dmin=4, buenos=False, ciclo=21, refund=1.0, lev=15, buf=0.0)
@@ -72,8 +75,8 @@ class CFD:
             b6 = (TAMF if s.etapa == 3 else 6)*mm; no = int(np.round(b6*MO[k])); nr = int(min(np.round(b6*MR[k]), max(mxm-no, 0))); base = b6
         room = min(s.dd_d*C0, s.bal - s.piso()); m = no + nr
         c, w = camino(k, no, nr, base); r, quema, opero = 0.0, False, False
-        if c is not None and s.extra: c = c - s.extra*base*RAMPA; w = w - s.extra*base*RAMPA
-        fr = room - max(400.0, 60*m)
+        if c is not None and s.extra: c = c - s.extra*base*rampa(len(c)); w = w - s.extra*base*rampa(len(c))
+        fr = room - max(0.004*C0, 60*m)                                  # AUDIT_001 A5: colchón 0.4% del capital actual
         if c is not None and fr > 0:
             opero = True; r = c[-1]
             hit = np.nonzero((w <= -fr) | ((c >= meta) if meta is not None else False))[0]

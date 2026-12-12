@@ -64,3 +64,28 @@ Es 1 pase entre ~30 pruebas (por azar se espera ~0.7); lo que lo separa del azar
 - Pico de volatilidad a las 9:00 de Fráncfort (la hora está bien).
 - Spread real de Tickmill: 0.6 puntos de 9:00 a 9:30 y 0.5 después (~0.0021% del precio por lado). El backtest supone 0.008% ida y vuelta, así que es conservador. Falta medir el de FTMO.
 - Ojo, lo más reciente está flojo: 2025 +4.83 bp/día, 2026 +0.43, y los últimos 20 días (después de HistData) −8.98. Es una muestra chica, pero se vigila.
+
+## Correcciones por AUDIT_001 de Neon (12-dic)
+Veredicto de Neon: (a) escalado proporcional **APROBADO**; (b) DAX a demo **RECHAZADO** hasta corregir A1–A3. Lo corregido:
+- **A1** (error real en `dax.ordenes()`: el BE contaba mechas anteriores a la entrada): corregido en `dax-modulo`, con prueba nueva (7 pruebas OK; paridad 100% con el backtest).
+- **A4** (BE 0.25% no estaba en la malla del pre-registro; fue un cambio al portar las reglas del bot que no quedó escrito): **con la malla ORIGINAL (m 15/30/60 × BE 0.5/1/sin) se elige m30 sin BE y da +1.12 bp/día en 2019–26 (t 0.7) → no pasa el criterio 1.** Las 9 variantes de la malla original son positivas en las dos eras (mediana +1.12 en prueba). La evidencia del DAX queda así: ventaja chica pero consistente (36/36 variantes positivas en ambas eras, segunda fuente de acuerdo), magnitud incierta: entre +1.1 y +3.4 bp/día. `dax_malla_original.py`.
+- **A2** (el día combinado no sumaba los flotantes simultáneos de 9:30–11:30 NY y daba al Nasdaq el resultado final del DAX por adelantado): `ftmo_dax2.py` arma una sola línea de tiempo de 5 min en hora NY (2:00–16:00) y suma DAX + Nasdaq vela a vela; freno, quema y meta sobre la suma.
+- **A5**: colchón del freno = max(0.4% del capital actual, $60 por unidad) en `ftmo_dax2.py` y `portafolio9.py`.
+
+### Resultado corregido (vela a vela), 1 cuenta, 3 años, diferencia contra sin DAX
+| Era · escenario | m15 BE 0.25, $300k | m15 BE 0.25, $200k | m30 sin BE (malla original), $200k |
+|---|---|---|---|
+| 2019–26 realista | +$36.7k [+16.6k, +61.4k] · 1.ª/2.ª mitad +$73.0k / +$0.4k | +$19.1k [−4.4k, +46.9k] · +$60.6k / −$22.5k | +$11.2k [−4.5k, +29.2k] · +$38.9k / −$16.5k |
+| 2019–26 mitad | +$34.4k [+19.7k, +52.9k] | +$8.2k [−13.0k, +28.6k] | +$3.8k [−8.1k, +16.0k] |
+| 2019–26 costos ×2 | +$40.2k [+21.0k, +61.9k] | +$24.0k [+16.5k, +33.1k] | +$19.5k [+10.2k, +32.0k] |
+| 2011–18 realista | +$42.8k [+38.0k, +46.5k] | +$17.2k [+12.4k, +19.8k] | +$21.5k [+14.8k, +27.1k] |
+| 2011–18 mitad | +$34.2k | +$17.5k | +$22.6k |
+Lectura: el DAX convierte una época tipo 2011–18 (donde el Nasdaq solo pierde) en una época ganadora: es un seguro contra el escenario que más nos preocupa. En 2019–26 suma en promedio, pero los arranques de 2023 en adelante quedan en ~0 o negativos. Quemas de la fondeada en 3 años: 3.0 → 4.1–5.2.
+
+### Plan año 1 corregido (portafolio9 bootstrap, plan E)
+| | ≥$50k en 2027 | Pierde en 2027 | Mediana 2027+28 |
+|---|---|---|---|
+| Sin DAX | 41% | 30% | $118k |
+| + DAX m15, $200k | 58% (49% con mitad de ventaja) | 21% (27%) | $223k |
+| + DAX m15, $300k | 59% | 25% | $251k |
+| + DAX m30 sin BE (malla original), $200k | 48% | 29% | $159k |

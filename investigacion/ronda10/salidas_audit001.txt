@@ -1,0 +1,82 @@
+### ftmo_dax2 2019
+DAX m15b025: 3921 días · +3.09 bp/día
+DAX m30sin: 3921 días · +2.28 bp/día
+ERA 2019 · 594 arranques · freno 0.4% del capital · DAX y Nasdaq sumados vela a vela
+escenario | DAX | nocional | neto 3 años medio · mediana · pierde | dif. vs sin DAX [IC90] · gana % | 1.ª · 2.ª mitad | fondea ≤6 m | quemas fondeada
+realista  | — | $0 | $  83,516 · $  86,872 ·   0% | — | — | — | 3.00
+realista  | m15b025 | $200k | $ 102,589 · $ 112,947 ·   0% |  +19,073 [-4,368, +46,867] ·  61% |  +60,600 ·  -22,454 |  90% | 5.09
+realista  | m15b025 | $300k | $ 120,189 · $ 129,159 ·   0% |  +36,673 [+16,635, +61,380] ·  74% |  +72,989 ·     +357 |  92% | 4.91
+realista  | m30sin | $200k | $  94,733 · $ 103,649 ·   0% |  +11,217 [-4,463, +29,223] ·  61% |  +38,920 ·  -16,486 |  81% | 4.10
+realista  | m30sin | $300k | $  87,779 · $  95,845 ·   0% |   +4,263 [-13,000, +24,335] ·  52% |  +35,038 ·  -26,512 |  91% | 5.15
+mitad     | — | $0 | $  74,710 · $  76,076 ·   0% | — | — | — | 3.20
+mitad     | m15b025 | $200k | $  82,946 · $  98,942 ·   0% |   +8,236 [-13,023, +28,578] ·  54% |  +40,552 ·  -24,080 |  88% | 5.08
+mitad     | m15b025 | $300k | $ 109,079 · $ 118,890 ·   0% |  +34,369 [+19,664, +52,900] ·  81% |  +61,234 ·   +7,505 |  92% | 4.53
+mitad     | m30sin | $200k | $  78,556 · $  87,877 ·   0% |   +3,846 [-8,138, +15,969] ·  49% |  +21,889 ·  -14,197 |  81% | 3.87
+mitad     | m30sin | $300k | $  78,966 · $  86,727 ·   0% |   +4,256 [-7,557, +17,827] ·  53% |  +23,429 ·  -14,916 |  86% | 5.07
+costos×2  | — | $0 | $  51,013 · $  51,021 ·   0% | — | — | — | 4.25
+costos×2  | m15b025 | $200k | $  74,971 · $  83,946 ·   0% |  +23,958 [+16,520, +33,135] ·  95% |  +34,992 ·  +12,923 |  84% | 5.17
+costos×2  | m15b025 | $300k | $  91,188 · $ 105,354 ·   0% |  +40,175 [+21,008, +61,864] ·  69% |  +74,510 ·   +5,841 |  90% | 5.31
+costos×2  | m30sin | $200k | $  70,514 · $  76,681 ·   0% |  +19,501 [+10,191, +31,956] ·  73% |  +32,177 ·   +6,825 |  78% | 3.85
+costos×2  | m30sin | $300k | $  66,673 · $  77,637 ·   4% |  +15,660 [+5,090, +30,475] ·  66% |  +34,297 ·   -2,977 |  87% | 4.90
+### ftmo_dax2 2011
+DAX m15b025: 3921 días · +3.09 bp/día
+DAX m30sin: 3921 días · +2.28 bp/día
+ERA 2011 · 598 arranques · freno 0.4% del capital · DAX y Nasdaq sumados vela a vela
+escenario | DAX | nocional | neto 3 años medio · mediana · pierde | dif. vs sin DAX [IC90] · gana % | 1.ª · 2.ª mitad | fondea ≤6 m | quemas fondeada
+realista  | — | $0 | $  -5,416 · $  -6,490 ·  96% | — | — | — | 0.37
+realista  | m15b025 | $200k | $  11,794 · $   8,566 ·   5% |  +17,210 [+12,357, +19,818] · 100% |  +17,168 ·  +17,253 |  58% | 2.55
+realista  | m15b025 | $300k | $  37,396 · $  37,479 ·   0% |  +42,812 [+37,959, +46,514] · 100% |  +39,151 ·  +46,473 |  77% | 2.84
+realista  | m30sin | $200k | $  16,048 · $  10,791 ·   0% |  +21,464 [+14,776, +27,068] · 100% |  +12,997 ·  +29,932 |  68% | 3.61
+realista  | m30sin | $300k | $  25,418 · $  20,409 ·   0% |  +30,834 [+22,328, +38,191] · 100% |  +18,866 ·  +42,803 |  90% | 6.30
+mitad     | — | $0 | $  -7,534 · $  -7,670 · 100% | — | — | — | 0.47
+mitad     | m15b025 | $200k | $   9,973 · $   7,244 ·   7% |  +17,507 [+13,647, +20,211] · 100% |  +15,527 ·  +19,488 |  47% | 2.46
+mitad     | m15b025 | $300k | $  26,708 · $  30,835 ·   0% |  +34,242 [+30,536, +38,048] · 100% |  +33,422 ·  +35,062 |  74% | 3.62
+mitad     | m30sin | $200k | $  15,022 · $  10,827 ·   4% |  +22,556 [+15,764, +27,678] · 100% |  +14,553 ·  +30,560 |  61% | 3.70
+mitad     | m30sin | $300k | $  22,269 · $  22,492 ·   5% |  +29,803 [+21,088, +37,383] · 100% |  +16,222 ·  +43,383 |  87% | 6.32
+costos×2  | — | $0 | $  -9,363 · $  -9,440 · 100% | — | — | — | 0.35
+costos×2  | m15b025 | $200k | $   2,718 · $     355 ·  46% |  +12,081 [+9,115, +14,514] · 100% |   +8,836 ·  +15,326 |  41% | 1.84
+costos×2  | m15b025 | $300k | $  18,637 · $  18,575 ·   9% |  +28,000 [+23,054, +30,951] · 100% |  +23,852 ·  +32,149 |  67% | 2.98
+costos×2  | m30sin | $200k | $   6,040 · $   6,717 ·  40% |  +15,403 [+7,264, +22,195] ·  74% |   +2,844 ·  +27,963 |  49% | 2.43
+costos×2  | m30sin | $300k | $  14,363 · $  23,315 ·  40% |  +23,726 [+14,328, +33,127] ·  84% |   +7,973 ·  +39,479 |  85% | 4.52
+### dx2_base
+== base · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   30,600 · p10 $  -9,482 · p90 $  155,549 · ≥$200k   6% · ≥$100k  22% | cobros FTMO $41,050 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $   64,382 · p10 $  -1,271 · p90 $  283,966 · ≥$200k  18% · ≥$100k  39% | cobros FTMO $51,760 · propio $870 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $54,964 · ≥$50k 41% · ≥$25k 53% · <0 30% · p25 $-4,541 · p75 $88,812
+AÑOS 1+2: mediana $118,433 · ≥$100k 55%
+total: mediana $118,433 · p10 $-9,480 · p90 $391,706 · pierde 21% · bolsillo máx mediana $6,492 peor $10,166
+### dx2_d200
+== d200 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   66,363 · p10 $  -9,468 · p90 $  230,730 · ≥$200k  14% · ≥$100k  37% | cobros FTMO $74,538 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+2028: mediana $  133,671 · p10 $       0 · p90 $  443,521 · ≥$200k  36% · ≥$100k  58% | cobros FTMO $86,550 · propio $10,521 · capital FTMO fondeado al cierre: mediana $0 p90 $500,000
+AÑO 1: media $92,089 · ≥$50k 58% · ≥$25k 69% · <0 21% · p25 $7,955 · p75 $141,468
+AÑOS 1+2: mediana $223,006 · ≥$100k 71%
+total: mediana $223,006 · p10 $-9,464 · p90 $626,785 · pierde 19% · bolsillo máx mediana $6,490 peor $10,125
+### dx2_d300
+== d300 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   76,811 · p10 $  -9,462 · p90 $  272,729 · ≥$200k  19% · ≥$100k  43% | cobros FTMO $85,871 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+2028: mediana $  135,279 · p10 $       0 · p90 $  524,095 · ≥$200k  39% · ≥$100k  57% | cobros FTMO $82,627 · propio $13,649 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $106,622 · ≥$50k 59% · ≥$25k 67% · <0 25% · p25 $-1,316 · p75 $169,736
+AÑOS 1+2: mediana $251,166 · ≥$100k 69%
+total: mediana $251,166 · p10 $-9,461 · p90 $737,101 · pierde 24% · bolsillo máx mediana $7,094 peor $10,186
+### dx2_d300m
+== d300m · ESCALA=1 · pen $19.5 · 2000 rutas · 2 años
+2027: mediana $   57,232 · p10 $  -9,467 · p90 $  229,968 · ≥$200k  15% · ≥$100k  36% | cobros FTMO $69,977 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+2028: mediana $   82,405 · p10 $       0 · p90 $  443,204 · ≥$200k  32% · ≥$100k  46% | cobros FTMO $58,856 · propio $5,063 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $89,171 · ≥$50k 53% · ≥$25k 62% · <0 30% · p25 $-8,325 · p75 $147,728
+AÑOS 1+2: mediana $184,719 · ≥$100k 62%
+total: mediana $184,719 · p10 $-9,467 · p90 $635,318 · pierde 29% · bolsillo máx mediana $8,882 peor $10,173
+### dx2_d200m
+== d200m · ESCALA=1 · pen $19.5 · 2000 rutas · 2 años
+2027: mediana $   47,773 · p10 $  -9,482 · p90 $  200,453 · ≥$200k  10% · ≥$100k  29% | cobros FTMO $58,816 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $425,000
+2028: mediana $   84,737 · p10 $      -6 · p90 $  371,087 · ≥$200k  28% · ≥$100k  47% | cobros FTMO $61,834 · propio $3,448 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $74,020 · ≥$50k 49% · ≥$25k 61% · <0 27% · p25 $-5,112 · p75 $118,356
+AÑOS 1+2: mediana $161,861 · ≥$100k 62%
+total: mediana $161,861 · p10 $-9,480 · p90 $528,695 · pierde 25% · bolsillo máx mediana $6,846 peor $10,171
+### dx2_m30
+== m30 · ESCALA=1 · pen $14.0 · 2000 rutas · 2 años
+2027: mediana $   45,572 · p10 $  -9,465 · p90 $  202,592 · ≥$200k  10% · ≥$100k  30% | cobros FTMO $58,054 · propio $0 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+2028: mediana $   77,872 · p10 $      -3 · p90 $  354,338 · ≥$200k  26% · ≥$100k  45% | cobros FTMO $58,130 · propio $2,074 · capital FTMO fondeado al cierre: mediana $0 p90 $400,000
+AÑO 1: media $73,062 · ≥$50k 48% · ≥$25k 60% · <0 29% · p25 $-5,875 · p75 $117,049
+AÑOS 1+2: mediana $158,753 · ≥$100k 61%
+total: mediana $158,753 · p10 $-9,463 · p90 $499,131 · pierde 26% · bolsillo máx mediana $7,625 peor $10,116
