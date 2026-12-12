@@ -1,3 +1,4 @@
+"""SUPERADO por confirmar3.py (versión estricta con una vela de rezago; AUDIT_002 A3 de neon-rescate). Se conserva como registro.
 """Rescate 2 (PREREGISTRO_2.md): C1 D4 ejecutable a las 15:55 en muestras nuevas; C2 R12 como capa del bot."""
 import os, sys, numpy as np, pandas as pd
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQ, '..', 'ronda12'))
