@@ -13,9 +13,9 @@ b['fecha'] = pd.to_datetime(b.hora_UTC).dt.strftime('%Y-%m-%d')
 filas = []
 for _, r in b[b.evento == 'resumen'].iterrows():
     t = str(r.detalle); m = re.search(r'Total del día: ([+\-]?[\d,]+\.\d+) USD', t); e = re.search(r'Cuenta: \$([\d,]+\.\d+)', t)
-    f = re.search(r'— (\d\d)-(\d\d)-(\d{4})', t); base = re.search(r'base (\d+) MNQ', t)
+    f = re.search(r'— (\d\d)-(\d\d)-(\d{4})', t); base = re.search(r'base ([\d.]+) MNQ', t)
     if m and f:
-        filas.append(dict(fecha=f'{f[3]}-{f[2]}-{f[1]}', total=num(m[1]), equity=num(e[1]) if e else np.nan, base=int(base[1]) if base else 6,
+        filas.append(dict(fecha=f'{f[3]}-{f[2]}-{f[1]}', total=num(m[1]), equity=num(e[1]) if e else np.nan, base=float(base[1]) if base else 6.0,
                           opero=('operación' in t)))
 D = pd.DataFrame(filas).drop_duplicates('fecha', keep='last').sort_values('fecha')
 D = D[D.fecha >= DESDE].reset_index(drop=True); D['por_base'] = D.total/D.base

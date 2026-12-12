@@ -1,7 +1,7 @@
 """Paso 4 (ver investigacion/robustez/PREREGISTRO_ESTRES.md). Correr en la carpeta del estudio."""
 import numpy as np, sys
 import ftmo_plan_intradia as F
-G = {k: getattr(F, k).copy() for k in ('Co', 'Wo', 'Cr', 'Wr', 'MO', 'MR', 'mx_margen')}; N0 = F.N
+G = {k: getattr(F, k).copy() for k in ('Co', 'Wo', 'Cr', 'Wr', 'MO', 'MR', 'mx_margen', 'fechas')}; N0 = F.N   # fechas: B2 de AUDIT_001 (anio() no las usa)
 def poner(idx):
     for k, v in G.items(): setattr(F, k, v[idx])
     F.N = len(idx)
