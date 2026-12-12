@@ -27,6 +27,7 @@ class TestCuentas(unittest.TestCase):
         self.assertTrue(r['ftmo2']['MT5_PATH'].endswith(os.path.join('ftmo2', 'terminal64.exe')))
         self.assertEqual(r['ftmo3']['BOT_FTMO_ETAPA'], 'fase2'); self.assertEqual(r['ftmo3']['BOT_MNQ'], '5')
         self.assertEqual(r['ftmo']['BOT_FTMO_ETAPA'], 'fondeada')
+        self.assertEqual(r['ftmo2']['BOT_FTMO_TIPO'], 'estandar')    # AUDIT_001 A3
 
 
 class TestVigiaMulticuenta(unittest.TestCase):
@@ -47,6 +48,11 @@ class TestVigiaMulticuenta(unittest.TestCase):
             self.assertTrue(vigia.dia_cerrado(hoy, ruta))
             self._estado(d, 'estado_nasdaq_ftmo.json', '2027-01-12', False)
             self.assertFalse(vigia.dia_cerrado(hoy, ruta))
+            self._estado(d, 'estado_nasdaq_ftmo.json', '2027-01-09', False)    # AUDIT_001 A1: la original ya no opera
+            self.assertTrue(vigia.dia_cerrado(hoy, ruta))
+            for n in ('estado_nasdaq_ftmo2.json', 'estado_nasdaq_ftmo3.json'):
+                self._estado(d, n, '2027-01-11', False)
+            self.assertFalse(vigia.dia_cerrado(hoy, ruta))                     # nadie operó hoy: no está cerrado
 
 
 class TestBotCuenta(unittest.TestCase):

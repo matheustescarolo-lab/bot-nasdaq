@@ -171,6 +171,9 @@ jobs:
           FTMO2_INICIAL: ${{ vars.FTMO2_INICIAL }}
           FTMO3_INICIAL: ${{ vars.FTMO3_INICIAL }}
           FTMO4_INICIAL: ${{ vars.FTMO4_INICIAL }}
+          FTMO2_TIPO: ${{ vars.FTMO2_TIPO }}
+          FTMO3_TIPO: ${{ vars.FTMO3_TIPO }}
+          FTMO4_TIPO: ${{ vars.FTMO4_TIPO }}
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
           PRUEBA: ${{ inputs.prueba }}

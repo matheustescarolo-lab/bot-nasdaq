@@ -109,8 +109,8 @@ def tickmill_lanzara_ftmo(ahora, corridas_tickmill, corridas_ftmo=(), minutos=20
 
 def dia_cerrado(ahora, ruta='estado_nasdaq_ftmo.json'):
     """True si el bot FTMO ya cerró y resumió el día (p. ej. el cierre de las 13:50 por noticias de la Fed): no se relanza.
-    AUDIT_019 A2. Multicuenta: la cuenta original debe estar resumida y también cualquier otra cuenta FTMO
-    (estado_nasdaq_ftmo2.json…) que haya operado hoy."""
+    AUDIT_019 A2. Multicuenta: cerrado si al menos una cuenta FTMO operó hoy y TODAS las que operaron hoy resumieron
+    (la cuenta original puede no estar activa)."""
     import glob
     def resumido(f):
         try:
@@ -119,14 +119,16 @@ def dia_cerrado(ahora, ruta='estado_nasdaq_ftmo.json'):
             return d.get('resumido') == str(ahora.date()), d.get('fecha') == str(ahora.date())
         except Exception:
             return False, False
-    if not resumido(ruta)[0]:
-        return False
     carpeta = os.path.dirname(ruta) or '.'
-    for f in glob.glob(os.path.join(carpeta, 'estado_nasdaq_ftmo[0-9]*.json')):
+    archivos = [ruta] + sorted(glob.glob(os.path.join(carpeta, 'estado_nasdaq_ftmo[0-9]*.json')))
+    operaron = 0
+    for f in archivos:                                           # AUDIT_001 A1 (multicuenta): la original no es obligatoria
         ok, hoy = resumido(f)
-        if hoy and not ok:
-            return False
-    return True
+        if hoy or ok:
+            operaron += 1
+            if not ok:
+                return False
+    return operaron > 0
 
 
 def vigilar_ftmo(ahora, feriados, medios, corridas_tickmill=()):
