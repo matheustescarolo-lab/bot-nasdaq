@@ -29,3 +29,18 @@ Salidas: `salidas.txt` (las 50) y `meseta.txt` (revisión de las aprobadas).
 
 ## Estado
 Candidatas a «estrategia 2». No entran al bot sin auditoría de Neon, prueba de portafolio FTMO (si suman con las reglas de la firma) y el «sí» de Matheus.
+
+---
+## Corrección tras AUDIT_001 (Neon: RECHAZADO → correcciones aplicadas y todo re-corrido)
+- A3: I12 corregida (la recuperación debe ser en la vela siguiente al nuevo extremo). Sigue fallando: −$2.65/día.
+- A4: swap por noche calendario (fin de semana ×3).
+- A5: S6 y S7 con marca diaria a mercado. Siguen fallando.
+- A6: 2011–18 también con costo ×3 como sensibilidad. D1 +$3.40, D4 +$2.60: siguen positivas.
+- Las cifras de las aprobadas casi no cambian: **D1 +$12.61 (t 2.54)**, **D4 +$7.14 (t 2.29)**. Ejecutables a las 15:55: D1 +$11.51 (t 2.25), D4 +$13.13 (t 3.24).
+
+**Conclusión honesta (con A1 y A2 de Neon aceptados):**
+- Ninguna pasa Bonferroni para 50 pruebas (t ≥ 3.29).
+- Evidencia combinada (2019–26 + 2011–18, Stouffer): D1 z ≈ 2.68; D4 z ≈ 2.48.
+- **D1** no sirve en FTMO Estándar fondeada (sin fin de semana: t 1.81). Solo en cuentas que dejan mantener el fin de semana.
+- **D4** tiene meseta débil y no se ve en el Dow. Su versión ejecutable, en cambio, es la más fuerte (t 3.24, y 3.19 sin fin de semana).
+- **Estado: candidatas, no aprobadas.** No se opera dinero. El siguiente paso sería medirlas en sombra (papel) sin tocar el bot en vivo.

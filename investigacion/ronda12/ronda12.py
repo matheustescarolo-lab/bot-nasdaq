@@ -25,12 +25,13 @@ def diario(D):
 
 def maquina(DF, entra, sale, maxd, k):
     c = DF.c.values; n = len(c); pnl = np.zeros(n); i = 0
+    dcal = np.r_[1, np.diff(DF.index.values).astype('timedelta64[D]').astype(int)]   # AUDIT_001 A4: swap por noche calendario
     while i < n-1:
         s = entra(i)
         if not s: i += 1; continue
         i0 = i; j = i
         while j < n-1:
-            j += 1; pnl[j] += s*(c[j]-c[j-1])*USD - SWAP*c[j-1]*USD
+            j += 1; pnl[j] += s*(c[j]-c[j-1])*USD - SWAP*c[j-1]*USD*dcal[j]
             if sale(j, i0, s) or j-i0 >= maxd: break
         pnl[j] -= k*COSTO; i = j
     return pd.Series(pnl, index=DF.index)
@@ -79,7 +80,7 @@ def ideas_D(DF, k):
     out['D14 RSI<30'] = maquina(DF, lambda i: 1 if rsi[i] < 30 else 0, lambda j, i0, s: rsi[j] > 50, 15, k)
     p15 = np.zeros(len(c))
     for i in range(len(c)-1):
-        if h[i] > l[i] and (c[i]-l[i])/(h[i]-l[i]) > 0.9: p15[i+1] = (o[i+1]-c[i])*USD - k*COSTO - SWAP*c[i]*USD
+        if h[i] > l[i] and (c[i]-l[i])/(h[i]-l[i]) > 0.9: p15[i+1] = (o[i+1]-c[i])*USD - k*COSTO - SWAP*c[i]*USD*(DF.index[i+1]-DF.index[i]).days
     out['D15 noche tras cierre fuerte'] = pd.Series(p15, index=DF.index)
     return out
 
@@ -132,12 +133,9 @@ def ideas_I(N, fomc, k, S=None, G=None, W=None):
         for t in range(54, 72):
             if c[t] > ah: out['I11'][d] = tr(g, t, 1, c[t], al, None, F76, k); break
             if c[t] < al: out['I11'][d] = tr(g, t, -1, c[t], ah, None, F76, k); break
-        nl = nh = False
-        for t in range(7, 18):
-            if l[t-1] < l[:t-1].min() and t-1 >= 6: nl = True
-            if h[t-1] > h[:t-1].max() and t-1 >= 6: nh = True
-            if nl and c[t] > h[t-1]: out['I12'][d] = tr(g, t, 1, c[t], l[:t+1].min(), None, F76, k); break
-            if nh and c[t] < l[t-1]: out['I12'][d] = tr(g, t, -1, c[t], h[:t+1].max(), None, F76, k); break
+        for t in range(7, 18):                                       # AUDIT_001 A3: la recuperación es en la vela siguiente al nuevo extremo
+            if l[t-1] < l[:t-1].min() and c[t] > h[t-1]: out['I12'][d] = tr(g, t, 1, c[t], l[:t+1].min(), None, F76, k); break
+            if h[t-1] > h[:t-1].max() and c[t] < l[t-1]: out['I12'][d] = tr(g, t, -1, c[t], h[:t+1].max(), None, F76, k); break
         gap = o[0]/cp-1
         if abs(gap) > 0.005:
             s = sgn(gap)
@@ -247,35 +245,32 @@ def ideas_S(ACC, k):
                 u2 = list(hist); o_ = sorted(u2, key=lambda s: hist[s])
                 out['S5'][d] = sum(leg(A[s]['c'][70], A[s]['c'][F76], 1, k) for s in o_[-3:]) + sum(leg(A[s]['c'][70], A[s]['c'][F76], -1, k) for s in o_[:3])
     C = pd.DataFrame({s: pd.Series({d: ACC[s][d]['c'][-1] for d in ACC[s]}) for s in syms}).sort_index()
-    s6 = pd.Series(0.0, index=C.index); i = 5
-    while i+5 < len(C):
-        r = (C.iloc[i]/C.iloc[i-5]-1).dropna()
-        if len(r) >= 20:
-            o_ = r.sort_values(); lg, sh = o_.index[:3], o_.index[-3:]
-            ret = (C.iloc[i+5]/C.iloc[i]-1)
-            p = sum(NOT*ret[s] for s in lg if pd.notna(ret[s])) - sum(NOT*ret[s] for s in sh if pd.notna(ret[s]))
-            s6.iloc[i+5] = p - k*2*CP*NOT*6 - 6*NOT*SWAP*5
-        i += 5
-    out['S6'] = s6
-    s7 = pd.Series(0.0, index=C.index); mes = C.index.to_period('M'); prim = [j for j in range(1, len(C)) if mes[j] != mes[j-1]]
-    for a, b in zip(prim[:-1], prim[1:]):
-        if a < 252: continue
-        r = (C.iloc[a-21]/C.iloc[a-252]-1).dropna()
-        if len(r) < 20: continue
-        o_ = r.sort_values(); lg, sh = o_.index[-5:], o_.index[:5]; ret = C.iloc[b]/C.iloc[a]-1; nn = b-a
-        s7.iloc[b] = sum(NOT*ret[s] for s in lg if pd.notna(ret[s])) - sum(NOT*ret[s] for s in sh if pd.notna(ret[s])) - k*2*CP*NOT*10 - 10*NOT*SWAP*nn*7/5
-    out['S7'] = s7
+    Rt = C.pct_change(); dcal = np.r_[1, np.diff(C.index.values).astype('timedelta64[D]').astype(int)]
+    def cartera(rebal, dur, nlg, rank_fn, rev):                       # AUDIT_001 A5: marca diaria a mercado
+        p = pd.Series(0.0, index=C.index)
+        for a_, b_ in zip(rebal[:-1], rebal[1:]):
+            r = rank_fn(a_)
+            if r is None or len(r) < 20: continue
+            o_ = r.sort_values(); bajos, altos = list(o_.index[:nlg]), list(o_.index[-nlg:])
+            lg, sh = (bajos, altos) if rev else (altos, bajos)
+            for j in range(a_+1, b_+1):
+                p.iloc[j] += NOT*(Rt.iloc[j][lg].fillna(0).sum() - Rt.iloc[j][sh].fillna(0).sum()) - 2*nlg*NOT*SWAP*dcal[j]
+            p.iloc[b_] -= k*2*CP*NOT*2*nlg
+        return p
+    out['S6'] = cartera(list(range(5, len(C), 5)), 5, 3, lambda a_: (C.iloc[a_]/C.iloc[a_-5]-1).dropna(), True)
+    mes = C.index.to_period('M'); prim = [j for j in range(1, len(C)) if mes[j] != mes[j-1] and j >= 252]
+    out['S7'] = cartera(prim, None, 5, lambda a_: (C.iloc[a_-21]/C.iloc[a_-252]-1).dropna(), False)
     nombres = {'S1': 'S1 reversión de ayer', 'S2': 'S2 noche contra día', 'S3': 'S3 impulso 1.ª media hora', 'S4': 'S4 reversión de fin de día',
                'S5': 'S5 misma media hora', 'S6': 'S6 reversión semanal', 'S7': 'S7 impulso 12-1'}
     return {nombres[k_]: pd.Series(v) if isinstance(v, dict) else v for k_, v in out.items()}
 
 # ------------------------------------------------------------------ reporte
-def fila(nom, s1, s2, sb, bot, tieneB):
+def fila(nom, s1, s2, sb, bot, tieneB, sb3=None):
     s1 = s1.sort_index(); h = len(s1)//2; act = s1[s1 != 0]
     c = pd.concat([s1.rename('a'), bot.rename('b')], axis=1).fillna(0).loc[s1.index.min():s1.index.max()].corr().iloc[0, 1]
     t = ts(s1); okB = (sb.mean() > 0) if tieneB else (t >= 2.5)
     pasa = t >= 2 and s1.iloc[:h].mean() > 0 and s1.iloc[h:].mean() > 0 and s2.mean() > 0 and abs(c) < 0.3 and okB
-    b = f'{sb.mean():+.2f} ({ts(sb):+.2f})' if tieneB else 'sin datos'
+    b = f'{sb.mean():+.2f} ({ts(sb):+.2f}) · costo×3 {sb3.mean():+.2f}' if tieneB else 'sin datos'
     return pasa, f'| {nom} | {len(act)} | {act.mean():+.1f} | {s1.mean():+.2f} ({t:+.2f}) | {s1.iloc[:h].mean():+.2f} / {s1.iloc[h:].mean():+.2f} | {s2.mean():+.2f} | {c:+.2f} | {b} | {"✅" if pasa else "❌"} |'
 
 if __name__ == '__main__':
@@ -289,10 +284,10 @@ if __name__ == '__main__':
     DA, DB = diario(A), diario(B)
     res = []
     print('| Idea | Días con operación | $/operación | $/día 2019–26 (t) | 1.ª / 2.ª mitad | Costos ×2 | Corr. bot | 2011–18 $/día (t) | Pasa |\n|---|---|---|---|---|---|---|---|---|')
-    D1, D2, DBk = ideas_D(DA, 1), ideas_D(DA, 2), ideas_D(DB, 1)
-    for n in D1: p, txt = fila(n, D1[n], D2[n], DBk[n], bot, True); res.append((n, p)); print(txt, flush=True)
-    I1, I2, IB = ideas_I(A, fomc, 1, S, G, W), ideas_I(A, fomc, 2, S, G, W), ideas_I(B, set(), 1)
-    for n in I1: p, txt = fila(n, I1[n], I2[n], IB.get(n, pd.Series([0.0])), bot, n in IB); res.append((n, p)); print(txt, flush=True)
+    D1, D2, DBk, DB3 = ideas_D(DA, 1), ideas_D(DA, 2), ideas_D(DB, 1), ideas_D(DB, 3)
+    for n in D1: p, txt = fila(n, D1[n], D2[n], DBk[n], bot, True, DB3[n]); res.append((n, p)); print(txt, flush=True)
+    I1, I2, IB, IB3 = ideas_I(A, fomc, 1, S, G, W), ideas_I(A, fomc, 2, S, G, W), ideas_I(B, set(), 1), ideas_I(B, set(), 3)
+    for n in I1: p, txt = fila(n, I1[n], I2[n], IB.get(n, pd.Series([0.0])), bot, n in IB, IB3.get(n)); res.append((n, p)); print(txt, flush=True)
     X1, X2 = ideas_X(A, DA, fomc, 1, VIX, BON, DOL, G, S, ACC), ideas_X(A, DA, fomc, 2, VIX, BON, DOL, G, S, ACC)
     for n in X1: p, txt = fila(n, X1[n], X2[n], pd.Series([0.0]), bot, False); res.append((n, p)); print(txt, flush=True)
     S1, S2 = ideas_S(ACC, 1), ideas_S(ACC, 2)
