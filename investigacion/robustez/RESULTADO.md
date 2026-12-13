@@ -105,3 +105,9 @@ Por eso:
 - Las cifras a 12 meses se presentan como rango: orden real (optimista) y bootstrap por bloques (prudente).
 - Se añade la advertencia de que el formato FTMO favorece incluso a un bot sin ventaja: la evidencia de ventaja es la serie diaria.
 - Capital propio solo con presupuesto de pérdida definido y monitoreo activo.
+
+## Decisión de Matheus (13-dic-2026)
+«Si algo no cambia nada, no hace daño dejarlo; solo elimina cosas que resten.» Con esa regla **no se quita ninguna pieza**:
+- La escalera del ruido es neutral: no resta de forma comprobable (t entre −0.1 y −1.5; en FTMO, señales mixtas).
+- Volatilidad y tope 2× restan un poco de dinero por día, pero protegen en el reto, así que en neto no restan.
+- El bot queda igual a la versión congelada.
