@@ -52,10 +52,10 @@
   "etapa": "reto"
  },
  "dia": {
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-14",
   "eq_inicio": 49366.06,
   "min_eq": 49366.06,
-  "cerrado": true,
+  "cerrado": false,
   "quemado": false,
   "meta": 9175.04,
   "piso": 44366.06,
@@ -68,9 +68,7 @@
    "meta": 4587.519999999997,
    "piso": 47937.48,
    "obj": 55000.0
-  },
-  "salidas_srv": [],
-  "resumido": "2026-12-11"
+  }
  },
  "ftmo_50k": {
   "fase": 1,
