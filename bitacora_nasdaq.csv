@@ -286,3 +286,6 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-14 16:50:01,protege,Rango 30 min,venta,8.0,26321.89,break even · llegó a ir +618 USD (+77.2 pts) · stop de 26621.22 a 26321.89
 2026-12-14 17:30:00,entrada,Zona de ruido,venta,8.0,26069.28,"cerró fuera de la zona de ruido · chequeo 12:30 NY: cierre 26,074.22 · zona 26,080.58–26,546.19 · VWAP 26,461.16 · stop 26,331.82 · deslizamiento +1.83 pts · vs cierre del chequeo 26,074.22: +4.94 pts · orden 400635684"
 2026-12-14 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-14 17:53:19,tamaño,,,,,volatilidad 14 días 2.38% vs normal 1.46% → peso 0.61 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-14 17:53:19,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 49,567.26 · FTMO fase 1 · meta del día +9,175 · freno en equity 44,766 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-14 17:53:19,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 24.21
