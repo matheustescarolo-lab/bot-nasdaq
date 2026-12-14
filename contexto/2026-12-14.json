@@ -1,19 +1,19 @@
 {
  "fecha": "2026-12-14",
- "generado_ny": "2026-12-14 09:45",
+ "generado_ny": "2026-12-14 12:50",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
   "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
-  "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran  ",
+  "Stellantis plans to idle nine North American plants to cut inventories, costs",
   "Meta outage disrupts Instagram, Facebook and WhatsApp",
-  "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
-  "India's largest airline cancels hundreds of flights amid global Microsoft outage",
-  "AI is not making hedge funds better investors, but allowing them to cut back-office staff, Goldman finds",
-  "Should you add gold to your portfolio in 2027?",
-  "The 'Big Short 2'? Why this hedge fund sees echoes of the dot-com bust and 2008 in life insurers’ private credit bets"
+  "Principal outage: Darden, Stanley Black & Decker flag 401(k) disruption  ",
+  "Oracle set to report earnings after the bell. Investors are nervous about capital costs",
+  "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
+  "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+  "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says"
  ],
  "trump": [
   {
@@ -138,24 +138,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26550.25,
+  "precio": 26464.25,
   "cierre_anterior": 26322.5,
-  "cambio": 0.00865229366511544
+  "cambio": 0.005385126792667894
  },
  "sp_futuro": {
-  "precio": 7166.25,
+  "precio": 7087.5,
   "cierre_anterior": 7068.75,
-  "cambio": 0.01379310344827589
+  "cambio": 0.0026525198938991412
  },
  "vix": {
-  "precio": 23.24,
+  "precio": 24.21,
   "cierre_anterior": 23.25,
-  "cambio": -0.00043010752688177334
+  "cambio": 0.041290322580645133
  },
  "vix9d": {
-  "precio": 23.29,
+  "precio": 24.9,
   "cierre_anterior": 23.290000915527344,
-  "cambio": -3.9309888788530145e-08
+  "cambio": 0.0691283392522013
  },
  "dealers": {
   "fecha": "2026-12-11",
@@ -171,7 +171,7 @@
   "lectura": "aumentaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-11": 8,
+  "2026-12-11": 9,
   "2026-12-14": 17
  },
  "marcas": {
@@ -183,8 +183,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.00865229366511544,
-  "vix": 23.24,
+  "gap_nasdaq_futuro": 0.005385126792667894,
+  "vix": 24.21,
   "vix9d_vix": 1.002,
   "dix_pct": 0.24,
   "gex_pct": 0.09,
