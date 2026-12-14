@@ -246,3 +246,7 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-14 16:46:20,entrada,Rango 30 min,venta,8.0,26324.43,"se llenó la orden pendiente del rango de 30 min (26,323.93–26,700.03) · deslizamiento -0.50 pts · stop 26,620.93 · posición 209653127"
 2026-12-14 16:50:26,protege,Rango 30 min,venta,8.0,26324.43,break even · llegó a ir +673 USD (+84.1 pts) · stop de 26620.93 a 26324.43
 2026-12-14 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-14 17:52:18,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-14 17:52:18,tamaño,,,,,volatilidad 14 días 2.38% vs normal 1.45% → peso 0.61 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-14 17:52:18,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 99,955.12 · FTMO fase 1 · meta del día +10,748 · freno en equity 94,702 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-14 17:52:18,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 24.21
