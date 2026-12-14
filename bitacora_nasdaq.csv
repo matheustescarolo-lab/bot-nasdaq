@@ -278,3 +278,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-14 15:00:01,protege,Rango 30 min,compra,8.0,26400.90,"stop de seguridad en la orden pendiente (máx $2,395 desde su precio) · stop de 26321.90 a 26400.90 · orden 400492332"
 2026-12-14 15:00:01,protege,Rango 30 min,venta,8.0,26621.22,"stop de seguridad en la orden pendiente (máx $2,395 desde su precio) · stop de 26700.22 a 26621.22 · orden 400492341"
 2026-12-14 15:03:05,protege,Zona de ruido,compra,8.0,26617.57,escalera: asegura +400 USD (+50 pts) · llegó a ir +882 USD (+110.3 pts) · stop de 26301.90 a 26617.57
+2026-12-14 15:06:42,salida,Zona de ruido,venta,8.0,26617.57,la cerró el servidor por stop · resultado +400.00 USD · deal 334000361
