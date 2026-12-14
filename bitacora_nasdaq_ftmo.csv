@@ -245,3 +245,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-14 16:46:20,cancela,Rango 30 min,compra,8.0,26700.04,orden pendiente cancelada: se llenó la del otro lado
 2026-12-14 16:46:20,entrada,Rango 30 min,venta,8.0,26324.43,"se llenó la orden pendiente del rango de 30 min (26,323.93–26,700.03) · deslizamiento -0.50 pts · stop 26,620.93 · posición 209653127"
 2026-12-14 16:50:26,protege,Rango 30 min,venta,8.0,26324.43,break even · llegó a ir +673 USD (+84.1 pts) · stop de 26620.93 a 26324.43
+2026-12-14 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
