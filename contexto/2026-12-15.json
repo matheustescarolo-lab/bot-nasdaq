@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-15",
- "generado_ny": "2026-12-15 09:45",
+ "generado_ny": "2026-12-15 12:50",
  "errores": {},
  "calendario": [
   {
@@ -23,14 +23,14 @@
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
-  "The economy isn't doing Main Street many favors",
-  "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
+  "Gas prices fall to the lowest since early March but are stubbornly high for mid-December",
   "GM promotes product chief Anderson, president Reuss amid Barra succession speculation",
+  "Lakers accuse Charter of possible ‘theft’ after company threatens to shut down TV deal: Read the letter",
   "Principal 401(k) customers can transact again after nearly two weeks of disruptions",
-  "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
-  "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million",
-  "Apple starts shipping first U.S.-made Mac minis from Houston"
+  "Airbus to increase fuselage production in the U.S. with big North Carolina expansion",
+  "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
+  "Higher gift prices loom over holiday shopping, but few shoppers plan to spend more, CNBC survey finds",
+  "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million"
  ],
  "trump": [
   {
@@ -155,24 +155,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26446.25,
+  "precio": 26235.75,
   "cierre_anterior": 25987.25,
-  "cambio": 0.017662507575830544
+  "cambio": 0.009562381552492116
  },
  "sp_futuro": {
-  "precio": 7079.5,
+  "precio": 6996.25,
   "cierre_anterior": 6991.75,
-  "cambio": 0.012550505953445201
+  "cambio": 0.0006436156899203294
  },
  "vix": {
-  "precio": 23.48,
+  "precio": 25.32,
   "cierre_anterior": 24.610000610351562,
-  "cambio": -0.04591631785154271
+  "cambio": 0.02885003543436704
  },
  "vix9d": {
-  "precio": 25.27,
+  "precio": 25.54,
   "cierre_anterior": 25.270000457763672,
-  "cambio": -1.8114905575572493e-08
+  "cambio": 0.010684587944017165
  },
  "dealers": {
   "fecha": "2026-12-14",
@@ -200,8 +200,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.017662507575830544,
-  "vix": 23.48,
+  "gap_nasdaq_futuro": 0.009562381552492116,
+  "vix": 25.32,
   "vix9d_vix": 1.027,
   "dix_pct": 0.18,
   "gex_pct": 0.03,
