@@ -13,13 +13,14 @@
   "fecha": "2026-12-15",
   "eq_inicio": 100882.72,
   "min_eq": 100339.12,
-  "cerrado": false,
+  "cerrado": true,
   "quemado": false,
   "meta": 9167.279999999999,
   "piso": 95882.72,
   "obj": 110000.0,
   "salidas_srv": [
    196024494
-  ]
+  ],
+  "resumido": "2026-12-15"
  }
 }
