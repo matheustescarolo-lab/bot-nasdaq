@@ -10,15 +10,13 @@
   "etapa": "fase1"
  },
  "dia": {
-  "fecha": "2026-12-14",
-  "eq_inicio": 99301.92,
-  "min_eq": 98562.32,
-  "cerrado": true,
+  "fecha": "2026-12-15",
+  "eq_inicio": 100882.72,
+  "min_eq": 100882.72,
+  "cerrado": false,
   "quemado": false,
-  "meta": 10748.080000000002,
-  "piso": 94301.92,
-  "obj": 110000.0,
-  "salidas_srv": [],
-  "resumido": "2026-12-14"
+  "meta": 9167.279999999999,
+  "piso": 95882.72,
+  "obj": 110000.0
  }
 }
