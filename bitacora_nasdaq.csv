@@ -309,3 +309,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-15 17:53:46,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 50,711.02 · FTMO fase 1 · meta del día +7,830 · freno en equity 46,111 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-15 17:53:46,filtro,,,,,ayer el Nasdaq cerró -1.32%: hoy no opera la zona de ruido
 2026-12-15 17:53:46,contexto,,,,,"07:30 Core PPI m/m, 07:30 PPI m/m · reportaron ayer: [] · hoy: [] / [] · VIX 25.32"
+2026-12-15 20:55:06,resumen,,,,,"📊 Update del bot Nasdaq (reglas FTMO) — 15-12-2026 | 💰 Cuenta: $50,711.02 | • Rango 30 min: 1 operación(es) · +0.00 USD | • Zona de ruido: sin operaciones | 🧮 Total del día: +0.00 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 13 · lleva +2,220 de +10,000 · margen mañana $5,000 | 🪩 Sombra FTMO 50K (0.5×) fase 1 · día 13 · hoy +0 · lleva +1,110 de +5,000 · margen mañana $2,500 | ✅ Sin errores"
