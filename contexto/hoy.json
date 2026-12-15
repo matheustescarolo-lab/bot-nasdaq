@@ -1,19 +1,36 @@
 {
- "fecha": "2026-12-14",
- "generado_ny": "2026-12-14 12:50",
+ "fecha": "2026-12-15",
+ "generado_ny": "2026-12-15 09:45",
  "errores": {},
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "Core PPI m/m",
+   "impacto": "High",
+   "estimado": "0.2%",
+   "anterior": "0.3%"
+  },
+  {
+   "hora_mx": "07:30",
+   "hora_ny": "08:30",
+   "evento": "PPI m/m",
+   "impacto": "High",
+   "estimado": "-0.1%",
+   "anterior": "0.3%"
+  }
+ ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
-  "Stellantis plans to idle nine North American plants to cut inventories, costs",
-  "Meta outage disrupts Instagram, Facebook and WhatsApp",
-  "Principal outage: Darden, Stanley Black & Decker flag 401(k) disruption  ",
-  "Oracle set to report earnings after the bell. Investors are nervous about capital costs",
-  "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
-  "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
-  "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says"
+  "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+  "The economy isn't doing Main Street many favors",
+  "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
+  "GM promotes product chief Anderson, president Reuss amid Barra succession speculation",
+  "Principal 401(k) customers can transact again after nearly two weeks of disruptions",
+  "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+  "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million",
+  "Apple starts shipping first U.S.-made Mac minis from Houston"
  ],
  "trump": [
   {
@@ -138,31 +155,31 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26464.25,
-  "cierre_anterior": 26322.5,
-  "cambio": 0.005385126792667894
+  "precio": 26446.25,
+  "cierre_anterior": 25987.25,
+  "cambio": 0.017662507575830544
  },
  "sp_futuro": {
-  "precio": 7087.5,
-  "cierre_anterior": 7068.75,
-  "cambio": 0.0026525198938991412
+  "precio": 7079.5,
+  "cierre_anterior": 6991.75,
+  "cambio": 0.012550505953445201
  },
  "vix": {
-  "precio": 24.21,
-  "cierre_anterior": 23.25,
-  "cambio": 0.041290322580645133
+  "precio": 23.48,
+  "cierre_anterior": 24.610000610351562,
+  "cambio": -0.04591631785154271
  },
  "vix9d": {
-  "precio": 24.9,
-  "cierre_anterior": 23.290000915527344,
-  "cambio": 0.0691283392522013
+  "precio": 25.27,
+  "cierre_anterior": 25.270000457763672,
+  "cambio": -1.8114905575572493e-08
  },
  "dealers": {
-  "fecha": "2026-12-11",
-  "dix": 0.4367,
-  "dix_pct": 0.24,
-  "gex": 1.07,
-  "gex_pct": 0.09
+  "fecha": "2026-12-14",
+  "dix": 0.43,
+  "dix_pct": 0.18,
+  "gex": -0.34,
+  "gex_pct": 0.03
  },
  "fondos": {
   "reporte": "2026-12-08",
@@ -171,8 +188,8 @@
   "lectura": "aumentaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-11": 9,
-  "2026-12-14": 17
+  "2026-12-14": 16,
+  "2026-12-15": 19
  },
  "marcas": {
   "decision_fed": false,
@@ -183,11 +200,11 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.005385126792667894,
-  "vix": 24.21,
-  "vix9d_vix": 1.002,
-  "dix_pct": 0.24,
-  "gex_pct": 0.09,
+  "gap_nasdaq_futuro": 0.017662507575830544,
+  "vix": 23.48,
+  "vix9d_vix": 1.027,
+  "dix_pct": 0.18,
+  "gex_pct": 0.03,
   "fondos_semana": "aumentaron fuerte",
   "trump_posts_de_mercado": 1
  }
