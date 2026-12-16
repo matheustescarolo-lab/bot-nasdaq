@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-16",
- "generado_ny": "2026-12-16 09:45",
+ "generado_ny": "2026-12-16 12:50",
  "errores": {},
  "calendario": [
   {
@@ -23,16 +23,22 @@
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
+  "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
   "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
-  "Apple announces $8.5 billion deal with Micron for memory",
+  "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
   "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
-  "Trump tells Xi U.S. is willing to export more chips to China, Xinhua says",
-  "The mortgage market is 'frozen,' says MBA economist",
-  "American Airlines hikes frequent flyer status requirements for the first time in years. Here's what's changing",
-  "Apple is capping Siri AI just as it gives users more reasons to try it",
-  "UnitedHealth restructures PBM as standalone unit, issues mixed 2027 outlook"
+  "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
+  "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
+  "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
+  "United Airlines taps former American exec Raja to run lucrative loyalty program"
  ],
  "trump": [
+  {
+   "hora": "Wed, 16 Dec 2026 15:17:03 +0000",
+   "texto": "Supreme Court agrees to hear appeal in E. Jean Carroll defamation case:   https://  justthenews.com/government/cou  rts-law/supreme-court-agrees-hear-trump-appeal-e-jean-carroll-defamation-case",
+   "enlace": "https://www.trumpstruth.org/statuses/43953",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 14 Dec 2026 11:11:33 +0000",
    "texto": "View image",
@@ -146,33 +152,27 @@
    "texto": "It is my Great Honor to endorse MAGA Warrior, Blake Miguez, who is running to represent the tremendous people of Louisiana's 6th Congressional District!  A Seventh Generation Louisianian, and very popular State Senator, Blake has dedicated his life to serving his Community. As your next Congressman, Blake will work tirelessly to Champion our Amazing Farmers and Ranchers, Grow our Economy, Cut Taxe",
    "enlace": "https://www.trumpstruth.org/statuses/43934",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 11 Dec 2026 20:27:39 +0000",
-   "texto": "I am strongly in favor, as are almost all people, of more light in the afternoon, rather than the morning — “The Sunshine Protection Act” or, “We Don’t Want to Change Our Clocks Twice a Year Act.” Both Democrats and Republicans want it to happen, there is tremendous support. Few people want to spend their precious time running all over the place, turning Clocks back twice a year and, having sunshi",
-   "enlace": "https://www.trumpstruth.org/statuses/43933",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26382.75,
+  "precio": 26275.25,
   "cierre_anterior": 25748.5,
-  "cambio": 0.024632502864244454
+  "cambio": 0.020457502378779413
  },
  "sp_futuro": {
-  "precio": 6987.25,
+  "precio": 6998.25,
   "cierre_anterior": 6899.0,
-  "cambio": 0.012791708943325153
+  "cambio": 0.014386142919263767
  },
  "vix": {
-  "precio": 24.59,
+  "precio": 24.25,
   "cierre_anterior": 25.399999618530273,
-  "cambio": -0.031889749239970344
+  "cambio": -0.045275576212658875
  },
  "vix9d": {
-  "precio": 26.04,
+  "precio": 23.76,
   "cierre_anterior": 26.040000915527344,
-  "cambio": -3.5158498890019985e-08
+  "cambio": -0.08755763576674092
  },
  "dealers": {
   "fecha": "2026-12-15",
@@ -200,8 +200,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.024632502864244454,
-  "vix": 24.59,
+  "gap_nasdaq_futuro": 0.020457502378779413,
+  "vix": 24.25,
   "vix9d_vix": 1.025,
   "dix_pct": 0.1,
   "gex_pct": 0.02,
