@@ -1,36 +1,36 @@
 {
- "fecha": "2026-12-15",
- "generado_ny": "2026-12-15 12:50",
+ "fecha": "2026-12-16",
+ "generado_ny": "2026-12-16 09:45",
  "errores": {},
  "calendario": [
   {
    "hora_mx": "07:30",
    "hora_ny": "08:30",
-   "evento": "Core PPI m/m",
+   "evento": "Core Retail Sales m/m",
    "impacto": "High",
-   "estimado": "0.2%",
-   "anterior": "0.3%"
+   "estimado": "-0.1%",
+   "anterior": "0.6%"
   },
   {
    "hora_mx": "07:30",
    "hora_ny": "08:30",
-   "evento": "PPI m/m",
+   "evento": "Retail Sales m/m",
    "impacto": "High",
-   "estimado": "-0.1%",
-   "anterior": "0.3%"
+   "estimado": "0.0%",
+   "anterior": "0.2%"
   }
  ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Gas prices fall to the lowest since early March but are stubbornly high for mid-December",
-  "GM promotes product chief Anderson, president Reuss amid Barra succession speculation",
-  "Lakers accuse Charter of possible ‘theft’ after company threatens to shut down TV deal: Read the letter",
-  "Principal 401(k) customers can transact again after nearly two weeks of disruptions",
-  "Airbus to increase fuselage production in the U.S. with big North Carolina expansion",
-  "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
-  "Higher gift prices loom over holiday shopping, but few shoppers plan to spend more, CNBC survey finds",
-  "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million"
+  "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
+  "Apple announces $8.5 billion deal with Micron for memory",
+  "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
+  "Trump tells Xi U.S. is willing to export more chips to China, Xinhua says",
+  "The mortgage market is 'frozen,' says MBA economist",
+  "American Airlines hikes frequent flyer status requirements for the first time in years. Here's what's changing",
+  "Apple is capping Siri AI just as it gives users more reasons to try it",
+  "UnitedHealth restructures PBM as standalone unit, issues mixed 2027 outlook"
  ],
  "trump": [
   {
@@ -155,31 +155,31 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26235.75,
-  "cierre_anterior": 25987.25,
-  "cambio": 0.009562381552492116
+  "precio": 26382.75,
+  "cierre_anterior": 25748.5,
+  "cambio": 0.024632502864244454
  },
  "sp_futuro": {
-  "precio": 6996.25,
-  "cierre_anterior": 6991.75,
-  "cambio": 0.0006436156899203294
+  "precio": 6987.25,
+  "cierre_anterior": 6899.0,
+  "cambio": 0.012791708943325153
  },
  "vix": {
-  "precio": 25.32,
-  "cierre_anterior": 24.610000610351562,
-  "cambio": 0.02885003543436704
+  "precio": 24.59,
+  "cierre_anterior": 25.399999618530273,
+  "cambio": -0.031889749239970344
  },
  "vix9d": {
-  "precio": 25.54,
-  "cierre_anterior": 25.270000457763672,
-  "cambio": 0.010684587944017165
+  "precio": 26.04,
+  "cierre_anterior": 26.040000915527344,
+  "cambio": -3.5158498890019985e-08
  },
  "dealers": {
-  "fecha": "2026-12-14",
-  "dix": 0.43,
-  "dix_pct": 0.18,
-  "gex": -0.34,
-  "gex_pct": 0.03
+  "fecha": "2026-12-15",
+  "dix": 0.4213,
+  "dix_pct": 0.1,
+  "gex": -1.17,
+  "gex_pct": 0.02
  },
  "fondos": {
   "reporte": "2026-12-08",
@@ -188,8 +188,8 @@
   "lectura": "aumentaron fuerte"
  },
  "reportes_filas": {
-  "2026-12-14": 16,
-  "2026-12-15": 19
+  "2026-12-15": 21,
+  "2026-12-16": 19
  },
  "marcas": {
   "decision_fed": false,
@@ -200,11 +200,11 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.009562381552492116,
-  "vix": 25.32,
-  "vix9d_vix": 1.027,
-  "dix_pct": 0.18,
-  "gex_pct": 0.03,
+  "gap_nasdaq_futuro": 0.024632502864244454,
+  "vix": 24.59,
+  "vix9d_vix": 1.025,
+  "dix_pct": 0.1,
+  "gex_pct": 0.02,
   "fondos_semana": "aumentaron fuerte",
   "trump_posts_de_mercado": 1
  }
