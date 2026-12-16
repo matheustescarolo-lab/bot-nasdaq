@@ -314,3 +314,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-16 14:48:05,tamaño,,,,,volatilidad 14 días 2.18% vs normal 1.46% → peso 0.67 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
 2026-12-16 14:48:05,inicio,,,,,"tramo de la mañana · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 50,711.02 · FTMO fase 1 · meta del día +7,830 · freno en equity 46,111 · cuenta demo · trabaja hasta las 12:50 NY"
 2026-12-16 14:48:05,contexto,,,,,"07:30 Core Retail Sales m/m, 07:30 Retail Sales m/m · reportaron ayer: [] · hoy: [] / [] · VIX 24.59"
+2026-12-16 15:00:08,pendiente,Rango 30 min,compra,8.0,26126.28,"compra si rompe arriba del rango de 30 min (25,887.99–26,126.27) · stop 25,887.99 · orden 402377337"
+2026-12-16 15:00:08,pendiente,Rango 30 min,venta,8.0,25887.98,"venta si rompe abajo del rango de 30 min (25,887.99–26,126.27) · stop 26,126.27 · orden 402377344"
