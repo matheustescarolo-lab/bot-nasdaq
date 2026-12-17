@@ -289,3 +289,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-16 17:52:35,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 98,877.92 · FTMO fase 1 · meta del día +9,175 · freno en equity 96,275 · cuenta FTMO · trabaja hasta las 15:58 NY"
 2026-12-16 17:52:35,contexto,,,,,"07:30 Core Retail Sales m/m, 07:30 Retail Sales m/m · reportaron ayer: [] · hoy: [] / [] · VIX 24.25"
 2026-12-16 20:55:09,resumen,,,,,"📊 Update del bot Nasdaq FTMO — 16-12-2026 | 💰 Cuenta: $98,877.92 | • Rango 30 min: 1 operación(es) · -1,997.20 USD | • Zona de ruido: sin operaciones | 🧮 Total del día: -1,997.20 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 9 · lleva -1,122 de +10,000 · margen mañana $5,000 | ⚠️ 1 error(es) hoy: revisa bitacora_nasdaq_ftmo.csv"
+2026-12-17 14:47:42,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-17 14:47:42,sombra,,,,,"ayer cerró en el 98% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-17 14:47:42,tamaño,,,,,volatilidad 14 días 2.15% vs normal 1.46% → peso 0.68 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-17 14:47:42,inicio,,,,,"tramo de la mañana · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 98,877.92 · FTMO fase 1 · meta del día +11,172 · freno en equity 94,278 · cuenta FTMO · trabaja hasta las 12:50 NY"
+2026-12-17 14:47:42,contexto,,,,,07:30 Philly Fed Manufacturing Index · reportaron ayer: [] · hoy: [] / [] · VIX 22.02
