@@ -55,7 +55,7 @@
   "fecha": "2026-12-17",
   "eq_inicio": 48804.7,
   "min_eq": 48545.02,
-  "cerrado": false,
+  "cerrado": true,
   "quemado": false,
   "meta": 9736.400000000001,
   "piso": 43804.7,
@@ -74,7 +74,8 @@
    336203540,
    336337827,
    336366457
-  ]
+  ],
+  "resumido": "2026-12-17"
  },
  "ftmo_50k": {
   "fase": 1,
