@@ -342,3 +342,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-17 15:37:06,salida,Rango 30 min,venta,8.0,27023.20,la cerró el servidor por stop · resultado +0.00 USD · deal 336203540
 2026-12-17 16:14:53,protege,Zona de ruido,compra,8.0,27100.00,escalera: asegura +400 USD (+50 pts) · llegó a ir +819 USD (+102.3 pts) · stop de 26779.56 a 27100.00
 2026-12-17 16:30:00,protege,Zona de ruido,compra,8.0,27150.00,"escalera: asegura +800 USD (+100 pts) · llegó a ir +1,202 USD (+150.2 pts) · stop de 27100.00 a 27150.00"
+2026-12-17 16:47:42,protege,Zona de ruido,compra,8.0,27200.00,"escalera: asegura +1,200 USD (+150 pts) · llegó a ir +1,621 USD (+202.7 pts) · stop de 27150.00 a 27200.00"
