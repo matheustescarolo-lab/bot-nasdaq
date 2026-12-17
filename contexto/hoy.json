@@ -1,195 +1,187 @@
 {
- "fecha": "2026-12-16",
- "generado_ny": "2026-12-16 12:50",
+ "fecha": "2026-12-17",
+ "generado_ny": "2026-12-17 09:45",
  "errores": {},
  "calendario": [
   {
    "hora_mx": "07:30",
    "hora_ny": "08:30",
-   "evento": "Core Retail Sales m/m",
-   "impacto": "High",
-   "estimado": "-0.1%",
-   "anterior": "0.6%"
-  },
-  {
-   "hora_mx": "07:30",
-   "hora_ny": "08:30",
-   "evento": "Retail Sales m/m",
-   "impacto": "High",
-   "estimado": "0.0%",
-   "anterior": "0.2%"
+   "evento": "Philly Fed Manufacturing Index",
+   "impacto": "Medium",
+   "estimado": "12.3",
+   "anterior": "6.3"
   }
  ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
-  "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
-  "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-  "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
-  "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
-  "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
-  "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
-  "United Airlines taps former American exec Raja to run lucrative loyalty program"
+  "Trump vetoes Epstein files bill ahead of midnight deadline, House plans override vote",
+  "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
+  "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
+  "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+  "New York City Council votes on delivery bill Amazon has fought for months",
+  "SpaceX shares could reach Trump Accounts Tuesday, Musk says",
+  "Proptech funding falls in 2026, but construction is a clear winner",
+  "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel"
  ],
  "trump": [
   {
-   "hora": "Wed, 16 Dec 2026 15:17:03 +0000",
-   "texto": "Supreme Court agrees to hear appeal in E. Jean Carroll defamation case:   https://  justthenews.com/government/cou  rts-law/supreme-court-agrees-hear-trump-appeal-e-jean-carroll-defamation-case",
-   "enlace": "https://www.trumpstruth.org/statuses/43953",
+   "hora": "Thu, 17 Dec 2026 13:18:41 +0000",
+   "texto": "For 4 years, the Biden Administration did NOTHING on Epstein, primarily because his friends were all Democrats. On the other hand, for the Last 2 years, the DOJ was consumed with Epstein, releasing millions of pages of documents, all on display, and easy to view. The DOJ will again be consumed if my rather courageous VETO of this completely Unconstitutional Bill is overturned - And I will VETO aga",
+   "enlace": "https://www.trumpstruth.org/statuses/43976",
    "habla_de_mercado": false
   },
   {
-   "hora": "Mon, 14 Dec 2026 11:11:33 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43952",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 22:14:07 +0000",
-   "texto": "Breaking News, the Trump Economy Is Booming, Inflation Is Easing, and His Mojo Is as Strong as Ever:   https://www.  nysun.com/article/breaking-new  s-the-trump-economy-is-booming-inflation-is-easing-and-his-mojo-is-as-strong-as-ever",
-   "enlace": "https://www.trumpstruth.org/statuses/43951",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 19:43:35 +0000",
-   "texto": "Standing on the new Heliport at the White House — People love it! President DONALD J. TRUMP   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43950",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 17:41:25 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117780226243630053 President Xi arriving in Florida for the Big G20 tomorrow — An Honor to have him! President DONALD J. TRUMP   https://  x.com/cobraemergency/status/21  32159566653620389?s=42     View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43949",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 17:40:27 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43948",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 17:38:23 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43947",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 03:31:04 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43946",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 03:06:10 +0000",
-   "texto": "Congratulations to Gabe Firment and Blake Miguez on their Big Wins in Louisiana tonight. So proud of them — They will be fantastic new Members of Congress! President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43945",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 01:36:37 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117776350976512937    View image    View image   Quoted  Donald J. Trump    Columns being delivered and assembled at what will be the Greatest, Safest, and Most Spectacular Ballroom anywhere in the World. The White House is beaming again! President DONALD J. TRUMP   View image    View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43944",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 01:29:18 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43943",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 01:14:56 +0000",
-   "texto": "Columns being delivered and assembled at what will be the Greatest, Safest, and Most Spectacular Ballroom anywhere in the World. The White House is beaming again! President DONALD J. TRUMP   View image    View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43942",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 01:10:59 +0000",
-   "texto": "Andrew Jackson was a Great General (The Battle of New Orleans, and other Big Wins!), and a very good, and highly patriotic, President. Is this really what people want? Jesse Jackson was a friend of mine, he didn’t like Obama, and Obama didn’t like him. Now Obama wants to take off the name, “Andrew Jackson,” one of the most cherished of American Icons, and put Jesse’s name up. I think we can do muc",
-   "enlace": "https://www.trumpstruth.org/statuses/43941",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 00:56:32 +0000",
-   "texto": "View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43940",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 13 Dec 2026 00:54:54 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43939",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 12 Dec 2026 19:26:02 +0000",
-   "texto": "Breaking News, the Trump Economy Is Booming, Inflation Is Easing, and His Mojo Is as Strong as Ever:   https://www.  nysun.com/article/breaking-new  s-the-trump-economy-is-booming-inflation-is-easing-and-his-mojo-is-as-strong-as-ever",
-   "enlace": "https://www.trumpstruth.org/statuses/43938",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 12 Dec 2026 18:38:23 +0000",
-   "texto": "Does anybody really think that the 12-year-old “child” that killed the Chinese chef, Jacky Liang, a wonderful man who was loved by everybody, will turn out to be an outstanding Citizen of the United States of America? It won’t happen, not even a chance, and this sick and demented thug should be dealt with accordingly. Children’s rules must be changed, and changed FAST! A pampered one and a half ye",
-   "enlace": "https://www.trumpstruth.org/statuses/43937",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sat, 12 Dec 2026 18:30:54 +0000",
-   "texto": "It was my Great Honor to bring the family of Jacky Liang, the chef who was violently murdered by a 12-year-old thug, to the United States. They have just arrived, and will be at the funeral on Friday. Thank you to President Xi, the President of China, for making this possible. God bless Jacky, and his entire family, who has gone through so much grief and horror. President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/43936",
+   "hora": "Thu, 17 Dec 2026 12:27:25 +0000",
+   "texto": "RT   @ repjasonsmith   When President Trump left office in 2020, we had a $5 BILLION agricultural trade surplus.  Joe Biden not only killed the surplus, but walked us into an agricultural trade deficit.  Now, thanks to the numerous trade deals President Trump has secured, America is BACK on top, posting our first trade surplus in years!  Reposted  Rep. Jason Smith    When President Trump left offi",
+   "enlace": "https://www.trumpstruth.org/statuses/43972",
    "habla_de_mercado": true
   },
   {
-   "hora": "Sat, 12 Dec 2026 15:31:49 +0000",
-   "texto": "It is my Great Honor to endorse America First Patriot, Gabe Firment, who is running to represent the wonderful people of Louisiana's 5th Congressional District!  A Highly Respected State Representative, Small Business Owner, and Civic Leader, prior to running for Congress, Gabe has dedicated his life to serving his Community. As your next Congressman, Gabe will fight tirelessly to Grow our Economy",
-   "enlace": "https://www.trumpstruth.org/statuses/43935",
+   "hora": "Thu, 17 Dec 2026 12:26:59 +0000",
+   "texto": "RT   @ markaalford   🚨 19 STRAIGHT MONTHS of ZERO releases at our border!  Thanks to President Trump and Republicans, we’ve recorded the LOWEST number of nationwide border encounters to start a fiscal year in American HISTORY.  This is what happens when you enforce the law and put America FIRST.  Promises made. Promises KEPT! 🇺🇸    https://www.  dhs.gov/news/2026/12/14/trump-  administration-deliv",
+   "enlace": "https://www.trumpstruth.org/statuses/43974",
    "habla_de_mercado": false
   },
   {
-   "hora": "Sat, 12 Dec 2026 15:31:28 +0000",
-   "texto": "It is my Great Honor to endorse MAGA Warrior, Blake Miguez, who is running to represent the tremendous people of Louisiana's 6th Congressional District!  A Seventh Generation Louisianian, and very popular State Senator, Blake has dedicated his life to serving his Community. As your next Congressman, Blake will work tirelessly to Champion our Amazing Farmers and Ranchers, Grow our Economy, Cut Taxe",
-   "enlace": "https://www.trumpstruth.org/statuses/43934",
+   "hora": "Thu, 17 Dec 2026 12:15:02 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117801595023436731    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43970",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 17 Dec 2026 12:14:49 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43971",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 17 Dec 2026 12:13:35 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117801589170955206    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43968",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 17 Dec 2026 12:13:20 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43969",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Thu, 17 Dec 2026 12:12:28 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117801585072993111    View image   Quoted  Donald J. Trump      https://  apps.apple.com/us/app/trump-ac  counts-official-app/id6767364919     View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43966",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Thu, 17 Dec 2026 12:12:17 +0000",
+   "texto": "https://  apps.apple.com/us/app/trump-ac  counts-official-app/id6767364919     View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43967",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 23:49:13 +0000",
+   "texto": "The Historic White House Accord on Super Intelligence, which was signed by me and the leaders of the World’s most important Technology Companies in September, has been a resounding success. Working in conjunction with my Super Intelligence Force (SIF), Anthropic, Google, Meta, NVIDIA, OpenAI, and SpaceXSI, have been quickly and efficiently delivering on their Commitments to protect the interests, ",
+   "enlace": "https://www.trumpstruth.org/statuses/43965",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 23:46:55 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117798650705900310 Today was a beautiful day for thousands of families in Ukraine and Russia. Over the past two days, 2,004 prisoners of war have been returned home as part of the largest prisoner exchange since this terrible War began, with another 1,400 to follow before the end of the year.  Thank you to President Putin and President Zel",
+   "enlace": "https://www.trumpstruth.org/statuses/43964",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 23:46:02 +0000",
+   "texto": "View image    View image    View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43963",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 23:36:25 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117798605415313916    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43961",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 23:34:31 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43962",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 22:02:13 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43960",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 18:43:16 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117797459354516285    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43958",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 18:43:04 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/43959",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 18:05:56 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43955",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 18:05:48 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43956",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 16 Dec 2026 18:04:46 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43957",
    "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 26275.25,
-  "cierre_anterior": 25748.5,
-  "cambio": 0.020457502378779413
+  "precio": 27095.0,
+  "cierre_anterior": 26249.0,
+  "cambio": 0.032229799230446776
  },
  "sp_futuro": {
-  "precio": 6998.25,
-  "cierre_anterior": 6899.0,
-  "cambio": 0.014386142919263767
+  "precio": 7137.25,
+  "cierre_anterior": 6972.25,
+  "cambio": 0.023665244361576354
  },
  "vix": {
-  "precio": 24.25,
-  "cierre_anterior": 25.399999618530273,
-  "cambio": -0.045275576212658875
+  "precio": 22.02,
+  "cierre_anterior": 23.770000457763672,
+  "cambio": -0.07362223071359231
  },
  "vix9d": {
-  "precio": 23.76,
-  "cierre_anterior": 26.040000915527344,
-  "cambio": -0.08755763576674092
+  "precio": 23.25,
+  "cierre_anterior": 23.25,
+  "cambio": 0.0
  },
  "dealers": {
-  "fecha": "2026-12-15",
-  "dix": 0.4213,
-  "dix_pct": 0.1,
-  "gex": -1.17,
-  "gex_pct": 0.02
+  "fecha": "2026-12-16",
+  "dix": 0.4131,
+  "dix_pct": 0.08,
+  "gex": -0.09,
+  "gex_pct": 0.06
  },
  "fondos": {
-  "reporte": "2026-12-08",
-  "neto_apalancados": -0.0069,
-  "cambio_semana": 0.039,
-  "lectura": "aumentaron fuerte"
+  "reporte": "2026-12-14",
+  "neto_apalancados": -0.0092,
+  "cambio_semana": -0.0022,
+  "lectura": "normal"
  },
  "reportes_filas": {
-  "2026-12-15": 21,
-  "2026-12-16": 19
+  "2026-12-16": 12,
+  "2026-12-17": 28
  },
  "marcas": {
   "decision_fed": false,
@@ -200,12 +192,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.020457502378779413,
-  "vix": 24.25,
-  "vix9d_vix": 1.025,
-  "dix_pct": 0.1,
-  "gex_pct": 0.02,
-  "fondos_semana": "aumentaron fuerte",
-  "trump_posts_de_mercado": 1
+  "gap_nasdaq_futuro": 0.032229799230446776,
+  "vix": 22.02,
+  "vix9d_vix": 0.978,
+  "dix_pct": 0.08,
+  "gex_pct": 0.06,
+  "fondos_semana": "normal",
+  "trump_posts_de_mercado": 5
  }
 }
