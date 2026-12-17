@@ -1,7 +1,10 @@
 {
  "fecha": "2026-12-17",
- "generado_ny": "2026-12-17 09:45",
- "errores": {},
+ "generado_ny": "2026-12-17 12:50",
+ "errores": {
+  "reportes_ayer": "TimeoutError: The read operation timed out",
+  "reportes_hoy": "TimeoutError: The read operation timed out"
+ },
  "calendario": [
   {
    "hora_mx": "07:30",
@@ -12,19 +15,25 @@
    "anterior": "6.3"
   }
  ],
- "reportes_ayer": [],
- "reportes_hoy": [],
+ "reportes_ayer": null,
+ "reportes_hoy": null,
  "titulares": [
-  "Trump vetoes Epstein files bill ahead of midnight deadline, House plans override vote",
-  "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
-  "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
-  "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+  "House votes to override Trump veto of Epstein files bill as DOJ plans to challenge law",
+  "Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review",
+  "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+  "OpenAI eyes retail investors in new job posting ahead of expected IPO",
+  "Nike is set to report earnings after the bell. Here's what to expect",
+  "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
   "New York City Council votes on delivery bill Amazon has fought for months",
-  "SpaceX shares could reach Trump Accounts Tuesday, Musk says",
-  "Proptech funding falls in 2026, but construction is a clear winner",
-  "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel"
+  "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids"
  ],
  "trump": [
+  {
+   "hora": "Thu, 17 Dec 2026 15:03:43 +0000",
+   "texto": "The Epstein Bill, which I had to veto in order to protect our system of Government and Justice, is patently UNCONSTITUTIONAL. The Bill would allow highly political State and local prosecutors, DAs, and even other unnamed “State and local officials,” to prosecute Federal Officials (including Senators and Congressmen!) simply for doing their jobs, and thus ruining their lives. That is a complete and",
+   "enlace": "https://www.trumpstruth.org/statuses/43977",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Thu, 17 Dec 2026 13:18:41 +0000",
    "texto": "For 4 years, the Biden Administration did NOTHING on Epstein, primarily because his friends were all Democrats. On the other hand, for the Last 2 years, the DOJ was consumed with Epstein, releasing millions of pages of documents, all on display, and easy to view. The DOJ will again be consumed if my rather courageous VETO of this completely Unconstitutional Bill is overturned - And I will VETO aga",
@@ -138,33 +147,27 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/43956",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 16 Dec 2026 18:04:46 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43957",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27095.0,
+  "precio": 27555.25,
   "cierre_anterior": 26249.0,
-  "cambio": 0.032229799230446776
+  "cambio": 0.04976380052573437
  },
  "sp_futuro": {
-  "precio": 7137.25,
+  "precio": 7237.0,
   "cierre_anterior": 6972.25,
-  "cambio": 0.023665244361576354
+  "cambio": 0.037971960271074634
  },
  "vix": {
-  "precio": 22.02,
+  "precio": 20.65,
   "cierre_anterior": 23.770000457763672,
-  "cambio": -0.07362223071359231
+  "cambio": -0.13125790482450872
  },
  "vix9d": {
-  "precio": 23.25,
+  "precio": 19.37,
   "cierre_anterior": 23.25,
-  "cambio": 0.0
+  "cambio": -0.16688172043010752
  },
  "dealers": {
   "fecha": "2026-12-16",
@@ -179,10 +182,7 @@
   "cambio_semana": -0.0022,
   "lectura": "normal"
  },
- "reportes_filas": {
-  "2026-12-16": 12,
-  "2026-12-17": 28
- },
+ "reportes_filas": {},
  "marcas": {
   "decision_fed": false,
   "minutas_fed": false,
@@ -192,8 +192,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.032229799230446776,
-  "vix": 22.02,
+  "gap_nasdaq_futuro": 0.04976380052573437,
+  "vix": 20.65,
   "vix9d_vix": 0.978,
   "dix_pct": 0.08,
   "gex_pct": 0.06,
