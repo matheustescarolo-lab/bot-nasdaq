@@ -317,3 +317,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-17 17:53:13,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
 2026-12-17 17:53:13,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
 2026-12-17 18:00:06,protege,Zona de ruido,compra,8.0,27265.48,"escalera: asegura +1,600 USD (+200 pts) · llegó a ir +2,008 USD (+251.0 pts) · stop de 27215.48 a 27265.48"
+2026-12-17 19:07:16,salida,Zona de ruido,venta,8.0,27262.58,"la cerró el servidor por stop · resultado +1,576.80 USD · deal 196803819"
