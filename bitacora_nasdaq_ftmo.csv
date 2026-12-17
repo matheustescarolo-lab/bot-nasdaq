@@ -301,3 +301,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-17 15:00:05,protege,Rango 30 min,venta,8.0,27006.78,"stop de seguridad en la orden pendiente (máx $2,370 desde su precio) · stop de 27033.73 a 27006.78 · orden 210838914"
 2026-12-17 15:02:24,cancela,Rango 30 min,venta,8.0,26710.52,orden pendiente cancelada: se llenó la del otro lado
 2026-12-17 15:02:24,entrada,Rango 30 min,compra,8.0,27033.18,"se llenó la orden pendiente del rango de 30 min (26,710.53–27,033.73) · deslizamiento -0.55 pts · stop 26,737.48 · posición 210838909"
+2026-12-17 15:07:30,protege,Zona de ruido,compra,8.0,27043.78,escalera: asegura +400 USD (+50 pts) · llegó a ir +803 USD (+100.4 pts) · stop de 26725.04 a 27043.78
