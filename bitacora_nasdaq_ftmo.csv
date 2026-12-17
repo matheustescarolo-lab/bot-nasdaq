@@ -303,3 +303,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-17 15:02:24,entrada,Rango 30 min,compra,8.0,27033.18,"se llenó la orden pendiente del rango de 30 min (26,710.53–27,033.73) · deslizamiento -0.55 pts · stop 26,737.48 · posición 210838909"
 2026-12-17 15:07:30,protege,Zona de ruido,compra,8.0,27043.78,escalera: asegura +400 USD (+50 pts) · llegó a ir +803 USD (+100.4 pts) · stop de 26725.04 a 27043.78
 2026-12-17 15:12:17,protege,Rango 30 min,compra,8.0,27033.18,break even · llegó a ir +640 USD (+80.0 pts) · stop de 26737.48 a 27033.18
+2026-12-17 15:24:29,salida,Zona de ruido,venta,8.0,27043.73,la cerró el servidor por stop · resultado +399.60 USD · deal 196735514
