@@ -376,3 +376,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 17:54:02,contexto,,,,,"09:00 Revised UoM Consumer Sentiment, 09:00 Revised UoM Inflation Expectations · reportaron ayer: [] · hoy: [] / [] · VIX 17.9"
 2026-12-18 17:54:02,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
 2026-12-18 17:54:02,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
+2026-12-18 18:00:00,entrada,Zona de ruido,compra,8.0,27700.42,"cerró fuera de la zona de ruido · chequeo 13:00 NY: cierre 27,697.59 · zona 27,040.82–27,670.87 · VWAP 27,594.78 · stop 27,419.86 · deslizamiento +3.60 pts · vs cierre del chequeo 27,697.59: +2.83 pts · orden 404247113"
