@@ -367,3 +367,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 15:24:31,entrada,Rango 30 min,compra,8.0,27473.47,"se llenó la orden pendiente del rango de 30 min (27,233.65–27,473.46) · deslizamiento +0.01 pts · stop 27,233.65 · posición 404108124"
 2026-12-18 15:45:51,protege,Rango 30 min,compra,8.0,27473.47,break even · llegó a ir +616 USD (+77.0 pts) · stop de 27233.65 a 27473.47
 2026-12-18 16:30:02,entrada,Zona de ruido,compra,8.0,27673.40,"cerró fuera de la zona de ruido · chequeo 11:30 NY: cierre 27,671.95 · zona 27,096.67–27,614.80 · VWAP 27,483.74 · stop 27,396.45 · deslizamiento +0.22 pts · vs cierre del chequeo 27,671.95: +1.45 pts · orden 404196251"
+2026-12-18 17:01:17,protege,Zona de ruido,compra,8.0,27723.40,escalera: asegura +400 USD (+50 pts) · llegó a ir +812 USD (+101.5 pts) · stop de 27396.45 a 27723.40
