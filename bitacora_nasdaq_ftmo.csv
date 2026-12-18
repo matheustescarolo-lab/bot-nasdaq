@@ -337,3 +337,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 15:53:26,reconexion,,,,,MT5 se había desconectado; reconectado
 2026-12-18 16:30:01,entrada,Zona de ruido,compra,8.0,27683.38,"cerró fuera de la zona de ruido · chequeo 11:30 NY: cierre 27,678.43 · zona 27,099.96–27,622.95 · VWAP 27,484.44 · stop 27,406.55 · deslizamiento +0.00 pts · vs cierre del chequeo 27,678.43: +4.95 pts · orden 211239814"
 2026-12-18 17:01:16,protege,Zona de ruido,compra,8.0,27730.68,escalera: asegura +400 USD (+50 pts) · llegó a ir +804 USD (+100.5 pts) · stop de 27406.55 a 27730.68
+2026-12-18 17:41:24,salida,Zona de ruido,venta,8.0,27729.98,la cerró el servidor por stop · resultado +394.40 USD · deal 197096599
