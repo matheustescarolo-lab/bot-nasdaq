@@ -363,3 +363,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 14:49:01,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
 2026-12-18 15:00:03,pendiente,Rango 30 min,compra,8.0,27473.47,"compra si rompe arriba del rango de 30 min (27,233.65–27,473.46) · stop 27,233.65 · orden 404108124"
 2026-12-18 15:00:03,pendiente,Rango 30 min,venta,8.0,27233.64,"venta si rompe abajo del rango de 30 min (27,233.65–27,473.46) · stop 27,473.46 · orden 404108131"
+2026-12-18 15:24:31,cancela,Rango 30 min,venta,8.0,27233.64,orden pendiente cancelada: se llenó la del otro lado
+2026-12-18 15:24:31,entrada,Rango 30 min,compra,8.0,27473.47,"se llenó la orden pendiente del rango de 30 min (27,233.65–27,473.46) · deslizamiento +0.01 pts · stop 27,233.65 · posición 404108124"
