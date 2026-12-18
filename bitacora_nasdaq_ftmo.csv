@@ -339,3 +339,10 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 17:01:16,protege,Zona de ruido,compra,8.0,27730.68,escalera: asegura +400 USD (+50 pts) · llegó a ir +804 USD (+100.5 pts) · stop de 27406.55 a 27730.68
 2026-12-18 17:41:24,salida,Zona de ruido,venta,8.0,27729.98,la cerró el servidor por stop · resultado +394.40 USD · deal 197096599
 2026-12-18 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-18 17:53:26,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-18 17:53:27,sombra,,,,,"ayer cerró en el 100% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-18 17:53:27,tamaño,,,,,volatilidad 14 días 1.96% vs normal 1.46% → peso 0.75 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-18 17:53:27,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 103,218.32 · FTMO fase 1 · meta del día +8,869 · freno en equity 96,581 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-18 17:53:27,contexto,,,,,"09:00 Revised UoM Consumer Sentiment, 09:00 Revised UoM Inflation Expectations · reportaron ayer: [] · hoy: [] / [] · VIX 17.9"
+2026-12-18 17:53:27,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
+2026-12-18 17:53:27,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
