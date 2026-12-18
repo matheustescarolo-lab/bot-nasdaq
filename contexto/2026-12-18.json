@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-18",
- "generado_ny": "2026-12-18 09:45",
+ "generado_ny": "2026-12-18 12:50",
  "errores": {
   "reportes_ayer": "TimeoutError: The read operation timed out",
   "reportes_hoy": "TimeoutError: The read operation timed out"
@@ -26,16 +26,28 @@
  "reportes_ayer": null,
  "reportes_hoy": null,
  "titulares": [
+  "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry",
+  "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
   "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-  "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
-  "Airlines bet on the rich like never before to fuel profits for years to come",
-  "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction",
+  "Critics panned ‘Avengers: Doomsday.’ The real test comes after opening weekend",
+  "Lawsuit seeks to undo Trump name change of Lake Ontario to 'Lake America' ",
   "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-  "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
-  "Inside Wealth: Family offices butt heads as they try to boost headcount",
-  "CD sales are surging — here's why Gen Z are driving a physical music revival"
+  "Google launches Gemini Helium AI model that can cut coding costs",
+  "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction"
  ],
  "trump": [
+  {
+   "hora": "Fri, 18 Dec 2026 16:34:16 +0000",
+   "texto": "The Farm Bill just passed by 88 to 9 in the Senate, after a Big Win of 376 to 43 in the House — Great news for our Farmers! I got our first Farm Bill done, in December of 2018, after the previous President, Barack Hussein Obama, was unable to get it passed. Such a Great Honor to be the first President since Ronald Reagan to have now had two Farm Bills passed, and soon to be signed. A strong Bipart",
+   "enlace": "https://www.trumpstruth.org/statuses/43985",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Fri, 18 Dec 2026 16:18:44 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/43984",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Fri, 18 Dec 2026 12:10:20 +0000",
    "texto": "Trump's squeeze on Cuba produces 709 pardons, and a warning for the Castros:   https://  justthenews.com/government/whi  te-house/trumps-squeeze-cuba-produces-709-pardons-and-warning-castros",
@@ -143,39 +155,27 @@
    "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117798650705900310 Today was a beautiful day for thousands of families in Ukraine and Russia. Over the past two days, 2,004 prisoners of war have been returned home as part of the largest prisoner exchange since this terrible War began, with another 1,400 to follow before the end of the year.  Thank you to President Putin and President Zel",
    "enlace": "https://www.trumpstruth.org/statuses/43964",
    "habla_de_mercado": true
-  },
-  {
-   "hora": "Wed, 16 Dec 2026 23:46:02 +0000",
-   "texto": "View image    View image    View image",
-   "enlace": "https://www.trumpstruth.org/statuses/43963",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 16 Dec 2026 23:36:25 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117798605415313916    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/43961",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27589.75,
+  "precio": 28009.5,
   "cierre_anterior": 27385.75,
-  "cambio": 0.007449129565558765
+  "cambio": 0.02277644395351608
  },
  "sp_futuro": {
-  "precio": 7259.0,
+  "precio": 7360.0,
   "cierre_anterior": 7196.25,
-  "cambio": 0.00871981935035615
+  "cambio": 0.02275490706965444
  },
  "vix": {
-  "precio": 20.19,
+  "precio": 17.9,
   "cierre_anterior": 20.3799991607666,
-  "cambio": -0.009322824759108284
+  "cambio": -0.12168789317424666
  },
  "vix9d": {
-  "precio": 19.48,
+  "precio": 15.4,
   "cierre_anterior": 19.479999542236328,
-  "cambio": 2.3499162393747497e-08
+  "cambio": -0.2094455666382392
  },
  "dealers": {
   "fecha": "2026-12-17",
@@ -200,8 +200,8 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.007449129565558765,
-  "vix": 20.19,
+  "gap_nasdaq_futuro": 0.02277644395351608,
+  "vix": 17.9,
   "vix9d_vix": 0.956,
   "dix_pct": 0.26,
   "gex_pct": 0.26,
