@@ -1,6 +1,6 @@
 # Sombra de D4 (no opera)
 
-Actualizado con datos de Tickmill hasta 2026-12-11. Regla y supuestos en `d4_sombra.py`.
+Actualizado con datos de Tickmill hasta 2026-12-18. Regla y supuestos en `d4_sombra.py`.
 
 - **Sombra oficial (desde 2026-12-14):** sin operaciones todavía
 - **Historia Tickmill 2025-07 → 2026-12-13 (ya vista con Dukascopy: solo control de ejecución):** 17 operaciones · suma $3,804 · promedio $+224 · aciertos 71% · t +1.62 · spread medio 0.72 pts · peor $-860
