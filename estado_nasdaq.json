@@ -54,7 +54,7 @@
  "dia": {
   "fecha": "2026-12-21",
   "eq_inicio": 55327.9,
-  "min_eq": 55327.9,
+  "min_eq": 54112.06,
   "cerrado": false,
   "quemado": false,
   "meta": 3213.199999999997,
@@ -62,13 +62,14 @@
   "obj": 58491.1,
   "sombra_50k": {
    "eq_inicio": 53418.4,
-   "min_eq": 53418.4,
+   "min_eq": 52810.48,
    "fijo": null,
    "quemado": false,
    "meta": 1606.5999999999985,
    "piso": 50918.4,
    "obj": 55000.0
-  }
+  },
+  "salidas_srv": []
  },
  "ftmo_50k": {
   "fase": 1,
