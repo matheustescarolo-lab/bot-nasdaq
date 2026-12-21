@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "generado_ny": "2026-12-21 09:45",
+ "generado_ny": "2026-12-21 12:50",
  "errores": {
   "reportes_ayer": "TimeoutError: The read operation timed out",
   "reportes_hoy": "TimeoutError: The read operation timed out"
@@ -10,15 +10,21 @@
  "reportes_hoy": null,
  "titulares": [
   "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-  "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+  "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
   "OpenAI launches Voyager, bringing advanced models and capabilities to select companies ",
-  "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
-  "Duke signs jersey patch deal with AI startup Serval ",
-  "Treasury yields rise as holiday-shortened week begins ",
-  "Higher yields are only half the story. Why bond pros see more upside in 2027",
-  "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations"
+  "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
+  "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
+  "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+  "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
+  "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents"
  ],
  "trump": [
+  {
+   "hora": "Mon, 21 Dec 2026 16:30:19 +0000",
+   "texto": "We’re about to win the war with Iran, and the Democrats want to stop all military funding. How does that work??? President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/44031",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Mon, 21 Dec 2026 14:30:45 +0000",
    "texto": "Iran is losing badly and desperate to surrender, or make a deal, and the Democrats have just given them a “Hope Certificate” by, incredibly, blocking the annual Defense Authorization Bill. This move will cost us time and lives. But have no fear. We will WIN regardless of the Democrat’s Obstruction. Iran will never have a Nuclear Weapon!!! President DONALD J. TRUMP",
@@ -132,33 +138,27 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/44011",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 21:18:00 +0000",
-   "texto": "I am pleased to announce that, as of this moment, every Senator and Congressman/woman, who voted to IMPEACH your favorite President, DONALD J. TRUMP (ME!), with the exception of one of the Worst Senators in the History of the United States Senate, Lisa Murkowski (and that’s only because I haven’t had my shot at her yet, but that will take place in two years — I have done more for Alaska than any o",
-   "enlace": "https://www.trumpstruth.org/statuses/44012",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28237.75,
+  "precio": 28135.5,
   "cierre_anterior": 27370.6796875,
-  "cambio": 0.031678800906649984
+  "cambio": 0.027943051514693895
  },
  "sp_futuro": {
-  "precio": 7422.0,
+  "precio": 7409.75,
   "cierre_anterior": 7215.06005859375,
-  "cambio": 0.028681665810912582
+  "cambio": 0.026983828246080588
  },
  "vix": {
-  "precio": 17.33,
+  "precio": 17.63,
   "cierre_anterior": 17.389999389648438,
-  "cambio": -0.0034502237926560264
+  "cambio": 0.01380107065986591
  },
  "vix9d": {
-  "precio": 14.29,
+  "precio": 15.44,
   "cierre_anterior": 14.289999961853027,
-  "cambio": 2.6694872978794137e-09
+  "cambio": 0.08047586012714358
  },
  "dealers": {
   "fecha": "2026-12-18",
@@ -183,12 +183,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.031678800906649984,
-  "vix": 17.33,
+  "gap_nasdaq_futuro": 0.027943051514693895,
+  "vix": 17.63,
   "vix9d_vix": 0.822,
   "dix_pct": 0.82,
   "gex_pct": 0.9,
   "fondos_semana": "aumentaron fuerte",
-  "trump_posts_de_mercado": 5
+  "trump_posts_de_mercado": 6
  }
 }
