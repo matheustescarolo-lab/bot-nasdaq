@@ -365,3 +365,10 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-21 15:02:58,cancela,Rango 30 min,compra,8.0,28042.84,orden pendiente cancelada: se llenó la del otro lado
 2026-12-21 15:02:58,entrada,Rango 30 min,venta,8.0,27716.23,"se llenó la orden pendiente del rango de 30 min (27,719.73–28,042.83) · deslizamiento +3.50 pts · stop 28,042.83 · posición 211583018"
 2026-12-21 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-21 17:52:53,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-21 17:52:53,sombra,,,,,"ayer cerró en el 100% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-21 17:52:53,tamaño,,,,,volatilidad 14 días 2.00% vs normal 1.47% → peso 0.74 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-21 17:52:53,inicio,,,,,"tramo de la tarde · US100.cash · 8 lotes por estrategia (≈4 MNQ) · equity 104,386.32 · FTMO fase 1 · meta del día +4,861 · freno en equity 100,589 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-21 17:52:53,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 17.63
+2026-12-21 17:52:53,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
+2026-12-21 17:52:53,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
