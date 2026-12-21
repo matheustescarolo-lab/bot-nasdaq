@@ -383,3 +383,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-18 20:55:01,salida,Rango 30 min,venta,8.0,27829.92,"cierre del día (15:55 NY) · entró a 27473.47 · resultado aprox. +2,851.60 USD · posición 404108124"
 2026-12-18 20:55:01,salida,Zona de ruido,venta,8.0,27830.30,cierre del día (15:55 NY) · entró a 27771.35 · resultado aprox. +471.60 USD · posición 404288435
 2026-12-18 20:55:01,resumen,,,,,"📊 Update del bot Nasdaq (reglas FTMO) — 18-12-2026 | 💰 Cuenta: $55,327.90 | • Rango 30 min: 1 operación(es) · +2,851.60 USD | • Zona de ruido: 3 operación(es) · +1,271.60 USD | 🧮 Total del día: +4,123.20 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🎯 Reto FTMO fase 1 · día 16 · lleva +6,837 de +10,000 · margen mañana $5,000 | 🪩 Sombra FTMO 50K (0.5×) fase 1 · día 16 · hoy +2,062 · lleva +3,418 de +5,000 · margen mañana $2,500 | ⚠️ Contexto incompleto hoy (reportes_ayer, reportes_hoy): el filtro de Fed/gigantes pudo no ver eventos | ✅ Sin errores"
+2026-12-21 14:48:47,sombra,,,,,"ayer cerró en el 100% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-21 14:48:47,tamaño,,,,,volatilidad 14 días 2.00% vs normal 1.47% → peso 0.74 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-21 14:48:47,inicio,,,,,"tramo de la mañana · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 55,327.90 · FTMO fase 1 · meta del día +3,213 · freno en equity 50,728 · cuenta demo · trabaja hasta las 12:50 NY"
+2026-12-21 14:48:47,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 17.33
+2026-12-21 14:48:47,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
+2026-12-21 14:48:47,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
