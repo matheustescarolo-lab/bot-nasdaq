@@ -45,8 +45,8 @@
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 48491.1,
-  "cierre_prev": 55327.9,
-  "dias": 16,
+  "cierre_prev": 54071.34,
+  "dias": 17,
   "listo": false,
   "login": "d4b0cc700447",
   "etapa": "reto"
@@ -54,32 +54,33 @@
  "dia": {
   "fecha": "2026-12-21",
   "eq_inicio": 55327.9,
-  "min_eq": 54112.06,
-  "cerrado": false,
+  "min_eq": 54020.3,
+  "cerrado": true,
   "quemado": false,
   "meta": 3213.199999999997,
   "piso": 50327.9,
   "obj": 58491.1,
   "sombra_50k": {
    "eq_inicio": 53418.4,
-   "min_eq": 52810.48,
+   "min_eq": 52764.6,
    "fijo": null,
    "quemado": false,
    "meta": 1606.5999999999985,
    "piso": 50918.4,
    "obj": 55000.0
   },
-  "salidas_srv": []
+  "salidas_srv": [],
+  "resumido": "2026-12-21"
  },
  "ftmo_50k": {
   "fase": 1,
   "inicio": "2026-11-19",
   "base": 50000.0,
-  "eq": 53418.4,
-  "cierre_prev": 53418.4,
-  "dias": 16,
+  "eq": 52790.12,
+  "cierre_prev": 52790.12,
+  "dias": 17,
   "listo": false,
-  "ultimo": "2026-12-18"
+  "ultimo": "2026-12-21"
  },
  "historial_ftmo_50k": []
 }
