@@ -394,3 +394,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-21 15:02:59,cancela,Rango 30 min,compra,8.0,28044.80,orden pendiente cancelada: se llenó la del otro lado
 2026-12-21 15:02:59,entrada,Rango 30 min,venta,8.0,27721.90,"se llenó la orden pendiente del rango de 30 min (27,721.91–28,044.79) · deslizamiento +0.01 pts · stop 28,044.79 · posición 405111451"
 2026-12-21 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-21 17:54:14,sombra,,,,,"ayer cerró en el 100% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-21 17:54:14,tamaño,,,,,volatilidad 14 días 2.00% vs normal 1.47% → peso 0.74 · hoy: rango 30 min 4 MNQ (8 lotes) · zona de ruido 4 MNQ (8 lotes)
+2026-12-21 17:54:14,inicio,,,,,"tramo de la tarde · USTEC · 8 lotes por estrategia (≈4 MNQ) · equity 54,441.66 · FTMO fase 1 · meta del día +3,213 · freno en equity 50,728 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-21 17:54:14,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 17.63
+2026-12-21 17:54:14,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
+2026-12-21 17:54:14,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
