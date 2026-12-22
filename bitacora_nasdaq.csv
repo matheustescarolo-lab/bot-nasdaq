@@ -420,3 +420,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-22 17:54:48,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
 2026-12-22 17:54:48,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
 2026-12-22 18:00:01,salida,Zona de ruido,compra,10.0,27361.45,"salió de la zona · chequeo 13:00 NY: cierre 27,358.58 · zona 27,300.37–28,172.24 · VWAP 27,409.35 · entró a 27293.59 · resultado aprox. -678.60 USD · posición 406009192"
+2026-12-22 18:23:20,salida,Rango 30 min,compra,10.0,27402.24,la cerró el servidor por stop · resultado +0.00 USD · deal 338397665
