@@ -1,0 +1,22 @@
+name: Reportes de gigantes desde la SEC (una vez, investigación)
+# Solo en la rama gigantes-enero, sin horario. No opera ni toca main. Autorizado por Matheus el 23-dic-2026.
+on:
+  push:
+    branches: [gigantes-enero]
+    paths: ['investigacion/gigantes_enero/orden.txt']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 investigacion/gigantes_enero/bajar_sec.py
+        env:
+          SEC_CONTACTO: ${{ secrets.SEC_CONTACTO }}
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add investigacion/gigantes_enero/reportes_sec.csv
+          git commit -q -m "Reportes de gigantes 2011-2026 desde la SEC"
+          git push -q origin HEAD:gigantes-enero
