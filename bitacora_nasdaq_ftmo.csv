@@ -380,3 +380,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-22 14:47:55,contexto,,,,,09:00 CB Consumer Confidence · reportaron ayer: [] · hoy: [] / [] · VIX 17.54
 2026-12-22 14:47:55,aviso,,,,,contexto incompleto (reportes_ayer): TimeoutError: The read operation timed out
 2026-12-22 14:47:55,aviso,,,,,contexto incompleto (reportes_hoy): TimeoutError: The read operation timed out
+2026-12-22 15:00:07,pendiente,Rango 30 min,compra,10.0,27565.64,"compra si rompe arriba del rango de 30 min (27,399.13–27,565.63) · stop 27,399.13 · orden 211920202"
+2026-12-22 15:00:07,pendiente,Rango 30 min,venta,10.0,27399.12,"venta si rompe abajo del rango de 30 min (27,399.13–27,565.63) · stop 27,565.63 · orden 211920208"
