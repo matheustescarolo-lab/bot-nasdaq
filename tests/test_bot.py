@@ -1,6 +1,8 @@
 """Pruebas unitarias sin necesidad de MetaTrader 5 (corren en Linux/Windows en cada push)."""
 import datetime as dt
 import json
+import os
+import re
 import sys
 import csv, types
 import unittest
@@ -1185,16 +1187,133 @@ class TestBotLogica(unittest.TestCase):
         import contexto
         with patch.object(contexto, 'bajar', return_value=b'{"status": {"rCode": 400}}'):
             with self.assertRaises(ValueError):
-                contexto.reportes(dt.date(2026, 12, 1))
+                contexto.reportes_nasdaq(dt.date(2026, 12, 1))
         with patch.object(contexto, 'bajar', return_value=b'{"data": null, "status": {"rCode": 400}}'):   # AUDIT_017 A4
             with self.assertRaises(ValueError):
-                contexto.reportes(dt.date(2026, 12, 1))
+                contexto.reportes_nasdaq(dt.date(2026, 12, 1))
         contexto.REPORTES_FILAS.clear()
         datos = b'{"data": {"rows": [{"symbol": "AVGO", "time": "time-after-hours"}, {"symbol": "XYZ"}]}}'
         with patch.object(contexto, 'bajar', return_value=datos):
-            r = contexto.reportes(dt.date(2026, 12, 10))
+            r = contexto.reportes_nasdaq(dt.date(2026, 12, 10))
         self.assertEqual([x['simbolo'] for x in r], ['AVGO'])
         self.assertEqual(contexto.REPORTES_FILAS['2026-12-10'], 2)
+
+    def _sec(self, filas):
+        """Respuesta de EDGAR de mentira: filas = [(form, items, acceptanceDateTime en UTC)]."""
+        return json.dumps(dict(filings=dict(recent=dict(form=[f[0] for f in filas], items=[f[1] for f in filas], acceptanceDateTime=[f[2] for f in filas])))).encode()
+
+    def _limpia_contexto(self):
+        import contexto
+        for x in (contexto.REPORTES_FILAS, contexto.FUENTE_REPORTES, contexto.FALLO_NASDAQ, contexto.SEC_CACHE, contexto.SEC_FALLAS, contexto.SEC_INICIO):
+            x.clear()
+        p = patch.dict(os.environ, SEC_CONTACTO='Prueba prueba@example.com'); p.start(); self.addCleanup(p.stop)
+        return contexto
+
+    def _con_sec(self, contexto, datos, nasdaq=TimeoutError('The read operation timed out')):
+        """nasdaq.com falla y la SEC responde `datos` (dict símbolo → filas; las demás, vacías). Una excepción como valor hace fallar a esa empresa."""
+        import io
+        por_cik = {f'CIK{v:010d}': k for k, v in contexto.CIK.items()}
+        def abrir(req, timeout=0):
+            v = datos.get(por_cik[re.search(r'CIK\d{10}', req.full_url).group(0)], [])
+            if isinstance(v, Exception):
+                raise v
+            return io.BytesIO(self._sec(v))
+        return patch.object(contexto, 'bajar', side_effect=nasdaq), patch.object(contexto.urllib.request, 'urlopen', side_effect=abrir), patch.object(contexto.time, 'sleep')
+
+    def test_sec_respalda_a_nasdaq(self):
+        # casos reales: NFLX 20-ene-2026 16:01 NY, AVGO 9-dic-2026, entregas de Tesla 2-oct-2026, Costco 23-sep-2022 13:38 (trámite tardío)
+        c = self._limpia_contexto()
+        datos = dict(NFLX=[('8-K', '2.02,9.01', '2026-01-20T21:01:20.000Z')], TSLA=[('8-K', '2.02,9.01', '2026-10-02T13:04:00.000Z'), ('8-K', '2.02,9.01', '2026-01-28T21:05:00.000Z')],
+                     COST=[('8-K', '2.02,9.01', '2022-09-23T17:38:00.000Z')], ASML=[('6-K', '', '2026-01-28T11:03:31.000Z'), ('6-K', '', '2026-04-23T12:47:08.000Z')],
+                     PLTR=[('8-K', '2.02,9.01', '2022-05-09T10:50:00.000Z')], AAPL=[('8-K', '5.02', '2026-01-28T21:30:00.000Z')])
+        p = self._con_sec(c, datos)
+        with p[0] as bajar, p[1] as abrir, p[2]:
+            self.assertEqual([(r['simbolo'], r['hora']) for r in c.reportes(dt.date(2026, 1, 20))], [('NFLX', 'time-after-hours')])
+            self.assertEqual(sorted((r['simbolo'], r['hora']) for r in c.reportes(dt.date(2026, 1, 28))), [('ASML', 'time-pre-market'), ('TSLA', 'time-after-hours')])
+            self.assertEqual(c.reportes(dt.date(2026, 10, 2)), [])       # entregas de Tesla: no es el reporte
+            self.assertEqual(c.reportes(dt.date(2022, 9, 23)), [])       # en plena sesión: no
+            self.assertEqual(c.reportes(dt.date(2026, 4, 23)), [])       # 6-K de la asamblea de ASML: no
+            self.assertEqual([r['hora'] for r in c.reportes(dt.date(2022, 5, 9))], ['time-pre-market'])
+            self.assertEqual(bajar.call_count, 1)                          # nasdaq.com se intenta una sola vez
+            self.assertEqual(abrir.call_count, len(c.CIK))                 # una descarga por empresa
+        self.assertEqual(set(c.FUENTE_REPORTES.values()), {'sec.gov'})
+
+    def test_sin_contacto_no_se_consulta_a_la_sec(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, {})
+        with patch.dict(os.environ, SEC_CONTACTO=''), p[0], p[1] as abrir, p[2]:
+            with self.assertRaisesRegex(RuntimeError, 'SEC_CONTACTO'):
+                c.reportes(dt.date(2026, 1, 20))
+            self.assertEqual(abrir.call_count, 0)
+
+    def test_sec_manda_el_contacto_y_no_lo_filtra(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, {k: OSError('403') for k in c.CIK})
+        with p[0], p[1] as abrir, p[2]:
+            with self.assertRaises(RuntimeError) as e:
+                c.reportes(dt.date(2026, 1, 20))
+        self.assertEqual(abrir.call_args[0][0].get_header('User-agent'), 'Prueba prueba@example.com')
+        self.assertNotIn('example.com', str(e.exception))
+
+    def test_sec_horario_de_verano(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, dict(NVDA=[('8-K', '2.02,9.01', '2026-08-26T20:20:00.000Z')], MSFT=[('8-K', '2.02', '2026-07-30T01:00:00.000Z')]))
+        with p[0], p[1], p[2]:
+            self.assertEqual([r['simbolo'] for r in c.reportes(dt.date(2026, 8, 26))], ['NVDA'])     # 16:20 en verano
+            self.assertEqual([r['simbolo'] for r in c.reportes(dt.date(2026, 7, 29))], ['MSFT'])     # 21:00 NY = día siguiente en UTC
+
+    def test_si_fallan_las_dos_fuentes_queda_error(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, {k: OSError('403') for k in c.CIK})
+        with p[0], p[1] as abrir, p[2]:
+            with self.assertRaises(RuntimeError):
+                c.reportes(dt.date(2026, 1, 20))
+            self.assertEqual(abrir.call_count, 3)                          # caída general: no gasta 14 esperas
+            with self.assertRaises(RuntimeError):
+                c.reportes(dt.date(2026, 1, 21))
+
+    def test_sec_lenta_respeta_el_plazo(self):
+        # AUDIT_002: la SEC responde a la primera y se cuelga con el resto (10 s cada una): se corta al agotar el plazo y las demás quedan como falla
+        c = self._limpia_contexto()
+        reloj = [0.0]
+        p = self._con_sec(c, {})
+        real = p[1].kwargs['side_effect']
+        def lenta(req, timeout=0):
+            if f'{c.CIK["NVDA"]:010d}' in req.full_url:
+                return real(req, timeout)
+            reloj[0] += timeout; raise TimeoutError('lenta')
+        with p[0], patch.object(c.urllib.request, 'urlopen', side_effect=lenta) as abrir, p[2], patch.object(c.time, 'monotonic', side_effect=lambda: reloj[0]):
+            self.assertEqual(c.reportes(dt.date(2026, 1, 20)), [])
+            self.assertLessEqual(reloj[0], c.SEC_PLAZO + 10)
+            n = abrir.call_count
+            c.reportes(dt.date(2026, 1, 21))
+            self.assertEqual(abrir.call_count, n)                          # la segunda fecha no vuelve a esperar
+        self.assertEqual(set(c.SEC_FALLAS), set(c.CIK) - {'NVDA'})         # main() lo anota como «no se sabe si reportaron»
+
+    def test_sec_puntos_con_espacios(self):
+        import contexto
+        self.assertTrue(contexto.es_reporte_sec('AAPL', '8-K', '9.01, 2.02', dt.datetime(2026, 1, 29, 16, 30)))
+        self.assertFalse(contexto.es_reporte_sec('AAPL', '8-K', '12.02', dt.datetime(2026, 1, 29, 16, 30)))
+
+    def test_sec_parcial_avisa_que_empresa_falto(self):
+        import tempfile
+        c = self._limpia_contexto()
+        hoy = dt.datetime.now(c.NY).date(); ayer = c.anterior_habil(hoy)
+        t = dt.datetime.combine(ayer, dt.time(16, 5), c.NY).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        p = self._con_sec(c, dict(NVDA=[('8-K', '2.02,9.01', t)], AMD=OSError('timeout')))
+        with tempfile.TemporaryDirectory() as d, p[0], p[1], p[2], patch.object(c, 'HERE', d), patch.object(c, 'feriados_bolsa', return_value=set()), patch('builtins.print'):
+            ayer2 = c.anterior_habil(hoy, set())
+            c.main(); x = json.load(open(os.path.join(d, 'contexto', 'hoy.json'), encoding='utf-8'))
+        if ayer2 == ayer:
+            self.assertEqual(x['marcas']['gigantes_reportaron_ayer_tras_cierre'], ['NVDA'])
+        self.assertIn('AMD', x['errores']['reportes']); self.assertNotIn('reportes_ayer', x['errores'])
+        self.assertIn('TimeoutError', x['reportes_nasdaq_fallo'])
+
+    def test_si_nasdaq_responde_no_se_usa_la_sec(self):
+        c = self._limpia_contexto()
+        with patch.object(c, 'bajar', return_value=b'{"data": {"rows": [{"symbol": "AVGO", "time": "time-after-hours"}]}}'), patch.object(c.urllib.request, 'urlopen', side_effect=AssertionError):
+            self.assertEqual([r['simbolo'] for r in c.reportes(dt.date(2026, 12, 9))], ['AVGO'])
+        self.assertEqual(c.FUENTE_REPORTES['2026-12-09'], 'nasdaq.com')
 
     def test_resumen_cuenta_contexto_incompleto(self):
         # AUDIT_017 A7: los avisos de «contexto incompleto» se cuentan aparte para que el resumen no diga solo «Sin errores»

@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python contexto.py
+        env:
+          SEC_CONTACTO: ${{ secrets.SEC_CONTACTO }}
       - run: cat contexto/hoy.json

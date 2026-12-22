@@ -35,6 +35,8 @@ jobs:
         with:
           ref: main
       - run: python3 contexto.py
+        env:
+          SEC_CONTACTO: ${{ secrets.SEC_CONTACTO }}       # nombre y correo que exige la SEC; el repo es público
       - uses: actions/upload-artifact@v4
         with:
           name: contexto
@@ -163,6 +165,8 @@ jobs:
         if: env.SALTAR != '1'
         continue-on-error: true
         timeout-minutes: 3
+        env:
+          SEC_CONTACTO: ${{ secrets.SEC_CONTACTO }}
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path contexto | Out-Null
