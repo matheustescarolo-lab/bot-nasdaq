@@ -1206,6 +1206,7 @@ class TestBotLogica(unittest.TestCase):
         import contexto
         for x in (contexto.REPORTES_FILAS, contexto.FUENTE_REPORTES, contexto.FALLO_NASDAQ, contexto.SEC_CACHE, contexto.SEC_FALLAS):
             x.clear()
+        p = patch.dict(os.environ, SEC_CONTACTO='Prueba prueba@example.com'); p.start(); self.addCleanup(p.stop)
         return contexto
 
     def _con_sec(self, contexto, datos, nasdaq=TimeoutError('The read operation timed out')):
@@ -1236,6 +1237,23 @@ class TestBotLogica(unittest.TestCase):
             self.assertEqual(bajar.call_count, 1)                          # nasdaq.com se intenta una sola vez
             self.assertEqual(abrir.call_count, len(c.CIK))                 # una descarga por empresa
         self.assertEqual(set(c.FUENTE_REPORTES.values()), {'sec.gov'})
+
+    def test_sin_contacto_no_se_consulta_a_la_sec(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, {})
+        with patch.dict(os.environ, SEC_CONTACTO=''), p[0], p[1] as abrir, p[2]:
+            with self.assertRaisesRegex(RuntimeError, 'SEC_CONTACTO'):
+                c.reportes(dt.date(2026, 1, 20))
+            self.assertEqual(abrir.call_count, 0)
+
+    def test_sec_manda_el_contacto_y_no_lo_filtra(self):
+        c = self._limpia_contexto()
+        p = self._con_sec(c, {k: OSError('403') for k in c.CIK})
+        with p[0], p[1] as abrir, p[2]:
+            with self.assertRaises(RuntimeError) as e:
+                c.reportes(dt.date(2026, 1, 20))
+        self.assertEqual(abrir.call_args[0][0].get_header('User-agent'), 'Prueba prueba@example.com')
+        self.assertNotIn('example.com', str(e.exception))
 
     def test_sec_horario_de_verano(self):
         c = self._limpia_contexto()
