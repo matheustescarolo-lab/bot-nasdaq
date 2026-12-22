@@ -22,3 +22,8 @@ Criterio en `PREREGISTRO.md` (commit db73644, subido antes de la descarga). Sali
 
 ## Qué se hace
 Nada en el bot. Regla del proyecto: solo se quita lo que resta. Se sigue midiendo en vivo en la temporada de enero y febrero, sabiendo que esos pocos días no bastarán para decidir.
+
+## Auditoría de Neon (AUDIT_004: APROBADO CON CAMBIOS) y auditoría de Claude a Neon
+- **B1 (rutas fijas en `recalculo.py`): corregido.**
+- Su lectura del signo en `bot_nasdaq.py:982` es correcta.
+- **Neon no vio** que el azar del placebo reparte los días sueltos, y los reportes vienen en racimos. Repetido corriendo el calendario entero: percentil 47% (lista del bot) y 62% (lista de época). El veredicto no cambia.
