@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-22",
- "generado_ny": "2026-12-22 09:45",
+ "generado_ny": "2026-12-22 12:50",
  "errores": {
   "reportes_ayer": "TimeoutError: The read operation timed out",
   "reportes_hoy": "TimeoutError: The read operation timed out"
@@ -19,15 +19,27 @@
  "reportes_hoy": null,
  "titulares": [
   "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+  "Nvidia credit rating cut by S&P Global due to ‘potential export-control violations’ and ‘executive oversight’",
+  "Senate Democrat calls Hegseth to testify before Congress on Iran war",
   "Chip stocks fall after House passes bill tightening AI export controls",
+  "Kevin Durant lawyer says Nike ‘will have to answer’ for terminating NBA star’s lifetime contract",
   "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
   "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
-  "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
-  "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-  "Capital One to buy Cars.com for about $993 million",
-  "Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal "
+  "IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected"
  ],
  "trump": [
+  {
+   "hora": "Tue, 22 Dec 2026 17:31:03 +0000",
+   "texto": "The New York Times wrote another article trying to disparage my many Victories like Greenland, which is effectively a purchase for ZERO Dollars instead of the 10 Trillion Dollars which some say it’s worth or, Venezuela, which was a Complete and Total Victory, and which War has been paid for itself twenty times over, but they disparage in the sense that I say Iran would be as easy as Venezuela, whi",
+   "enlace": "https://www.trumpstruth.org/statuses/44039",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 22 Dec 2026 16:44:39 +0000",
+   "texto": "A Contract has just been signed by the Trump Library/Museum for the purchase of the Red Cross Building directly adjacent to the White House. Much like the White House itself, which was in very poor condition when I arrived, 23 months ago, and has now been brought to a level of physical excellence that it has never seen before, not even at its creation in 1792. The Red Cross Building needs a lot of",
+   "enlace": "https://www.trumpstruth.org/statuses/44038",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Tue, 22 Dec 2026 13:23:10 +0000",
    "texto": "Witness Bombshell: Political bias kept spy agencies from giving intel on China meddling to Trump:   https://  justthenews.com/accountability  /watchdogs/witness-bombshell-political-bias-kept-spy-agencies-giving-trump-china",
@@ -135,39 +147,27 @@
    "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117820317471515039 This is a big deal. Our Elections are rigged. Mail-In Votes, and much else, are out of control. Thank you to Jay Clayton! President DJT  Quoted  Donald J. Trump       View image",
    "enlace": "https://www.trumpstruth.org/statuses/44020",
    "habla_de_mercado": true
-  },
-  {
-   "hora": "Mon, 21 Dec 2026 02:46:29 +0000",
-   "texto": "RT   @ realDonaldTrump   I am pleased to announce that, as of this moment, every Senator and Congressman/woman, who voted to IMPEACH your favorite President, DONALD J. TRUMP (ME!), with the exception of one of the Worst Senators in the History of the United States Senate, Lisa Murkowski (and that’s only because I haven’t had my shot at her yet, but that will take place in two years — I have done m",
-   "enlace": "https://www.trumpstruth.org/statuses/44019",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 21 Dec 2026 02:24:53 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44018",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27791.25,
+  "precio": 27628.0,
   "cierre_anterior": 28177.5,
-  "cambio": -0.013707745541655547
+  "cambio": -0.01950137521071782
  },
  "sp_futuro": {
-  "precio": 7378.25,
+  "precio": 7353.75,
   "cierre_anterior": 7414.75,
-  "cambio": -0.004922620452476489
+  "cambio": -0.008226845139755246
  },
  "vix": {
-  "precio": 17.54,
+  "precio": 18.08,
   "cierre_anterior": 17.0,
-  "cambio": 0.03176470588235292
+  "cambio": 0.06352941176470583
  },
  "vix9d": {
-  "precio": 14.83,
+  "precio": 15.99,
   "cierre_anterior": 14.829999923706055,
-  "cambio": 5.14456810485342e-09
+  "cambio": 0.07821983022667878
  },
  "dealers": {
   "fecha": "2026-12-21",
@@ -192,12 +192,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.013707745541655547,
-  "vix": 17.54,
+  "gap_nasdaq_futuro": -0.01950137521071782,
+  "vix": 18.08,
   "vix9d_vix": 0.872,
   "dix_pct": 0.19,
   "gex_pct": 0.46,
   "fondos_semana": "aumentaron fuerte",
-  "trump_posts_de_mercado": 6
+  "trump_posts_de_mercado": 7
  }
 }
