@@ -1,24 +1,69 @@
 {
- "fecha": "2026-12-21",
- "generado_ny": "2026-12-21 12:50",
+ "fecha": "2026-12-22",
+ "generado_ny": "2026-12-22 09:45",
  "errores": {
   "reportes_ayer": "TimeoutError: The read operation timed out",
   "reportes_hoy": "TimeoutError: The read operation timed out"
  },
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "09:00",
+   "hora_ny": "10:00",
+   "evento": "CB Consumer Confidence",
+   "impacto": "Medium",
+   "estimado": "101.6",
+   "anterior": "103.3"
+  }
+ ],
  "reportes_ayer": null,
  "reportes_hoy": null,
  "titulares": [
-  "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
-  "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
-  "OpenAI launches Voyager, bringing advanced models and capabilities to select companies ",
-  "10-year Treasury retakes 5%. Here’s why it’s rising before the holidays",
-  "Trader who made $300 million timing March low makes new bullish S&P 500 bet",
-  "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
-  "'Dunesday' shattered domestic box office records but didn't live up to analysts' lofty expectations",
-  "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents"
+  "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+  "Chip stocks fall after House passes bill tightening AI export controls",
+  "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
+  "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
+  "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+  "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+  "Capital One to buy Cars.com for about $993 million",
+  "Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal "
  ],
  "trump": [
+  {
+   "hora": "Tue, 22 Dec 2026 13:23:10 +0000",
+   "texto": "Witness Bombshell: Political bias kept spy agencies from giving intel on China meddling to Trump:   https://  justthenews.com/accountability  /watchdogs/witness-bombshell-political-bias-kept-spy-agencies-giving-trump-china",
+   "enlace": "https://www.trumpstruth.org/statuses/44037",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Mon, 21 Dec 2026 22:28:05 +0000",
+   "texto": "The Corinthian Column top being hoisted into position at the new White House Ballroom. Very exciting! President DONALD J. TRUMP   View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44036",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 21 Dec 2026 22:27:50 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44032",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 21 Dec 2026 22:27:43 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44033",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 21 Dec 2026 22:27:37 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44034",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 21 Dec 2026 22:27:28 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44035",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 21 Dec 2026 16:30:19 +0000",
    "texto": "We’re about to win the war with Iran, and the Democrats want to stop all military funding. How does that work??? President DONALD J. TRUMP",
@@ -102,70 +147,34 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/44018",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 23:37:25 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44017",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 23:30:57 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44015",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 23:30:12 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44016",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 21:58:39 +0000",
-   "texto": "The Fake and totally Corrupt News Media refuses to write it, but the last several weeks have been among the most productive Legislative Sessions in the History of Congress. Long-awaited Bills, celebrated Bipartisan Reforms, and Generational Policy Victories, have all been enacted. Here are the highlights:  Nominations:    The Senate last night confirmed its 6th en bloc slate of Nominees — 103 Nomi",
-   "enlace": "https://www.trumpstruth.org/statuses/44014",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 21:37:43 +0000",
-   "texto": "Tariffs are bringing Companies from around the World back into the United States! President DONALD J. TRUMP  This Ontario company has been paying $500,000 a week in U.S. tariffs. Now it’s moving two production lines to Texas:   https://www.  thestar.com/business/weekly-u-  s-tariffs-of-500-000-could-force-this-niagara-packaging-manufacturer-to-relocate-some-production-to-texas/article_840f8b74-753",
-   "enlace": "https://www.trumpstruth.org/statuses/44013",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Sun, 20 Dec 2026 21:18:38 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44011",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28135.5,
-  "cierre_anterior": 27370.6796875,
-  "cambio": 0.027943051514693895
+  "precio": 27791.25,
+  "cierre_anterior": 28177.5,
+  "cambio": -0.013707745541655547
  },
  "sp_futuro": {
-  "precio": 7409.75,
-  "cierre_anterior": 7215.06005859375,
-  "cambio": 0.026983828246080588
+  "precio": 7378.25,
+  "cierre_anterior": 7414.75,
+  "cambio": -0.004922620452476489
  },
  "vix": {
-  "precio": 17.63,
-  "cierre_anterior": 17.389999389648438,
-  "cambio": 0.01380107065986591
+  "precio": 17.54,
+  "cierre_anterior": 17.0,
+  "cambio": 0.03176470588235292
  },
  "vix9d": {
-  "precio": 15.44,
-  "cierre_anterior": 14.289999961853027,
-  "cambio": 0.08047586012714358
+  "precio": 14.83,
+  "cierre_anterior": 14.829999923706055,
+  "cambio": 5.14456810485342e-09
  },
  "dealers": {
-  "fecha": "2026-12-18",
-  "dix": 0.471,
-  "dix_pct": 0.82,
-  "gex": 8.51,
-  "gex_pct": 0.9
+  "fecha": "2026-12-21",
+  "dix": 0.4303,
+  "dix_pct": 0.19,
+  "gex": 5.07,
+  "gex_pct": 0.46
  },
  "fondos": {
   "reporte": "2026-12-16",
@@ -183,11 +192,11 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.027943051514693895,
-  "vix": 17.63,
-  "vix9d_vix": 0.822,
-  "dix_pct": 0.82,
-  "gex_pct": 0.9,
+  "gap_nasdaq_futuro": -0.013707745541655547,
+  "vix": 17.54,
+  "vix9d_vix": 0.872,
+  "dix_pct": 0.19,
+  "gex_pct": 0.46,
   "fondos_semana": "aumentaron fuerte",
   "trump_posts_de_mercado": 6
  }
