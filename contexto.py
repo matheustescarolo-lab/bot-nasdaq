@@ -75,7 +75,8 @@ def reportes_nasdaq(fecha):
 # (las 2 diferencias son de Costco en 2022, que presentó el 8-K al día siguiente) y ASML 31 de 32. Solo sabe lo YA presentado: no anuncia lo que saldrá hoy tras el cierre.
 CIK = dict(NVDA=1045810, MSFT=789019, AAPL=320193, AMZN=1018724, GOOGL=1652044, META=1326801, AVGO=1730168, TSLA=1318605, NFLX=1065280,
            COST=909832, AMD=2488, PLTR=1321655, ASML=937966, ADBE=796343)            # GOOG y GOOGL son la misma empresa
-FUENTE_REPORTES, FALLO_NASDAQ, SEC_CACHE, SEC_FALLAS = {}, [], {}, {}
+FUENTE_REPORTES, FALLO_NASDAQ, SEC_CACHE, SEC_FALLAS, SEC_INICIO = {}, [], {}, {}, []
+SEC_PLAZO = 40            # segundos para toda la SEC: si responde a unas y se cuelga con otras, no gastar 14 esperas de 10 s (AUDIT_002)
 
 
 def contacto_sec():
@@ -105,15 +106,19 @@ def es_reporte_sec(sym, forma, puntos, t):
     """¿Esa presentación es el reporte trimestral?"""
     if sym == 'ASML':                                # extranjera: usa 6-K sin puntos; reporta a las ~6:00 NY a mitad de ene/abr/jul/oct
         return forma == '6-K' and t.month in (1, 4, 7, 10) and 12 <= t.day <= 29 and t.hour < 7
-    if forma != '8-K' or '2.02' not in puntos.split(','):
+    if forma != '8-K' or '2.02' not in [p.strip() for p in puntos.split(',')]:
         return False
     return not (sym == 'TSLA' and t.month in (1, 4, 7, 10) and t.day <= 5)            # entregas trimestrales de Tesla: mismo punto, no es el reporte
 
 
 def reportes_sec(fecha):
     contacto_sec()                                        # sin contacto no se consulta a la SEC
+    if not SEC_INICIO:
+        SEC_INICIO.append(time.monotonic())
     out, fallas = [], []
     for sym in CIK:
+        if sym not in SEC_CACHE and sym not in SEC_FALLAS and time.monotonic() - SEC_INICIO[0] > SEC_PLAZO:
+            SEC_FALLAS[sym] = f'plazo de {SEC_PLAZO} s agotado'
         if sym in SEC_FALLAS:
             fallas.append(sym); continue
         try:
@@ -229,7 +234,7 @@ def anterior_habil(d, feriados=None):
 
 def main():
     ahora = dt.datetime.now(NY); hoy = ahora.date(); ayer = anterior_habil(hoy)
-    REPORTES_FILAS.clear(); FUENTE_REPORTES.clear(); FALLO_NASDAQ.clear(); SEC_CACHE.clear(); SEC_FALLAS.clear()
+    REPORTES_FILAS.clear(); FUENTE_REPORTES.clear(); FALLO_NASDAQ.clear(); SEC_CACHE.clear(); SEC_FALLAS.clear(); SEC_INICIO.clear()
     c = dict(fecha=str(hoy), generado_ny=ahora.strftime('%Y-%m-%d %H:%M'), errores={})
     for clave, fn in [('calendario', lambda: calendario(hoy)), ('reportes_ayer', lambda: reportes(ayer)),
                       ('reportes_hoy', lambda: reportes(hoy)), ('titulares', titulares), ('trump', trump),

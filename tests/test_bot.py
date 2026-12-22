@@ -1204,7 +1204,7 @@ class TestBotLogica(unittest.TestCase):
 
     def _limpia_contexto(self):
         import contexto
-        for x in (contexto.REPORTES_FILAS, contexto.FUENTE_REPORTES, contexto.FALLO_NASDAQ, contexto.SEC_CACHE, contexto.SEC_FALLAS):
+        for x in (contexto.REPORTES_FILAS, contexto.FUENTE_REPORTES, contexto.FALLO_NASDAQ, contexto.SEC_CACHE, contexto.SEC_FALLAS, contexto.SEC_INICIO):
             x.clear()
         p = patch.dict(os.environ, SEC_CONTACTO='Prueba prueba@example.com'); p.start(); self.addCleanup(p.stop)
         return contexto
@@ -1271,6 +1271,29 @@ class TestBotLogica(unittest.TestCase):
             self.assertEqual(abrir.call_count, 3)                          # caída general: no gasta 14 esperas
             with self.assertRaises(RuntimeError):
                 c.reportes(dt.date(2026, 1, 21))
+
+    def test_sec_lenta_respeta_el_plazo(self):
+        # AUDIT_002: la SEC responde a la primera y se cuelga con el resto (10 s cada una): se corta al agotar el plazo y las demás quedan como falla
+        c = self._limpia_contexto()
+        reloj = [0.0]
+        p = self._con_sec(c, {})
+        real = p[1].kwargs['side_effect']
+        def lenta(req, timeout=0):
+            if f'{c.CIK["NVDA"]:010d}' in req.full_url:
+                return real(req, timeout)
+            reloj[0] += timeout; raise TimeoutError('lenta')
+        with p[0], patch.object(c.urllib.request, 'urlopen', side_effect=lenta) as abrir, p[2], patch.object(c.time, 'monotonic', side_effect=lambda: reloj[0]):
+            self.assertEqual(c.reportes(dt.date(2026, 1, 20)), [])
+            self.assertLessEqual(reloj[0], c.SEC_PLAZO + 10)
+            n = abrir.call_count
+            c.reportes(dt.date(2026, 1, 21))
+            self.assertEqual(abrir.call_count, n)                          # la segunda fecha no vuelve a esperar
+        self.assertEqual(set(c.SEC_FALLAS), set(c.CIK) - {'NVDA'})         # main() lo anota como «no se sabe si reportaron»
+
+    def test_sec_puntos_con_espacios(self):
+        import contexto
+        self.assertTrue(contexto.es_reporte_sec('AAPL', '8-K', '9.01, 2.02', dt.datetime(2026, 1, 29, 16, 30)))
+        self.assertFalse(contexto.es_reporte_sec('AAPL', '8-K', '12.02', dt.datetime(2026, 1, 29, 16, 30)))
 
     def test_sec_parcial_avisa_que_empresa_falto(self):
         import tempfile
