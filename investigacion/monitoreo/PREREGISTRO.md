@@ -32,4 +32,10 @@ Salen de `calibrar_cusum.py` con la serie congelada: bootstrap por bloques de 20
 Se reporta:
 - deslizamiento medio de las entradas, entradas a mercado, reconexiones, errores y días sin contexto completo.
 
+## Regla del deslizamiento del ruido (aprobada por Matheus el 23-dic-2026)
+- **Medida:** precio de entrada menos cierre de la vela del chequeo, con signo (positivo = peor), spread incluido.
+- **Con 15 entradas:** si la media pasa de 3 pts, se revisa sin cambiar el tamaño.
+- **Con 30 entradas:** ruido a la mitad si la media pasa de 3 pts y t ≥ 1.65. Ese cambio pasa por Neon y el «sí».
+- Reemplaza a «> 3 pts con ≥15 entradas → mitad». Se suavizó después de ver 14 entradas (media +4.4): con esa dispersión, 15 no distinguen el azar.
+
 Pendiente para enero (laptop): una réplica del bot sobre las velas reales de Tickmill (`historia_ustec_m5.csv`) para comparar día por día lo simulado contra lo real.

@@ -43,12 +43,21 @@ else:
           f'| Peor día por MNQ base | ${y.min():+,.0f} (límite histórico {LIM[1]:,}) |', '']
 ent = b[(b.evento == 'entrada') & (b.fecha >= DESDE)]
 sl = [num(m[1]) for m in (re.search(r'deslizamiento ([+\-]?[\d.]+) pts', str(t)) for t in ent.detalle) if m]
+# Regla del ruido aprobada por Matheus el 23-dic-2026 (PREREGISTRO.md): entrada contra el cierre de la vela del chequeo, positivo = peor
+dr = []
+for _, r in ent[ent.estrategia == 'Zona de ruido'].iterrows():
+    m = re.search(r'cierre ([\d,]+\.\d+)', str(r.detalle))
+    if m: dr.append((1 if r.lado == 'compra' else -1)*(float(r.precio) - num(m[1])))
+nr, mr = len(dr), (np.mean(dr) if dr else 0.0); tr = mr/(np.std(dr, ddof=1)/np.sqrt(nr)) if nr > 2 and np.std(dr) > 0 else 0.0
+regla = ('REDUCIR el ruido a la mitad (con Neon y el «sí» de Matheus)' if nr >= 30 and mr > 3 and tr >= 1.65 else
+         'REVISAR con Matheus, sin cambiar el tamaño' if nr >= 15 and mr > 3 else 'sin acción')
 mercado = ent.detalle.str.contains('a mercado', na=False).sum()
 rec = ((b.evento == 'reconexion') & (b.fecha >= DESDE)).sum(); err = ((b.evento == 'error') & (b.fecha >= DESDE)).sum()
 inc = (b.evento.eq('aviso') & b.detalle.str.contains('contexto incompleto|SIN CONTEXTO', na=False) & (b.fecha >= DESDE)).sum()
 L += ['## Ejecución', '',
       f'- Entradas: {len(ent)} · a mercado (sin orden pendiente): {mercado}.',
       f'- Deslizamiento medio: {np.mean(sl) if sl else 0:+.2f} pts (≈ ${2*np.mean(sl) if sl else 0:+.2f} por MNQ; la simulación base descuenta $3 por MNQ por operación en el rango de 30 min y $4 en el ruido, en total; por eso los escenarios «realista» y «mitad» suman $14 y $19.5 más por contrato por día).',
+      f'- Zona de ruido contra el cierre de la vela: {mr:+.2f} pts de media en {nr} entradas (t {tr:.1f}) → {regla}. Se revisa a las 15 y se decide a las 30.',
       f'- Reconexiones de MT5: {rec} · errores: {err} · días con contexto incompleto: {inc}.', '',
       '## Qué hacer según el estado', '',
       '- VERDE: nada.',
