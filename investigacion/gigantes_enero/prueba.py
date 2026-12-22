@@ -38,6 +38,9 @@ P11 = (np.clip(med/v, .5, 1.5).values, np.where(B['ret1'] < -.02, 0, 1.), np.whe
 f19 = RG.fechas; C19 = pickle.load(open('rg_base.pkl', 'rb')); P19 = (RG.W.vol.values, np.where(RG.ret1 < -.02, 0, 1.), np.where(RG.ret1 < -.01, 0, 1.)); g19 = RG.W.gig.fillna(False).values.astype(bool)
 print(f'2011–18: {len(f11)} días, {fed.sum()} de la Fed · 2019–26: {len(f19)} días, {g19.sum()} de gigantes')
 h = f19 < f19[len(f19)//2]; q = f19 >= '2025'
+# días de 2011–18 con volatilidad como la de 2025–26 (rango medio de 14 sesiones / cierre anterior, p10–p90)
+ar9, K9 = RG.arr, list(RG.K); v19 = np.array([np.mean([ar9[j].h.max()-ar9[j].l.min() for j in range(k-14, k)])/ar9[k-1].c[-1] for k in K9])
+lo, hi = np.quantile(v19[q], [.1, .9]); PAR = ((v >= lo) & (v <= hi)).values; print(f'2011–18 con volatilidad como hoy ({lo:.2%}–{hi:.2%}): {PAR.sum()} días')
 def aporte(C, P, g, k=1.5, fr=14): return diario(C, pesos(*P, g, k), fr) - diario(C, pesos(*P, g, 1.0), fr)
 x19 = aporte(C19, P19, g19); print('control 2019–26 (debe dar +3.40, t 2.3):', f'{x19.mean():+.2f} (t {t_(x19):+.1f})')
 if ARCH == '--ensayo':
@@ -50,35 +53,33 @@ for n, (g, c) in cal.items():
     print(f'\n== Lista {n}: {c} reportes usados, {g.sum()} días de gigantes en 2011–18')
     for k in (1.5, 1.25):
         for fr in ((14, 7, 0) if k == 1.5 else (14,)):
-            x = aporte(C11, P11, g, k, fr); print(f'  ×{k} fricción {fr:2}: 2011–18 {x.mean():+.2f} (t {t_(x):+.2f})')
-            if k == 1.5 and fr == 14: sig[n] = x
-    s = C11[0][:, -1] + C11[2][:, -1]; a, b = s[g], s[~g]
+            x = aporte(C11, P11, g, k, fr); y = x[PAR]; print(f'  ×{k} fricción {fr:2}: días parecidos {y.mean():+.2f} (t {t_(y):+.2f}) · todo 2011–18 {x.mean():+.2f} (t {t_(x):+.2f})')
+            if k == 1.5 and fr == 14: sig[n] = y
+    s = C11[0][:, -1] + C11[2][:, -1]; a, b = s[g & PAR], s[~g & PAR]
     print(f'  sin capas: gigantes {a.mean():+.1f} $/día, resto {b.mean():+.1f}, diferencia t {(a.mean()-b.mean())/math.sqrt(a.var(ddof=1)/len(a)+b.var(ddof=1)/len(b)):+.2f}')
-x = sig['bot']; ts = [t_(x), t_(x19[h]), t_(x19[~h])]; ms = [x.mean(), x19[h].mean(), x19[~h].mean()]; Z = sum(ts)/math.sqrt(3)
-def percentil(C, P, g, r, n=2000):
-    rng = np.random.default_rng(5); pl = np.array([aporte(C, P, rng.permutation(g)).mean() for _ in range(n)]); return np.mean(pl < r), pl
-p11, _ = percentil(C11, P11, cal['bot'][0], ms[0])
-def veredicto(ms, ts, p11):
-    Z = sum(ts)/math.sqrt(3)
-    return 'RESTA' if (ts[0] <= -1 and p11 <= .10) or Z <= 0 else 'APORTA' if min(ms) > 0 and Z >= 1.5 and p11 >= .80 else 'NEUTRA'
-ver = veredicto(ms, ts, p11)
-if np.sign(sig['época'].mean()) != np.sign(x.mean()): print('\nOJO: las dos listas dan signos opuestos en 2011–18'); ver = 'NEUTRA' if ver == 'APORTA' else ver
-print(f'\nCRITERIO: medias {np.round(ms, 2)} · t {np.round(ts, 2)} · Stouffer {Z:+.2f} → {ver}')
+def percentil(C, P, g, r, m=None, n=2000):                    # el azar se reparte solo dentro de los días que se miden
+    m = np.ones(len(g), bool) if m is None else m; rng = np.random.default_rng(5); pl = []
+    for _ in range(n): z = np.zeros(len(g), bool); z[m] = rng.permutation(g[m]); pl.append(aporte(C, P, z)[m].mean())
+    return np.mean(np.array(pl) < r), np.array(pl)
+x = sig['bot']; p11, pl11 = percentil(C11, P11, cal['bot'][0], x.mean(), PAR)
+def veredicto(m, t, p): return 'CONTRADICE' if t <= -1 and p <= .10 else 'CONFIRMA' if m > 0 and p >= .80 else 'NO DECIDE'
+ver = veredicto(x.mean(), t_(x), p11)
+if np.sign(sig['época'].mean()) != np.sign(x.mean()):
+    print('\nOJO: las dos listas dan signos opuestos'); ver = 'NO DECIDE' if ver == 'CONFIRMA' else ver
+print(f'\nCRITERIO, días parecidos de 2011–18: {x.mean():+.2f} (t {t_(x):+.2f}), percentil {p11:.0%} (azar {pl11.mean():+.2f}) → {ver}')
 for k in (1.5, 1.25): y = aporte(C19, P19, g19, k); print(f'×{k} 2019–26 {y.mean():+.2f} (t {t_(y):+.1f}) · 2025–26 {y[q].mean():+.2f} (t {t_(y[q]):+.1f})')
-for nom, C, P, g in (('2011–18', C11, P11, cal['bot'][0]), ('2019–26', C19, P19, g19)):
-    pc, pl = percentil(C, P, g, aporte(C, P, g).mean()); print(f'placebo {nom}: la capa real supera al {pc:.0%} de los calendarios al azar (promedio al azar {pl.mean():+.2f})')
-if ARCH == '--ensayo':                                       # calibración: qué diría el criterio si la capa fuera puro azar en 2011–18
-    rng = np.random.default_rng(11); g = np.arange(len(f11)) < 250; X = []
-    for _ in range(3000): y = aporte(C11, P11, rng.permutation(g)); X.append((y.mean(), t_(y)))
-    X = np.array(X); pc = X[:, 0].argsort().argsort()/len(X); V = pd.Series([veredicto([m, *ms[1:]], [t, *ts[1:]], c) for (m, t), c in zip(X, pc)])
-    viejo = pd.Series(np.where(X[:, 1] <= -1, 'RESTA', np.where(X[:, 0] > 0, 'APORTA', 'NEUTRA')))
-    print('CALIBRACIÓN con azar en 2011–18 (250 días):', V.value_counts(normalize=True).round(3).to_dict(), '· sin el placebo sería', viejo.value_counts(normalize=True).round(3).to_dict())
-    for ef in (15, 30, 45):                                   # potencia: días de gigantes mejores en ef $/día por estrategia y MNQ
+for nom, C, P, g in (('todo 2011–18', C11, P11, cal['bot'][0]), ('2019–26', C19, P19, g19)):
+    pc, pl = percentil(C, P, g, aporte(C, P, g).mean()); print(f'placebo {nom}: la capa supera al {pc:.0%} de los calendarios al azar (promedio al azar {pl.mean():+.2f})')
+if ARCH == '--ensayo':                                       # calibración: qué diría el criterio si la capa fuera puro azar, o si esos días ganaran más
+    rng = np.random.default_rng(11); X = []
+    for _ in range(3000): y = aporte(C11, P11, rng.random(len(f11)) < .13)[PAR]; X.append((y.mean(), t_(y)))
+    X = np.array(X); print('CALIBRACIÓN con azar:', pd.Series([veredicto(m, t, np.mean(X[:, 0] < m)) for m, t in X]).value_counts(normalize=True).round(2).to_dict())
+    for ef in (15, 30, -15, -30):
         W = []
         for _ in range(400):
-            gg = rng.permutation(g); C = list(C11); C[0] = C11[0].copy(); C[2] = C11[2].copy(); C[0][gg] += ef*(C11[0][gg] != 0); C[2][gg] += ef*(C11[2][gg] != 0)
-            y = aporte(C, P11, gg); W.append(veredicto([y.mean(), *ms[1:]], [t_(y), *ts[1:]], np.mean(X[:, 0] < y.mean())))
-        print(f'  potencia si esos días ganan ${ef} más por operación:', pd.Series(W).value_counts(normalize=True).round(2).to_dict())
+            gg = rng.random(len(f11)) < .13; C = list(C11); C[0] = C11[0].copy(); C[2] = C11[2].copy(); C[0][gg] += ef*(C11[0][gg] != 0); C[2][gg] += ef*(C11[2][gg] != 0)
+            y = aporte(C, P11, gg)[PAR]; W.append(veredicto(y.mean(), t_(y), np.mean(X[:, 0] < y.mean())))
+        print(f'  si esos días ganan ${ef:+} por operación:', pd.Series(W).value_counts(normalize=True).round(2).to_dict())
 # reto FTMO desde el saldo del 22-dic
 def camino(k):
     w = pesos(*P19, g19, k); no, nr = np.round(6*w[0]), np.round(6*w[1]); r = diario(C19, w, 14)*6; return r, np.minimum((no[:, None]*C19[1] + nr[:, None]*C19[3]).min(1), r)

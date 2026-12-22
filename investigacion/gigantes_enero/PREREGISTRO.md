@@ -6,7 +6,7 @@ Pedido por Matheus el 23-dic (hora de Corea). No toca el bot. Fecha límite de l
 Con fricción de $14, la capa suma en $/día por MNQ base: 2019–26 +3.40 (t 2.3); 2019–22 +1.91 (t 1.3); 2023–26 +4.91 (t 1.9); 2025–26 +0.50 (t 0.1). La regla se diseñó con esos años. En la ablación del 12-dic quedó «dudosa» porque le faltaba un periodo: 2011–18.
 
 ## Dato nuevo
-Fechas y horas de los reportes de 2011 a 2018, de la SEC (8-K con punto 2.02; 6-K para ASML). Nadie las ha cruzado con el bot. Formato: `reportes_sec.csv` con simbolo, forma, puntos, aceptado_utc. La descarga espera la autorización de Matheus.
+Fechas y horas de los reportes de 2011 a 2018, de la SEC (8-K con punto 2.02; 6-K para ASML). Nadie las ha cruzado con el bot. Formato: `reportes_sec.csv` con simbolo, forma, puntos, aceptado_utc. Descarga única autorizada por Matheus el 23-dic-2026: `bajar_sec.py` con `gigantes_sec.yml`, solo en esta rama.
 
 ## Reglas fijas
 - Mismas reglas que el bot en vivo (`contexto.py` y `factor_evento`): cuenta el día si un gigante reportó la sesión anterior desde las 16:00 NY o ese día antes de las 9:30. Excepciones de Tesla y ASML iguales.
@@ -17,24 +17,32 @@ Fechas y horas de los reportes de 2011 a 2018, de la SEC (8-K con punto 2.02; 6-
 ## Medida principal
 Diferencia diaria (bot con ×1.5 menos bot con ×1), $/día por MNQ base, con fricción de $14 en todos los periodos.
 
-## Criterio (decide la lista principal)
-| Resultado | Condición | Recomendación |
+## Criterio (cambiado el 23-dic-2026, antes de tener los datos, por la objeción de Matheus)
+**Por qué cambia:** 2011–18 se parece a hoy en el movimiento, pero no en la ventaja del bot (sin capas +1.1 pb/día, contra +6.2 en 2025–26). Por eso solo cuentan sus días de volatilidad parecida y no puede aprobar ni quitar la regla por sí solo. La versión anterior del criterio está en el commit 607562b.
+
+- **Días que cuentan:** rango medio de 14 sesiones / cierre anterior dentro del p10–p90 de 2025–26 (0.92%–2.01%): 1,210 días de 1,951.
+- **Percentil:** la capa real contra 2,000 repartos al azar del mismo número de días de gigantes dentro de esos días.
+
+| Resultado | Condición (lista principal) | Qué se hace |
 |---|---|---|
-| **Aporta** | > 0 en 2011–18, 2019–22 y 2023–26, Stouffer de las tres t ≥ 1.5 y percentil del placebo en 2011–18 ≥ 80% | Sigue ×1.5 |
-| **Resta** | 2011–18 con t ≤ −1 y percentil del placebo ≤ 10%, o Stouffer ≤ 0 | Proponer ×1 |
-| **Neutra** | Todo lo demás | Sigue ×1.5 (regla del proyecto: solo se quita lo que resta) |
+| **Confirma** | Diferencia > 0 y percentil ≥ 80% | Sigue ×1.5, con más respaldo |
+| **Contradice** | t ≤ −1 y percentil ≤ 10% | Se le presenta ×1 a Matheus como opción. Sería la segunda señal en contra: la primera, ya conocida, es que 2025–26 da casi cero (+0.50, t 0.1). No se cambia nada sin Neon y su «sí» |
+| **No decide** | Todo lo demás | Sigue ×1.5 (solo se quita lo que resta) |
 
-Si las dos listas dan signos opuestos en 2011–18, se dice y «aporta» baja a «neutra». 2025–26 no decide solo: son 79 días, y la ronda 16 mostró que elegir reglas con lo reciente no mejora.
+Si las dos listas dan signos opuestos, se dice y «confirma» baja a «no decide».
 
-**Por qué el placebo:** en 2011–18 el bot casi no gana tras la fricción, así que agrandar días al azar ya resta (−$0.31/día). El percentil compara la capa contra 2,000 calendarios al azar con el mismo número de días.
-
-**Calibración del criterio (ensayo con calendarios al azar, sin datos reales):** si la capa fuera puro azar en 2011–18, diría «neutra» 70%, «aporta» 20% y «resta» 10%. Sin el placebo serían 39%, 32% y 29%. Si esos días ganaran $15 más por operación (en 2019–26 fueron $17–24 más, con más volatilidad), diría «aporta» el 86% de las veces.
+**Calibración (calendarios al azar, sin datos reales):**
+| Si en la realidad… | Confirma | No decide | Contradice |
+|---|---|---|---|
+| la capa es puro azar | 20% | 70% | 10% |
+| esos días ganan $15 más por operación | 75% | 25% | 0% |
+| esos días ganan $15 menos por operación | 0% | 36% | 64% |
 
 ## Secundarias (informan, no deciden)
-1. Sin capas, ¿el bot gana más en días de gigantes que en los demás? 2011–18, diferencia y t.
+1. Sin capas, ¿el bot gana más en días de gigantes que en los demás? Días parecidos de 2011–18, diferencia y t.
 2. ×1.25 en los mismos periodos.
-3. Fricción $0 y $7 en 2011–18.
-4. Placebo también en 2019–26.
+3. Fricción $0 y $7, y 2011–18 completo.
+4. Placebo también en 2011–18 completo y en 2019–26.
 5. Reto FTMO desde +$3,314.52, 6 meses, días de 2019–26 y de 2025–26: pasa y se quema con ×1.5, ×1.25 y ×1.
 
 ## Límites conocidos de antemano
