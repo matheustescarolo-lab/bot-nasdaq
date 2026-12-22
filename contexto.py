@@ -2,13 +2,13 @@
 CONTEXTO DIARIO — baja de páginas financieras gratuitas lo que importa para el Nasdaq HOY y lo guarda en contexto/AAAA-MM-DD.json
 y contexto/hoy.json. No opera. Si una fuente falla, sigue con las demás.
   - Calendario económico de EE. UU. (ForexFactory, impacto alto y medio): Fed, CPI, empleo, PCE, PIB, ventas…
-  - Reportes de resultados de los gigantes del Nasdaq-100 (calendario de nasdaq.com): ayer tras el cierre y hoy.
+  - Reportes de resultados de los gigantes del Nasdaq-100: ayer tras el cierre y hoy. Fuente: nasdaq.com; si falla, la SEC (EDGAR, 8-K punto 2.02).
   - Futuros del Nasdaq y del S&P y VIX antes de la apertura (Yahoo Finance).
   - Titulares (CNBC).
   - Flujo: DIX/GEX de SqueezeMetrics y posicionamiento semanal de fondos (COT de la CFTC). Solo se anotan (sombra).
 Marcas que usa el bot: decision_fed (no opera el rango de 30 min), y las demás quedan anotadas para el laboratorio.
 """
-import os, json, re, datetime as dt, urllib.request, xml.etree.ElementTree as ET
+import os, json, re, gzip, time, datetime as dt, urllib.request, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +42,21 @@ REPORTES_FILAS = {}
 
 
 def reportes(fecha):
+    """nasdaq.com y, si no responde, la SEC. Si las dos fallan, lanza error (queda como «contexto incompleto», nunca como «sin reportes»)."""
+    if not FALLO_NASDAQ:
+        try:
+            r = reportes_nasdaq(fecha); FUENTE_REPORTES[str(fecha)] = 'nasdaq.com'
+            return r
+        except Exception as e:
+            FALLO_NASDAQ.append(f'{type(e).__name__}: {e}'[:120])            # no se vuelve a esperar otros 20 s por la segunda fecha
+    try:
+        r = reportes_sec(fecha); FUENTE_REPORTES[str(fecha)] = 'sec.gov'
+        return r
+    except Exception as e:
+        raise RuntimeError(f'nasdaq.com ({FALLO_NASDAQ[0]}) y sec.gov ({type(e).__name__}: {e})'[:190])
+
+
+def reportes_nasdaq(fecha):
     d = json.loads(bajar(f'https://api.nasdaq.com/api/calendar/earnings?date={fecha:%Y-%m-%d}'))
     if not isinstance(d, dict) or not isinstance(d.get('data'), dict):   # respuesta rara (bloqueo, {"data": null}, cambio de formato):
         # que quede como error, no como «sin reportes» (AUDIT_017 A4)
@@ -53,6 +68,60 @@ def reportes(fecha):
         sym = (f.get('symbol') or '').upper()
         if sym in GIGANTES:
             out.append(dict(simbolo=sym, hora=f.get('time'), estimado_eps=f.get('epsForecast'), nombre=f.get('name')))
+    return out
+
+
+# --- Respaldo: SEC EDGAR (oficial, sin clave, en tiempo real). Validado el 22-dic-2026 contra reportes_gigantes.csv: 321 de 323 reportes el mismo día
+# (las 2 diferencias son de Costco en 2022, que presentó el 8-K al día siguiente) y ASML 31 de 32. Solo sabe lo YA presentado: no anuncia lo que saldrá hoy tras el cierre.
+CIK = dict(NVDA=1045810, MSFT=789019, AAPL=320193, AMZN=1018724, GOOGL=1652044, META=1326801, AVGO=1730168, TSLA=1318605, NFLX=1065280,
+           COST=909832, AMD=2488, PLTR=1321655, ASML=937966, ADBE=796343)            # GOOG y GOOGL son la misma empresa
+FUENTE_REPORTES, FALLO_NASDAQ, SEC_CACHE, SEC_FALLAS = {}, [], {}, {}
+
+
+def sec_presentaciones(sym):
+    """[(formulario, puntos, hora de aceptación en NY)] de las presentaciones recientes. Una sola descarga por empresa."""
+    if sym not in SEC_CACHE:
+        ua = {'User-Agent': os.environ.get('SEC_CONTACTO') or 'bot-nasdaq matheustescarolo-lab@users.noreply.github.com', 'Accept-Encoding': 'gzip'}
+        req = urllib.request.Request(f'https://data.sec.gov/submissions/CIK{CIK[sym]:010d}.json', headers=ua)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            crudo = resp.read()
+        f = json.loads(gzip.decompress(crudo) if crudo[:2] == b'\x1f\x8b' else crudo)['filings']['recent']
+        SEC_CACHE[sym] = [(a, b or '', dt.datetime.fromisoformat(c.replace('Z', '+00:00')).astimezone(NY))
+                          for a, b, c in zip(f['form'], f['items'], f['acceptanceDateTime'])]
+        time.sleep(0.15)                                                              # la SEC permite hasta 10 consultas por segundo
+    return SEC_CACHE[sym]
+
+
+def es_reporte_sec(sym, forma, puntos, t):
+    """¿Esa presentación es el reporte trimestral?"""
+    if sym == 'ASML':                                # extranjera: usa 6-K sin puntos; reporta a las ~6:00 NY a mitad de ene/abr/jul/oct
+        return forma == '6-K' and t.month in (1, 4, 7, 10) and 12 <= t.day <= 29 and t.hour < 7
+    if forma != '8-K' or '2.02' not in puntos.split(','):
+        return False
+    return not (sym == 'TSLA' and t.month in (1, 4, 7, 10) and t.day <= 5)            # entregas trimestrales de Tesla: mismo punto, no es el reporte
+
+
+def reportes_sec(fecha):
+    out, fallas = [], []
+    for sym in CIK:
+        if sym in SEC_FALLAS:
+            fallas.append(sym); continue
+        try:
+            filas = sec_presentaciones(sym)
+        except Exception as e:
+            SEC_FALLAS[sym] = f'{type(e).__name__}: {e}'[:80]; fallas.append(sym)
+            if len(SEC_FALLAS) >= 3 and not SEC_CACHE:
+                raise RuntimeError(f'la SEC no responde ({SEC_FALLAS[sym]})')         # caída general: no gastar 14 esperas
+            continue
+        for forma, puntos, t in filas:
+            if t.date() != fecha or not es_reporte_sec(sym, forma, puntos, t):
+                continue
+            hm = t.hour * 60 + t.minute
+            hora = 'time-pre-market' if hm < 570 else 'time-after-hours' if hm >= 960 else None
+            if hora:                                  # en plena sesión no es un reporte nuevo (Costco 2022: trámite del día siguiente)
+                out.append(dict(simbolo=sym, hora=hora, estimado_eps=None, nombre=None, fuente='sec.gov')); break
+    if len(fallas) == len(CIK):
+        raise RuntimeError(f'la SEC no respondió para ninguna empresa ({next(iter(SEC_FALLAS.values()), "")})')
     return out
 
 
@@ -150,7 +219,7 @@ def anterior_habil(d, feriados=None):
 
 def main():
     ahora = dt.datetime.now(NY); hoy = ahora.date(); ayer = anterior_habil(hoy)
-    REPORTES_FILAS.clear()
+    REPORTES_FILAS.clear(); FUENTE_REPORTES.clear(); FALLO_NASDAQ.clear(); SEC_CACHE.clear(); SEC_FALLAS.clear()
     c = dict(fecha=str(hoy), generado_ny=ahora.strftime('%Y-%m-%d %H:%M'), errores={})
     for clave, fn in [('calendario', lambda: calendario(hoy)), ('reportes_ayer', lambda: reportes(ayer)),
                       ('reportes_hoy', lambda: reportes(hoy)), ('titulares', titulares), ('trump', trump),
@@ -159,7 +228,11 @@ def main():
             c[clave] = fn()
         except Exception as e:
             c[clave] = None; c['errores'][clave] = f'{type(e).__name__}: {e}'[:200]
-    c['reportes_filas'] = dict(REPORTES_FILAS)
+    c['reportes_filas'] = dict(REPORTES_FILAS); c['reportes_fuente'] = dict(FUENTE_REPORTES)
+    if FALLO_NASDAQ:
+        c['reportes_nasdaq_fallo'] = FALLO_NASDAQ[0]                 # informativo: si la SEC respondió, el contexto está completo
+    if SEC_FALLAS and 'sec.gov' in FUENTE_REPORTES.values():
+        c['errores']['reportes'] = f'la SEC no respondió para {", ".join(sorted(SEC_FALLAS))}: no se sabe si reportaron'
     if REPORTES_FILAS and not any(REPORTES_FILAS.values()):     # ni ayer ni hoy hay empresas: la fuente probablemente falló
         c['errores']['reportes'] = f'nasdaq.com devolvió 0 empresas para {sorted(REPORTES_FILAS)}: no se pudo ver si reporta algún gigante'
     eventos = ' | '.join(e['evento'] or '' for e in (c.get('calendario') or []))
@@ -183,7 +256,7 @@ def main():
         with open(os.path.join(HERE, 'contexto', nombre), 'w', encoding='utf-8') as fh:
             json.dump(c, fh, ensure_ascii=False, indent=1)
     m = c['marcas']
-    print(f"Reportes: empresas por fecha en nasdaq.com {c.get('reportes_filas')} · errores {c['errores'] or 'ninguno'}")
+    print(f"Reportes: fuente {c['reportes_fuente'] or 'ninguna'} · empresas por fecha en nasdaq.com {c.get('reportes_filas')} · errores {c['errores'] or 'ninguno'}")
     print(f"Contexto {hoy}: {len(c.get('calendario') or [])} eventos ({eventos or 'ninguno'}) · decisión Fed {m['decision_fed']} · minutas {m['minutas_fed']} · "
           f"reportaron ayer {m['gigantes_reportaron_ayer_tras_cierre']} · hoy antes {m['gigantes_reportan_hoy_antes']} · hoy después {m['gigantes_reportan_hoy_tras_cierre']} · "
           f"futuro Nasdaq {m['gap_nasdaq_futuro']} · VIX {m['vix']} · VIX9D/VIX {m['vix9d_vix']} · Trump: {len(c.get('trump') or [])} posts ({m['trump_posts_de_mercado']} de mercado) · DIX pct {m['dix_pct']} · GEX pct {m['gex_pct']} · fondos {m['fondos_semana']} · errores {c['errores']}")
