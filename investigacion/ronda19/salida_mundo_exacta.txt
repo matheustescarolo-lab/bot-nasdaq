@@ -1,0 +1,9 @@
+spx     días 3195 fijo $  +2.7 (t +0.4) | con contexto dif  +7.2 (t +1.5) | azar  -0.7 ± 4.5 | z +1.74 | percentil 97%
+dax     días 2633 fijo $  -2.2 (t -0.3) | con contexto dif  +4.5 (t +1.1) | azar  +0.0 ± 4.4 | z +1.02 | percentil 85%
+cac     días 3400 fijo $ -10.2 (t -1.6) | con contexto dif  +1.6 (t +0.3) | azar  +4.6 ± 4.8 | z -0.63 | percentil 25%
+ftse    días 3386 fijo $ -11.1 (t -2.1) | con contexto dif +10.1 (t +2.2) | azar  +3.1 ± 4.9 | z +1.44 | percentil 93%
+nikkei  días 3483 fijo $ +13.9 (t +2.1) | con contexto dif  +1.1 (t +0.4) | azar  +0.4 ± 2.6 | z +0.26 | percentil 59%
+z > 0 en 4 de 5 · Stouffer 1.7117
+correlación media entre mercados 0.04
+Stouffer corregido por correlación 1.59
+promedio de los 5: t 1.44 | 2013-18 3.2 2019-22 1.1 2023-26 4.7

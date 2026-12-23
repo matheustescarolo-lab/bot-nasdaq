@@ -1,20 +1,16 @@
-# HANDOFF para Neon: prueba de los días de gigantes ×1.5 contra ×1
+# HANDOFF para Neon: rondas 18 y 19 (investigación; no cambia el bot)
 
-Rama `gigantes-enero` contra `main`. Pedido de Matheus (23-dic-2026). **No cambia el bot, ni `contexto.py`, ni los flujos de GitHub.** Trae investigación y una línea nueva en el informe semanal.
+Rama `ronda19` contra `main`. Pedidos de Matheus (23-dic-2026). No se tocan `bot_nasdaq.py`, `estrategias.py`, `contexto.py` ni los flujos.
 
-## 1. La prueba (`investigacion/gigantes_enero/`)
-- `PREREGISTRO.md`: el criterio se cambió antes de tener los datos, por una objeción de Matheus: 2011–18 se parece a hoy en movimiento, no en ventaja. Orden de los commits: 607562b (primera versión), db73644 (criterio final), 28d50f3 (descarga), y después los datos.
-- `prueba.py`: motor del proyecto para 2011–18 y 2019–26. Reproduce el control conocido (+3.40, t 2.3).
-- `reportes_sec.csv`: 1,317 presentaciones públicas de la SEC (`bajar_sec.py`; el proceso de descarga ya se quitó de la rama).
-- `recalculo.py`: segundo cálculo escrito aparte.
-- `RESULTADO.md`: **no decide**. Lista del bot −0.22 $/día (t −0.21, percentil 43%); lista de época +0.27 (t +0.35). Recomendación: sigue ×1.5.
+## Ronda 18 (`investigacion/ronda18/`): un bot hecho para 2025–26 → descartado
+La mejor de ~42,000 versiones gana eligiendo y midiendo en los mismos días (+$71/día) y pierde en días que no vio (−$23/día; bot actual +$15).
 
-## 2. Regla del deslizamiento del ruido (`investigacion/monitoreo/`)
-Aprobada por Matheus el 23-dic. Mide la entrada contra el cierre de la vela del chequeo. Con 15 entradas y media > 3 pts, se revisa. Con 30, media > 3 y t ≥ 1.65, se propone bajar el ruido a la mitad. Se suavizó después de ver 14 entradas, y así queda escrito. El monitor solo escribe el informe: no opera.
+## Ronda 19 (`investigacion/ronda19/`): un bot que reconoce el contexto → a papel
+Ver `RESULTADO.md`. Los scripts tienen rutas locales a propósito: se corren en la carpeta del estudio.
 
 ## Preguntas
-1. ¿Hay fuga de futuro o error en `calendario_sec`, en el emparejamiento con la sesión siguiente o en el placebo?
-2. ¿El criterio final se puede leer como hecho a la medida del resultado? El orden de los commits es la prueba en contra.
-3. ¿«No decide → sigue ×1.5» es una conclusión justa, o los datos piden bajar a ×1.25 o ×1?
-4. ¿La línea nueva del monitor lee bien el signo en compras y ventas?
-5. ¿Algo impide fusionar?
+1. ¿Hay fuga de futuro en `run.py`? Revisa `Z.shift()`, la normalización con `expanding`, los días candidatos `H = arange(S0, t)` y el escalado a igual riesgo (`shift` del año anterior).
+2. ¿El placebo (desplazar las decisiones en el tiempo) es justo? ¿Y en `mundo.py`?
+3. Fueron 6 recetas y 1 sobrevivió. ¿La prueba en 5 mercados basta para mandarla a papel? ¿Exageramos con un Stouffer de 1.71 (1.59 corregido por correlación)?
+4. ¿Alguna trampa en la búsqueda de la ronda 18 (`run.py`, bloques de entrenamiento y prueba)?
+5. ¿Qué prueba histórica adicional daría más información antes de tocar el bot?

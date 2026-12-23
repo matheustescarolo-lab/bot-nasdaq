@@ -1,0 +1,6 @@
+spx     días 3195 fijo $  +2.7 (t +0.4) | con contexto dif  +7.2 (t +1.5) | azar  -0.6 ± 4.6 | z +1.67 | percentil 96%
+dax     días 2633 fijo $  -2.2 (t -0.3) | con contexto dif  +4.5 (t +1.1) | azar  +0.3 ± 4.6 | z +0.91 | percentil 83%
+cac     días 3400 fijo $ -10.2 (t -1.6) | con contexto dif  +1.6 (t +0.3) | azar  +4.5 ± 4.9 | z -0.58 | percentil 25%
+ftse    días 3386 fijo $ -11.1 (t -2.1) | con contexto dif +10.1 (t +2.2) | azar  +3.0 ± 5.1 | z +1.40 | percentil 92%
+nikkei  días 3483 fijo $ +13.9 (t +2.1) | con contexto dif  +1.1 (t +0.4) | azar  +0.4 ± 2.5 | z +0.26 | percentil 58%
+z > 0 en 4 de 5 · Stouffer 1.64
