@@ -407,3 +407,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-23 15:01:06,cancela,Rango 30 min,venta,10.0,27411.52,orden pendiente cancelada: se llenó la del otro lado
 2026-12-23 15:01:06,entrada,Rango 30 min,compra,10.0,27683.28,"se llenó la orden pendiente del rango de 30 min (27,411.53–27,684.03) · deslizamiento -0.75 pts · stop 27,411.53 · posición 212237747"
 2026-12-23 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-23 17:52:42,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-23 17:52:42,sombra,,,,,"ayer cerró en el 87% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-23 17:52:42,tamaño,,,,,volatilidad 14 días 1.98% vs normal 1.49% → peso 0.75 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-23 17:52:42,inicio,,,,,"tramo de la tarde · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 103,748.52 · FTMO fase 1 · meta del día +6,735 · freno en equity 98,715 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-23 17:52:42,filtro,,,,,ayer el Nasdaq cerró -1.28%: hoy no opera la zona de ruido
+2026-12-23 17:52:42,contexto,,,,,"07:30 Core PCE Price Index m/m, 07:30 Final GDP q/q, 07:30 Final GDP Price Index q/q · reportaron ayer: [] · hoy: [] / [] · VIX 16.26"
