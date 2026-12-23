@@ -427,3 +427,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-23 14:48:38,inicio,,,,,"tramo de la mañana · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 53,392.74 · FTMO fase 1 · meta del día +5,148 · freno en equity 48,793 · cuenta demo · trabaja hasta las 12:50 NY"
 2026-12-23 14:48:38,filtro,,,,,ayer el Nasdaq cerró -1.30%: hoy no opera la zona de ruido
 2026-12-23 14:48:38,contexto,,,,,"07:30 Core PCE Price Index m/m, 07:30 Final GDP q/q, 07:30 Final GDP Price Index q/q · reportaron ayer: [] · hoy: [] / [] · VIX 17.36"
+2026-12-23 15:00:01,pendiente,Rango 30 min,compra,10.0,27690.41,"compra si rompe arriba del rango de 30 min (27,417.62–27,690.40) · stop 27,417.62 · orden 406702056"
+2026-12-23 15:00:01,pendiente,Rango 30 min,venta,10.0,27417.61,"venta si rompe abajo del rango de 30 min (27,417.62–27,690.40) · stop 27,690.40 · orden 406702077"
