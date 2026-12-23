@@ -1,0 +1,41 @@
+días 2025-26 468
+
+1. CON TRAMPA (elegir y medir en 2025-26)
+R1 la mejor    $  71.1/día Sharpe  2.50 | bot actual $  15.0 Sharpe  0.53 | dif  +56.1 t +2.47
+   esa misma por año: {2019: -19, 2020: -20, 2021: 7, 2022: -17, 2023: -16, 2024: -25, 2025: 46, 2026: 99} | actual: {2019: -16, 2020: -3, 2021: 20, 2022: 39, 2023: 15, 2024: 31, 2025: 5, 2026: 26}
+R2 promedio    $  60.2/día Sharpe  2.12 | bot actual $  15.0 Sharpe  0.53 | dif  +45.2 t +2.76
+   esa misma por año: {2019: -18, 2020: 0, 2021: 14, 2022: 28, 2023: 0, 2024: 9, 2025: 37, 2026: 86} | actual: {2019: -16, 2020: -3, 2021: 20, 2022: 39, 2023: 15, 2024: 31, 2025: 5, 2026: 26}
+R1 elegida: A [5.0e+00 1.0e+00 2.5e-01 3.0e+02 0.0e+00 8.4e+02 6.9e+02 0.0e+00 0.0e+00] B [  1.3  60.    2.    0.    0.  200.    0.  660.  840.    0. ] C [ 7.8e+02  9.0e+02  5.0e-01 -1.0e+00  2.0e+00  1.0e+00] Sharpe 2.5
+
+3. DENTRO DE 2025-26 SIN TRAMPA
+  bloque 2025-01-02→2025-06-23: R1  -82.4  R2  -29.8  actual    0.9  (Sharpe de R1 en entrenamiento 2.9)
+  bloque 2025-06-24→2025-12-10: R1  -45.6  R2   -8.0  actual   16.6  (Sharpe de R1 en entrenamiento 3.0)
+  bloque 2025-12-11→2026-06-02: R1  -62.8  R2   -5.2  actual   -0.5  (Sharpe de R1 en entrenamiento 2.8)
+  bloque 2026-06-03→2026-11-17: R1  100.5  R2   35.6  actual   43.0  (Sharpe de R1 en entrenamiento 2.7)
+R1             $ -22.6/día Sharpe -0.74 | bot actual $  15.0 Sharpe  0.53 | dif  -37.6 t -1.60 bloques 1
+R2             $  -1.9/día Sharpe -0.08 | bot actual $  15.0 Sharpe  0.53 | dif  -16.9 t -1.01 bloques 0
+
+4. MISMA RECETA CADA SEMESTRE, 24 meses previos
+  2021-01-01 R1   -7.9 R2   29.9 actual   30.5
+  2021-07-01 R1  -20.1 R2   14.7 actual    9.7
+  2022-01-01 R1   59.6 R2   56.2 actual   54.9
+  2022-07-01 R1   16.0 R2   32.6 actual   24.1
+  2023-01-01 R1   18.2 R2   24.8 actual   15.0
+  2023-07-01 R1   -9.4 R2   -3.6 actual   14.5
+  2024-01-01 R1   -1.0 R2   19.8 actual   12.0
+  2024-07-01 R1    0.1 R2    8.7 actual   50.5
+  2025-01-01 R1  -33.6 R2  -33.6 actual    1.2
+  2025-07-01 R1   24.8 R2    5.2 actual    9.3
+  2026-01-01 R1   34.6 R2   20.5 actual   31.6
+  2026-07-01 R1   38.5 R2   11.3 actual   18.7
+R1             $   9.5/día Sharpe  0.41 | bot actual $  22.7 Sharpe  1.00 | dif  -13.3 t -1.43
+R2             $  15.7/día Sharpe  0.74 | bot actual $  22.7 Sharpe  1.00 | dif   -7.1 t -1.02
+
+5. EXAMEN FINAL 18-nov a 18-dic-2026 (Tickmill)
+sesiones 21
+R1 la mejor    $ 195.7/día Sharpe  4.33 | bot actual $ -13.0 Sharpe -0.39 | dif +208.8 t +1.24
+R2 promedio    $ 146.4/día Sharpe  3.56 | bot actual $ -13.0 Sharpe -0.39 | dif +159.4 t +1.20
+control de fuentes nov-25→nov-26, actual: Tickmill 23.6 Dukascopy 24.6
+
+2. SUERTE: Sharpe de R1 con ventaja cero
+pura suerte: mediana 3.66, p95 4.65 | R1 real 2.50, supera al 0.4% de la suerte

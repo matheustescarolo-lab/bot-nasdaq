@@ -33,3 +33,8 @@ Comparación: el bot actual (A y B actuales) con los mismos costos.
 - Prueba 5: diferencia > 0.
 
 Si pasa: simulador FTMO, Neon y «sí» de Matheus. Si pasa la 3 pero falla otra: a papel. Si falla la 3: no se cambia.
+
+## Detalles fijados antes de ver resultados (23-dic)
+- Una versión solo compite si opera en al menos 25% de los días de entrenamiento.
+- Cada receta se escala para tener en el entrenamiento la misma desviación diaria que el bot actual: se compara con el mismo riesgo.
+- El buscador en C da lo mismo que el motor del proyecto con la versión actual: 0 diferencias en 1,904 días.
