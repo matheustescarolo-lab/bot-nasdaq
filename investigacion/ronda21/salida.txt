@@ -1,0 +1,27 @@
+
+=== LARGO: 3004 días desde 2014-10-10
+pesos finales {'v14': np.float64(0.015), 'v5/v14': np.float64(0.009), 'vix/v14': np.float64(0.042), 'dvix': np.float64(0.004), 'hueco': np.float64(0.022), 'r_ayer': np.float64(-0.001), 'r_ap': np.float64(0.034), 'gex': np.float64(-0.029), 'fed': np.float64(0.018), 'fed+1': np.float64(0.008)}
+  2014-2026: correlación predicción–movimiento +0.258 (p 0.0000) | predicción–$ del bot +0.003 (p 0.868)
+  2014-2018: correlación predicción–movimiento +0.286 (p 0.0000) | predicción–$ del bot -0.044 (p 0.156)
+  2019-2022: correlación predicción–movimiento +0.271 (p 0.0000) | predicción–$ del bot +0.034 (p 0.276)
+  2023-2026: correlación predicción–movimiento +0.214 (p 0.0000) | predicción–$ del bot +0.011 (p 0.727)
+  2025-2026: correlación predicción–movimiento +0.259 (p 0.0000) | predicción–$ del bot -0.019 (p 0.686)
+  dice quieto  1004 días | movimiento 0.340 | de verdad quietos 42% | bot   +2.7 (t +0.2) 2014-2018 -25 2019-2022 +24 2023-2026 +11
+  dice medio    980 días | movimiento 0.427 | de verdad quietos 34% | bot  +23.4 (t +1.6) 2014-2018 +38 2019-2022 +30 2023-2026 +1
+  dice movido  1020 días | movimiento 0.603 | de verdad quietos 24% | bot  +36.0 (t +2.3) 2014-2018 -5 2019-2022 +52 2023-2026 +64
+  U1: fijo 20.8 (Sharpe 0.74) → 22.9 (0.82) | dif +2.11 t +0.56 | 2013-18 +9.7, 2019-26 -1.9, 25-26 -1.3 | supera al 91%
+  U2: fijo 20.8 (Sharpe 0.74) → 22.5 (0.80) | dif +1.69 t +0.62 | 2013-18 +1.6, 2019-26 +1.7, 25-26 +1.4 | supera al 88%
+  TECHO (acertando siempre el tercio quieto): 20.8 → 70.2/día, Sharpe 2.51
+
+=== COMPLETO: 1356 días desde 2021-06-11
+pesos finales {'v14': np.float64(0.017), 'v5/v14': np.float64(0.01), 'vix/v14': np.float64(0.05), 'dvix': np.float64(-0.012), 'hueco': np.float64(0.03), 'r_ayer': np.float64(0.0), 'r_ap': np.float64(0.033), 'gex': np.float64(-0.025), 'fed': np.float64(0.016), 'fed+1': np.float64(0.005), 'v9': np.float64(0.027), 'v3': np.float64(-0.017), 'vol': np.float64(0.003), 'cpi': np.float64(-0.01), 'nfp': np.float64(-0.002), 'rep': np.float64(0.012), 'lado': np.float64(-0.014), 'ampl': np.float64(-0.01), 'disp': np.float64(-0.013)}
+  2021-2026: correlación predicción–movimiento +0.205 (p 0.0000) | predicción–$ del bot +0.023 (p 0.405)
+  2021-2022: correlación predicción–movimiento +0.165 (p 0.0011) | predicción–$ del bot +0.012 (p 0.818)
+  2023-2026: correlación predicción–movimiento +0.219 (p 0.0000) | predicción–$ del bot +0.021 (p 0.520)
+  2025-2026: correlación predicción–movimiento +0.260 (p 0.0000) | predicción–$ del bot -0.010 (p 0.833)
+  dice quieto   429 días | movimiento 0.375 | de verdad quietos 40% | bot  +13.6 (t +0.7) 2019-2022 +50 2023-2026 +2
+  dice medio    449 días | movimiento 0.438 | de verdad quietos 33% | bot  +40.0 (t +1.8) 2019-2022 +80 2023-2026 +23
+  dice movido   478 días | movimiento 0.560 | de verdad quietos 28% | bot  +45.6 (t +1.9) 2019-2022 +37 2023-2026 +49
+  U1: fijo 33.6 (Sharpe 1.13) → 33.3 (1.12) | dif -0.31 t -0.05 | 2021-23 -2.8, 2024-26 +1.9, 25-26 +4.9 | supera al 82%
+  U2: fijo 33.6 (Sharpe 1.13) → 34.1 (1.12) | dif +0.53 t +0.12 | 2021-23 -2.3, 2024-26 +3.0, 25-26 +0.3 | supera al 70%
+  TECHO (acertando siempre el tercio quieto): 33.6 → 86.1/día, Sharpe 2.90
