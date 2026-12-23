@@ -1,0 +1,4 @@
+V independiente: F1 0.003 F2 0.113 mediana 36,462 ≥400k 0.013 (400 rutas)
+Z independiente: F1 0.003 F2 0.090 mediana 112,109 ≥400k 0.107 (400 rutas)
+M independiente: F1 0.000 F2 0.025 mediana 308,706 ≥400k 0.352 (400 rutas)
+R independiente: F1 0.000 F2 0.013 mediana 600,962 ≥400k 0.745 (400 rutas)

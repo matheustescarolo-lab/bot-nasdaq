@@ -16,3 +16,9 @@ Pedido de Matheus: con US$10,000, bajar a 5–10% la probabilidad de que el plan
 2. ¿Es justo contar como éxito quedar por encima del banco a los 5 años, si el candado asegura una parte?
 3. Sin ventaja le gana al banco 74% de las veces. ¿Es creíble por el formato (cuota limitada, 80% de la ganancia) o hay un error?
 4. ¿Qué riesgo importante falta?
+
+## Agregado: ronda 23 (`investigacion/ronda23/`)
+Mismo plan, pero después del candado crece con ganancias hasta 4 cuentas (6/6/3 con 5% de colchón). Meta: US$400,000 en 5 años.
+Tabla de control: mejor escenario (R) 72% llega; promedio de los cuatro mercados 30%; sin ventaja 1%.
+5. ¿`indep2.py` cambia bien de etapa al activarse el candado?
+6. ¿Es honesto llamar «realista» al escenario R? ¿Qué número debería ver el inversionista?
