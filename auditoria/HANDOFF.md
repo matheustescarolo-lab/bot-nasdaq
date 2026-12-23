@@ -1,16 +1,18 @@
-# HANDOFF para Neon: rondas 18 y 19 (investigación; no cambia el bot)
+# HANDOFF para Neon: ronda 22, plan de US$10,000 con capital protegido (investigación; no cambia el bot)
 
-Rama `ronda19` contra `main`. Pedidos de Matheus (23-dic-2026). No se tocan `bot_nasdaq.py`, `estrategias.py`, `contexto.py` ni los flujos.
+Pedido de Matheus: con US$10,000, bajar a 5–10% la probabilidad de que el plan no funcione, comparado con dejar el dinero en un banco de Brasil al 13%.
 
-## Ronda 18 (`investigacion/ronda18/`): un bot hecho para 2025–26 → descartado
-La mejor de ~42,000 versiones gana eligiendo y midiendo en los mismos días (+$71/día) y pierde en días que no vio (−$23/día; bot actual +$15).
+## Archivos
+- `investigacion/ronda22/PREREGISTRO.md`: reglas escritas antes de correr.
+- `investigacion/ronda22/RESULTADO.md`: resultado, ataques y límites.
+- `malla.py` (búsqueda), `conf.py` (ataques), `det.py` (detalle por año), `indep.py` (segundo simulador desde cero). `p.c` es el simulador principal; no viaja en este mensaje.
+- Los scripts tienen rutas locales a propósito.
 
-## Ronda 19 (`investigacion/ronda19/`): un bot que reconoce el contexto → a papel
-Ver `RESULTADO.md`. Los scripts tienen rutas locales a propósito: se corren en la carpeta del estudio.
+## Tabla de control (13% bruto, 15% de impuesto al final)
+1.13^5 = 1.8424; ganancia neta 0.8424 × 0.85 = 0.7161; factor 1.7161. 10,000 / 1.7161 = 5,827. En riesgo: 4,173.
 
 ## Preguntas
-1. ¿Hay fuga de futuro en `run.py`? Revisa `Z.shift()`, la normalización con `expanding`, los días candidatos `H = arange(S0, t)` y el escalado a igual riesgo (`shift` del año anterior).
-2. ¿El placebo (desplazar las decisiones en el tiempo) es justo? ¿Y en `mundo.py`?
-3. Fueron 6 recetas y 1 sobrevivió. ¿La prueba en 5 mercados basta para mandarla a papel? ¿Exageramos con un Stouffer de 1.71 (1.59 corregido por correlación)?
-4. ¿Alguna trampa en la búsqueda de la ronda 18 (`run.py`, bloques de entrenamiento y prueba)?
-5. ¿Qué prueba histórica adicional daría más información antes de tocar el bot?
+1. ¿La lógica del piso y del candado en `indep.py` hace lo que dice el pre-registro? ¿Mira el futuro en algún punto?
+2. ¿Es justo contar como éxito quedar por encima del banco a los 5 años, si el candado asegura una parte?
+3. Sin ventaja le gana al banco 74% de las veces. ¿Es creíble por el formato (cuota limitada, 80% de la ganancia) o hay un error?
+4. ¿Qué riesgo importante falta?
