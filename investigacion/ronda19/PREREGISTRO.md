@@ -28,3 +28,12 @@ Si solo le falta la t: a papel. Si falla los periodos: no se usa.
 ## Informativo
 - **Techo:** cuánto ganaría un bot que supiera de antemano la mejor variante de cada año.
 - A qué años se parece el mercado de los últimos 20 días.
+
+# Segunda parte: ¿la receta sirve en mercados que nunca vio? (escrito después de ver el Nasdaq y antes de correr esto)
+Resultado en el Nasdaq: solo M1-D1 (parecidos + encender/apagar/agrandar) mejora en todos los periodos (+$3.7/día, t 1.0, supera al 96% del contexto equivocado). Le falta la t. Es 1 de 6, así que pudo ser suerte.
+
+**Prueba:** la misma receta congelada (250 parecidos, mismos 7 datos, mismos umbrales), sin ajustar nada, en S&P 500, DAX, CAC, FTSE y Nikkei, 2011 → 13-nov-2026. Mismas dos estrategias en las primeras 6.5 horas desde la apertura local, precio constante de 25,000, mismos costos. Sin volumen real: VWAP simple. Sin rango en días de la Fed solo en el S&P. DAX sin el tramo contaminado (15-jun-2020 a 3-dic-2023).
+
+**Medida:** para cada mercado, z = (diferencia real − media de 500 contextos desplazados) / desviación de esos 500. Así no cuenta como mérito apagar una estrategia que allí nunca gana.
+
+**Criterio:** se confirma si z > 0 en al menos 4 de 5 y el Stouffer de los cinco es ≥ 1.64. Si no, el contexto queda solo como observación.
