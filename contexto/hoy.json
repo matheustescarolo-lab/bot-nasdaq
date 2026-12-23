@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-23",
- "generado_ny": "2026-12-23 09:45",
+ "generado_ny": "2026-12-23 12:50",
  "errores": {},
  "calendario": [
   {
@@ -34,11 +34,11 @@
   "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
   "Republicans are losing faith in the economy under Trump, surveys show",
   "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+  "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+  "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
   "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-  "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
-  "Trump leaves open whether he’ll sign AI chip export control bill",
-  "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
-  "Jim Cramer says these 5 stocks would make great Christmas gifts for your kids"
+  "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+  "Trump leaves open whether he’ll sign AI chip export control bill"
  ],
  "trump": [
   {
@@ -163,24 +163,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27781.25,
+  "precio": 27983.5,
   "cierre_anterior": 27814.5,
-  "cambio": -0.001195419655215857
+  "cambio": 0.006075967570871255
  },
  "sp_futuro": {
-  "precio": 7383.5,
+  "precio": 7409.75,
   "cierre_anterior": 7383.5,
-  "cambio": 0.0
+  "cambio": 0.0035552244870318273
  },
  "vix": {
-  "precio": 17.36,
-  "cierre_anterior": 17.360000610351562,
-  "cambio": -3.5158498890019985e-08
+  "precio": 16.26,
+  "cierre_anterior": 16.260000228881836,
+  "cambio": -1.4076373400229159e-08
  },
  "vix9d": {
-  "precio": 15.0,
-  "cierre_anterior": 14.829999923706055,
-  "cambio": 0.011463255372118786
+  "precio": 13.31,
+  "cierre_anterior": 13.3100004196167,
+  "cambio": -3.1526422694660994e-08
  },
  "dealers": {
   "fecha": "2026-12-22",
@@ -210,9 +210,9 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.001195419655215857,
-  "vix": 17.36,
-  "vix9d_vix": 0.854,
+  "gap_nasdaq_futuro": 0.006075967570871255,
+  "vix": 16.26,
+  "vix9d_vix": 0.819,
   "dix_pct": 0.37,
   "gex_pct": 0.39,
   "fondos_semana": "aumentaron fuerte",
