@@ -402,3 +402,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-23 14:47:34,inicio,,,,,"tramo de la mañana · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 103,314.52 · FTMO fase 1 · meta del día +6,735 · freno en equity 98,715 · cuenta FTMO · trabaja hasta las 12:50 NY"
 2026-12-23 14:47:34,filtro,,,,,ayer el Nasdaq cerró -1.28%: hoy no opera la zona de ruido
 2026-12-23 14:47:34,contexto,,,,,"07:30 Core PCE Price Index m/m, 07:30 Final GDP q/q, 07:30 Final GDP Price Index q/q · reportaron ayer: [] · hoy: [] / [] · VIX 17.36"
+2026-12-23 15:00:06,pendiente,Rango 30 min,compra,10.0,27684.04,"compra si rompe arriba del rango de 30 min (27,411.53–27,684.03) · stop 27,411.53 · orden 212237747"
+2026-12-23 15:00:06,pendiente,Rango 30 min,venta,10.0,27411.52,"venta si rompe abajo del rango de 30 min (27,411.53–27,684.03) · stop 27,684.03 · orden 212237750"
