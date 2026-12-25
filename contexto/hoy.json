@@ -1,21 +1,39 @@
 {
- "fecha": "2026-12-24",
- "generado_ny": "2026-12-24 12:55",
+ "fecha": "2026-12-25",
+ "generado_ny": "2026-12-25 09:45",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
+  "AI is accelerating cyberattacks. The playbook looks familiar",
+  "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
   "Business is booming in the year-round Christmas town",
-  "12 anonymous executives predict the events that will shake up sports and media in 2027",
   "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-  "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
-  "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+  "12 anonymous executives predict the events that will shake up sports and media in 2027",
+  "Copper faces a $332 billion mining investment gap even as prices slide",
   "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-  "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-  "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits"
+  "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses"
  ],
  "trump": [
+  {
+   "hora": "Fri, 25 Dec 2026 14:01:24 +0000",
+   "texto": "MERRY CHRISTMAS TO ALL! Have a great day — It will be an incredible year for America! President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/44078",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Fri, 25 Dec 2026 11:00:20 +0000",
+   "texto": "Witkoff, Kushner oversee Russia-Ukraine prisoner exchange:   https://  abcnews.com/International/witk  off-kushner-land-belarus-ahead-russia-ukraine-prisoner/story?utm_source=twitter&amp;utm_medium=social&amp;utm_campaign=dhtwitter&amp;utm_content=null&amp;id=138966597",
+   "enlace": "https://www.trumpstruth.org/statuses/44077",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Fri, 25 Dec 2026 00:07:33 +0000",
+   "texto": "I have just signed documents imposing a 100% Tariff on Anthracite Coal Imports that will make our coal mines BOOM, while at the same time providing additional National Security. Merry Christmas and a Happy New Year to our great U.S. Coal Miners. President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/44076",
+   "habla_de_mercado": true
+  },
   {
    "hora": "Thu, 24 Dec 2026 12:04:17 +0000",
    "texto": "View video",
@@ -117,52 +135,34 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/44059",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:46:22 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44060",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:45:51 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44057",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:43:10 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44056",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28259.75,
-  "cierre_anterior": 28142.5,
-  "cambio": 0.004166296526605606
+  "precio": 28272.5,
+  "cierre_anterior": 28272.5,
+  "cambio": 0.0
  },
  "sp_futuro": {
-  "precio": 7487.25,
-  "cierre_anterior": 7441.5,
-  "cambio": 0.0061479540415239065
+  "precio": 7494.25,
+  "cierre_anterior": 7494.25,
+  "cambio": 0.0
  },
  "vix": {
-  "precio": 15.02,
-  "cierre_anterior": 15.680000305175781,
-  "cambio": -0.04209185537821214
+  "precio": 14.82,
+  "cierre_anterior": 14.819999694824219,
+  "cambio": 2.0592158422871876e-08
  },
  "vix9d": {
-  "precio": 11.74,
-  "cierre_anterior": 12.75,
-  "cambio": -0.07921568627450981
+  "precio": 11.71,
+  "cierre_anterior": 11.710000038146973,
+  "cambio": -3.257640601717071e-09
  },
  "dealers": {
-  "fecha": "2026-12-23",
-  "dix": 0.4485,
-  "dix_pct": 0.46,
-  "gex": 6.28,
-  "gex_pct": 0.68
+  "fecha": "2026-12-24",
+  "dix": 0.4518,
+  "dix_pct": 0.52,
+  "gex": 5.06,
+  "gex_pct": 0.47
  },
  "fondos": {
   "reporte": "2026-12-21",
@@ -172,8 +172,8 @@
  },
  "reportes_filas": {},
  "reportes_fuente": {
-  "2026-12-23": "sec.gov",
-  "2026-12-24": "sec.gov"
+  "2026-12-24": "sec.gov",
+  "2026-12-25": "sec.gov"
  },
  "reportes_nasdaq_fallo": "TimeoutError: The read operation timed out",
  "marcas": {
@@ -185,12 +185,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.004166296526605606,
-  "vix": 15.02,
-  "vix9d_vix": 0.813,
-  "dix_pct": 0.46,
-  "gex_pct": 0.68,
+  "gap_nasdaq_futuro": 0.0,
+  "vix": 14.82,
+  "vix9d_vix": 0.79,
+  "dix_pct": 0.52,
+  "gex_pct": 0.47,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 2
+  "trump_posts_de_mercado": 4
  }
 }
