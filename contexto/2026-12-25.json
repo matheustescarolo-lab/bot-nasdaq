@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-25",
- "generado_ny": "2026-12-25 09:45",
+ "generado_ny": "2026-12-25 12:40",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
@@ -8,14 +8,32 @@
  "titulares": [
   "AI is accelerating cyberattacks. The playbook looks familiar",
   "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-  "Business is booming in the year-round Christmas town",
   "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+  "Business is booming in the year-round Christmas town",
   "12 anonymous executives predict the events that will shake up sports and media in 2027",
-  "Copper faces a $332 billion mining investment gap even as prices slide",
   "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-  "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses"
+  "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+  "Copper faces a $332 billion mining investment gap even as prices slide"
  ],
  "trump": [
+  {
+   "hora": "Fri, 25 Dec 2026 17:09:27 +0000",
+   "texto": "Fed’s Warsh may not be able to avoid the Cook case much longer:   https://www.  cnbc.com/2026/12/13/lisa-cook-  white-house-hearing-kevin-warsh-fed.html",
+   "enlace": "https://www.trumpstruth.org/statuses/44081",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Fri, 25 Dec 2026 17:08:34 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44080",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Fri, 25 Dec 2026 15:25:25 +0000",
+   "texto": "MERRY CHRISTMAS TO EVERYONE, except for those who rob, murder, and kill innocent people for no reason whatsoever other than, in a certain way, their brains are mixed up, confused, and sick. Our Country has the best Crime Stats in its History, especially with regard to Murder, where it’s at its Lowest Level since 1900 or, 126 years. In Blue States, like the subways of New York City, the crime infes",
+   "enlace": "https://www.trumpstruth.org/statuses/44079",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Fri, 25 Dec 2026 14:01:24 +0000",
    "texto": "MERRY CHRISTMAS TO ALL! Have a great day — It will be an incredible year for America! President DONALD J. TRUMP",
@@ -117,24 +135,6 @@
    "texto": "View video",
    "enlace": "https://www.trumpstruth.org/statuses/44063",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:47:21 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44061",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:46:56 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44058",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 03:46:40 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44059",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
@@ -191,6 +191,6 @@
   "dix_pct": 0.52,
   "gex_pct": 0.47,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 4
+  "trump_posts_de_mercado": 5
  }
 }
