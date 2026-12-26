@@ -6,19 +6,20 @@ Generado automáticamente cada sábado · reto FTMO desde 2026-12-02 · reglas e
 
 | Dato | Valor |
 |---|---|
-| Días con resumen | 13 (operó en 11) |
-| Resultado acumulado | $+5,188.72 · equity $105,188.72 · cuadra con la equity |
-| Promedio por MNQ base | $+66.52/día (esperado: realista $23.4, mitad $18.38) |
-| Rango del 95% con 13 días | ±$188: con tan pocos días no se puede distinguir ventaja de suerte |
-| Días ganadores / perdedores | 5 / 6 (histórico: 41% ganadores, ganancia media +$322, pérdida media −$156 por MNQ base) |
-| CUSUM | 0 de 8,500 (alarma si lo pasa) |
+| Días con resumen | 17 (operó en 14) |
+| Resultado acumulado | $+5,017.52 · equity $105,017.52 · cuadra con la equity |
+| Promedio por MNQ base | $+49.19/día (esperado: realista $23.4, mitad $18.38) |
+| Rango del 95% con 17 días | ±$164: con tan pocos días no se puede distinguir ventaja de suerte |
+| Días ganadores / perdedores | 6 / 8 (histórico: 41% ganadores, ganancia media +$322, pérdida media −$156 por MNQ base) |
+| CUSUM | 65 de 8,500 (alarma si lo pasa) |
 | Peor día por MNQ base | $-333 (límite histórico -1,367) |
 
 ## Ejecución
 
-- Entradas: 23 · a mercado (sin orden pendiente): 1.
-- Deslizamiento medio: +0.95 pts (≈ $+1.90 por MNQ; la simulación base descuenta $3 por MNQ por operación en el rango de 30 min y $4 en el ruido, en total; por eso los escenarios «realista» y «mitad» suman $14 y $19.5 más por contrato por día).
-- Reconexiones de MT5: 2 · errores: 2 · días con contexto incompleto: 6.
+- Entradas: 27 · a mercado (sin orden pendiente): 1.
+- Deslizamiento medio: +0.94 pts (≈ $+1.89 por MNQ; la simulación base descuenta $3 por MNQ por operación en el rango de 30 min y $4 en el ruido, en total; por eso los escenarios «realista» y «mitad» suman $14 y $19.5 más por contrato por día).
+- Zona de ruido contra el cierre de la vela: +4.42 pts de media en 14 entradas (t 1.7) → sin acción. Se revisa a las 15 y se decide a las 30.
+- Reconexiones de MT5: 2 · errores: 2 · días con contexto incompleto: 14.
 
 ## Qué hacer según el estado
 
