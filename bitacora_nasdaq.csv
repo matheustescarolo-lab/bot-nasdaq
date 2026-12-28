@@ -464,3 +464,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-28 15:12:01,cancela,Rango 30 min,venta,10.0,27650.92,orden pendiente cancelada: se llenó la del otro lado
 2026-12-28 15:12:01,entrada,Rango 30 min,compra,10.0,27827.31,"se llenó la orden pendiente del rango de 30 min (27,650.93–27,827.30) · deslizamiento +0.01 pts · stop 27,650.93 · posición 408470579"
 2026-12-28 17:50:01,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-28 17:53:11,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-28 17:53:12,sombra,,,,,"ayer cerró en el 95% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-28 17:53:12,tamaño,,,,,volatilidad 14 días 1.95% vs normal 1.50% → peso 0.77 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-28 17:53:12,inicio,,,,,"tramo de la tarde · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 54,604.14 · FTMO fase 1 · meta del día +3,456 · freno en equity 50,485 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-28 17:53:12,contexto,,,,,08:30 President Trump Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 15.93
