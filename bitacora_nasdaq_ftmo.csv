@@ -449,3 +449,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-28 17:52:25,tamaño,,,,,volatilidad 14 días 1.95% vs normal 1.50% → peso 0.77 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
 2026-12-28 17:52:25,inicio,,,,,"tramo de la tarde · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 104,540.52 · FTMO fase 1 · meta del día +5,032 · freno en equity 100,418 · cuenta FTMO · trabaja hasta las 15:58 NY"
 2026-12-28 17:52:25,contexto,,,,,08:30 President Trump Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 15.93
+2026-12-28 19:23:54,protege,Rango 30 min,compra,10.0,27829.98,break even · llegó a ir +751 USD (+75.1 pts) · stop de 27654.23 a 27829.98
