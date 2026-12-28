@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-28",
- "generado_ny": "2026-12-28 09:45",
+ "generado_ny": "2026-12-28 12:50",
  "errores": {},
  "calendario": [
   {
@@ -15,16 +15,22 @@
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Trump says U.S. launched a ‘precision strike’ against Cuba",
-  "FAA bars U.S. commercial flights from Cuba airspace after attack",
+  "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+  "FAA bars U.S. commercial flights from Cuban airspace after attack, flights rerouted",
   "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates ",
   "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-  "From AI bets to oil shocks: turbulent 2026 in six charts",
+  "Nvidia may be a coiled spring. Here's how Mike Khouw is trading it",
   "Trump says he will let export control bill become law without his signature",
-  "Here's when it may make sense to reduce your 401(k) contributions",
-  "Iran's nuclear activities are 'stronger than before,' atomic energy chief says"
+  "From AI bets to oil shocks: Turbulent 2026 in six charts",
+  "How the world’s super rich are investing in 2027 — and what they’re avoiding"
  ],
  "trump": [
+  {
+   "hora": "Mon, 28 Dec 2026 16:00:20 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44110",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Mon, 28 Dec 2026 13:29:13 +0000",
    "texto": "Press Conference at Mar-a-Lago, on CUBA, at 9:30! Thank you! President DJT",
@@ -138,33 +144,27 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/44090",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Sun, 27 Dec 2026 19:47:49 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44091",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28039.25,
+  "precio": 28073.0,
   "cierre_anterior": 28272.5,
-  "cambio": -0.008250066318861049
+  "cambio": -0.007056326819347425
  },
  "sp_futuro": {
-  "precio": 7458.0,
+  "precio": 7467.75,
   "cierre_anterior": 7494.25,
-  "cambio": -0.004837041731994507
+  "cambio": -0.003536044300630481
  },
  "vix": {
-  "precio": 16.88,
-  "cierre_anterior": 16.8799991607666,
-  "cambio": 4.9717620909106586e-08
+  "precio": 15.93,
+  "cierre_anterior": 15.930000305175781,
+  "cambio": -1.9157299191441268e-08
  },
  "vix9d": {
-  "precio": 11.71,
+  "precio": 13.99,
   "cierre_anterior": 11.710000038146973,
-  "cambio": -3.257640601717071e-09
+  "cambio": 0.19470537612515848
  },
  "dealers": {
   "fecha": "2026-12-24",
@@ -194,9 +194,9 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.008250066318861049,
-  "vix": 16.88,
-  "vix9d_vix": 0.694,
+  "gap_nasdaq_futuro": -0.007056326819347425,
+  "vix": 15.93,
+  "vix9d_vix": 0.735,
   "dix_pct": 0.52,
   "gex_pct": 0.47,
   "fondos_semana": "recortaron fuerte",
