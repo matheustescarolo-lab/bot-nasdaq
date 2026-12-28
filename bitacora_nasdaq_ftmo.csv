@@ -440,3 +440,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-28 14:47:39,contexto,,,,,08:30 President Trump Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 16.88
 2026-12-28 15:00:01,pendiente,Rango 30 min,compra,10.0,27831.14,"compra si rompe arriba del rango de 30 min (27,654.23–27,831.13) · stop 27,654.23 · orden 212806340"
 2026-12-28 15:00:02,pendiente,Rango 30 min,venta,10.0,27654.22,"venta si rompe abajo del rango de 30 min (27,654.23–27,831.13) · stop 27,831.13 · orden 212806347"
+2026-12-28 15:11:59,cancela,Rango 30 min,venta,10.0,27654.22,orden pendiente cancelada: se llenó la del otro lado
+2026-12-28 15:11:59,entrada,Rango 30 min,compra,10.0,27829.98,"se llenó la orden pendiente del rango de 30 min (27,654.23–27,831.13) · deslizamiento -1.15 pts · stop 27,654.23 · posición 212806340"
