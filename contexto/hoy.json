@@ -1,156 +1,165 @@
 {
- "fecha": "2026-12-25",
- "generado_ny": "2026-12-25 12:40",
+ "fecha": "2026-12-28",
+ "generado_ny": "2026-12-28 09:45",
  "errores": {},
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "08:30",
+   "hora_ny": "09:30",
+   "evento": "President Trump Speaks",
+   "impacto": "Medium",
+   "estimado": "",
+   "anterior": ""
+  }
+ ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "AI is accelerating cyberattacks. The playbook looks familiar",
-  "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-  "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-  "Business is booming in the year-round Christmas town",
-  "12 anonymous executives predict the events that will shake up sports and media in 2027",
-  "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
-  "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
-  "Copper faces a $332 billion mining investment gap even as prices slide"
+  "Trump says U.S. launched a ‘precision strike’ against Cuba",
+  "FAA bars U.S. commercial flights from Cuba airspace after attack",
+  "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates ",
+  "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+  "From AI bets to oil shocks: turbulent 2026 in six charts",
+  "Trump says he will let export control bill become law without his signature",
+  "Here's when it may make sense to reduce your 401(k) contributions",
+  "Iran's nuclear activities are 'stronger than before,' atomic energy chief says"
  ],
  "trump": [
   {
-   "hora": "Fri, 25 Dec 2026 17:09:27 +0000",
-   "texto": "Fed’s Warsh may not be able to avoid the Cook case much longer:   https://www.  cnbc.com/2026/12/13/lisa-cook-  white-house-hearing-kevin-warsh-fed.html",
-   "enlace": "https://www.trumpstruth.org/statuses/44081",
-   "habla_de_mercado": true
+   "hora": "Mon, 28 Dec 2026 13:29:13 +0000",
+   "texto": "Press Conference at Mar-a-Lago, on CUBA, at 9:30! Thank you! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/44109",
+   "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 25 Dec 2026 17:08:34 +0000",
+   "hora": "Mon, 28 Dec 2026 07:08:03 +0000",
+   "texto": "A STATEMENT FROM THE PRESIDENT OF THE UNITED STATES  At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program, which program is significant. We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been building, a",
+   "enlace": "https://www.trumpstruth.org/statuses/44108",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 07:07:04 +0000",
    "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44080",
+   "enlace": "https://www.trumpstruth.org/statuses/44107",
    "habla_de_mercado": false
   },
   {
-   "hora": "Fri, 25 Dec 2026 15:25:25 +0000",
-   "texto": "MERRY CHRISTMAS TO EVERYONE, except for those who rob, murder, and kill innocent people for no reason whatsoever other than, in a certain way, their brains are mixed up, confused, and sick. Our Country has the best Crime Stats in its History, especially with regard to Murder, where it’s at its Lowest Level since 1900 or, 126 years. In Blue States, like the subways of New York City, the crime infes",
-   "enlace": "https://www.trumpstruth.org/statuses/44079",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 25 Dec 2026 14:01:24 +0000",
-   "texto": "MERRY CHRISTMAS TO ALL! Have a great day — It will be an incredible year for America! President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/44078",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Fri, 25 Dec 2026 11:00:20 +0000",
-   "texto": "Witkoff, Kushner oversee Russia-Ukraine prisoner exchange:   https://  abcnews.com/International/witk  off-kushner-land-belarus-ahead-russia-ukraine-prisoner/story?utm_source=twitter&amp;utm_medium=social&amp;utm_campaign=dhtwitter&amp;utm_content=null&amp;id=138966597",
-   "enlace": "https://www.trumpstruth.org/statuses/44077",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Fri, 25 Dec 2026 00:07:33 +0000",
-   "texto": "I have just signed documents imposing a 100% Tariff on Anthracite Coal Imports that will make our coal mines BOOM, while at the same time providing additional National Security. Merry Christmas and a Happy New Year to our great U.S. Coal Miners. President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/44076",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Thu, 24 Dec 2026 12:04:17 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44075",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Thu, 24 Dec 2026 01:19:09 +0000",
+   "hora": "Mon, 28 Dec 2026 07:06:55 +0000",
    "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44074",
+   "enlace": "https://www.trumpstruth.org/statuses/44102",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 23:48:48 +0000",
-   "texto": "Thank you for buying Boeing — A Great American Company! President DONALD J. TRUMP   View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44073",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 23:35:59 +0000",
-   "texto": "The Biggest Problem we have isn’t China, it’s the Fed, and their ridiculous Interest Rate hikes! We should have the lowest Interest Rates anywhere in the World, and we would quickly reduce our Debt and Costs. President DONALD J. TRUMP",
-   "enlace": "https://www.trumpstruth.org/statuses/44072",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 23:33:26 +0000",
-   "texto": "The Christmas Ceasefire between Russia and Ukraine (which both sides agreed to upon my request!) is in effect NOW, and will continue through December 26th. This will be the FIRST Christmas Ceasefire, and the longest Holiday Pause in fighting, since this terrible War began nearly 5 years ago.  Today marks an important step forward toward PEACE, and a wonderful Christmas gift for millions of familie",
-   "enlace": "https://www.trumpstruth.org/statuses/44071",
-   "habla_de_mercado": true
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 22:27:07 +0000",
-   "texto": "President Donald J. Trump signs the Farm, Food, and National Security Act of 2026:   https://www.  youtube.com/watch?v=OM8uxnfCqw  o",
-   "enlace": "https://www.trumpstruth.org/statuses/44070",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 14:24:40 +0000",
-   "texto": "Clint Eastwood was fantastic! The Good, the Bad, and the Ugly was one of my All Time favorite movies. He had a style that was unique — The coolest of them all! I watched Clint from many different angles, including Politics, where he was one of the few that had the Courage in Hollywood to come out and spew Conservative thought. Many would follow, but he was truly an ORIGINAL. Above all else, Clint ",
-   "enlace": "https://www.trumpstruth.org/statuses/44069",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Wed, 23 Dec 2026 04:00:05 +0000",
+   "hora": "Mon, 28 Dec 2026 07:06:46 +0000",
    "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44068",
+   "enlace": "https://www.trumpstruth.org/statuses/44103",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:59:13 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117833618767282021    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44066",
+   "hora": "Mon, 28 Dec 2026 07:06:24 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44104",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:58:53 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44067",
+   "hora": "Mon, 28 Dec 2026 07:06:17 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44105",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:56:12 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117833607252740816    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44064",
+   "hora": "Mon, 28 Dec 2026 07:06:05 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44106",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:55:57 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44065",
+   "hora": "Mon, 28 Dec 2026 07:05:42 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44098",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:49:31 +0000",
-   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117833581294866598    View image   Quoted  Donald J. Trump       View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44062",
+   "hora": "Mon, 28 Dec 2026 07:05:33 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44099",
    "habla_de_mercado": false
   },
   {
-   "hora": "Wed, 23 Dec 2026 03:49:21 +0000",
-   "texto": "View video",
-   "enlace": "https://www.trumpstruth.org/statuses/44063",
+   "hora": "Mon, 28 Dec 2026 07:05:24 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44100",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 07:05:10 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44101",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 05:31:20 +0000",
+   "texto": "Trump Scores Legal Victory Against New York Times, Judge Allows Key Defamation Claims to Proceed:   https://www.  newsmax.com/newsfront/trump-ny  times-defamation/2026/11/19/id/1276942/",
+   "enlace": "https://www.trumpstruth.org/statuses/44097",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 05:30:49 +0000",
+   "texto": "White House: Trump Economy 'Roaring, Soaring' as Holiday Sales Break Records:   https://www.  newsmax.com/finance/streettalk  /white-house-donald-trump-economy/2026/11/30/id/1277931/",
+   "enlace": "https://www.trumpstruth.org/statuses/44095",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 05:30:23 +0000",
+   "texto": "Trump Hits 17 Major Accomplishments in 2026:   https://www.  newsmax.com/newsfront/donald-t  rump-congress-economy/2026/12/25/id/1280734/",
+   "enlace": "https://www.trumpstruth.org/statuses/44096",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 02:05:35 +0000",
+   "texto": "The Kennedy Center Honors is now airing on CBS. Watch it, it’s really a great Show! President DONALD J. TRUMP",
+   "enlace": "https://www.trumpstruth.org/statuses/44094",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Sun, 27 Dec 2026 21:26:13 +0000",
+   "texto": "I am not going to sign the Export Controls Modernization Act of 2026 because it is not necessary, and does serious damage to our relationship with China, a country which no one has been tougher on than President Donald J. Trump. It was me, if you remember, many years ago, who called out the problems of allowing China to dominate World Trade. I was the lone voice into the wind, and now I am the lon",
+   "enlace": "https://www.trumpstruth.org/statuses/44092",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Sun, 27 Dec 2026 21:25:58 +0000",
+   "texto": "Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other countries near ZERO, the United States has to seriously look at its going forward Cost Structure. We should pay the lowest Interest Rates in the World because almost all of these countries that are paying a lower Interest Rate than us, are ",
+   "enlace": "https://www.trumpstruth.org/statuses/44093",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Sun, 27 Dec 2026 19:47:55 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44090",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Sun, 27 Dec 2026 19:47:49 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44091",
    "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28272.5,
+  "precio": 28039.25,
   "cierre_anterior": 28272.5,
-  "cambio": 0.0
+  "cambio": -0.008250066318861049
  },
  "sp_futuro": {
-  "precio": 7494.25,
+  "precio": 7458.0,
   "cierre_anterior": 7494.25,
-  "cambio": 0.0
+  "cambio": -0.004837041731994507
  },
  "vix": {
-  "precio": 14.82,
-  "cierre_anterior": 14.819999694824219,
-  "cambio": 2.0592158422871876e-08
+  "precio": 16.88,
+  "cierre_anterior": 16.8799991607666,
+  "cambio": 4.9717620909106586e-08
  },
  "vix9d": {
   "precio": 11.71,
@@ -173,7 +182,7 @@
  "reportes_filas": {},
  "reportes_fuente": {
   "2026-12-24": "sec.gov",
-  "2026-12-25": "sec.gov"
+  "2026-12-28": "sec.gov"
  },
  "reportes_nasdaq_fallo": "TimeoutError: The read operation timed out",
  "marcas": {
@@ -185,12 +194,12 @@
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": 0.0,
-  "vix": 14.82,
-  "vix9d_vix": 0.79,
+  "gap_nasdaq_futuro": -0.008250066318861049,
+  "vix": 16.88,
+  "vix9d_vix": 0.694,
   "dix_pct": 0.52,
   "gex_pct": 0.47,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 5
+  "trump_posts_de_mercado": 2
  }
 }
