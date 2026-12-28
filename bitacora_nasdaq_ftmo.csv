@@ -432,3 +432,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-24 17:57:26,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 15.02
 2026-12-24 17:57:26,filtro,,,,,medio día de bolsa (cierra 13:00): no opera; la simulación de 8 años no incluye medios días
 2026-12-24 17:57:26,aviso,,,,,el día ya se cerró y se publicó el resumen: no vuelvo a operar hoy
+2026-12-28 14:47:39,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-28 14:47:39,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-28 14:47:39,sombra,,,,,"ayer cerró en el 95% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-28 14:47:39,tamaño,,,,,volatilidad 14 días 1.95% vs normal 1.50% → peso 0.77 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-28 14:47:39,inicio,,,,,"tramo de la mañana · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 105,017.52 · FTMO fase 1 · meta del día +5,032 · freno en equity 100,418 · cuenta FTMO · trabaja hasta las 12:50 NY"
+2026-12-28 14:47:39,contexto,,,,,08:30 President Trump Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 16.88
