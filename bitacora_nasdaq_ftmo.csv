@@ -443,3 +443,9 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-28 15:11:59,cancela,Rango 30 min,venta,10.0,27654.22,orden pendiente cancelada: se llenó la del otro lado
 2026-12-28 15:11:59,entrada,Rango 30 min,compra,10.0,27829.98,"se llenó la orden pendiente del rango de 30 min (27,654.23–27,831.13) · deslizamiento -1.15 pts · stop 27,654.23 · posición 212806340"
 2026-12-28 17:50:00,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-28 17:52:25,aviso,,,,,cuenta FTMO …449 marcada como real en MT5 (capital simulado de FTMO): opero
+2026-12-28 17:52:25,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-28 17:52:25,sombra,,,,,"ayer cerró en el 95% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-28 17:52:25,tamaño,,,,,volatilidad 14 días 1.95% vs normal 1.50% → peso 0.77 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-28 17:52:25,inicio,,,,,"tramo de la tarde · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 104,540.52 · FTMO fase 1 · meta del día +5,032 · freno en equity 100,418 · cuenta FTMO · trabaja hasta las 15:58 NY"
+2026-12-28 17:52:25,contexto,,,,,08:30 President Trump Speaks · reportaron ayer: [] · hoy: [] / [] · VIX 15.93
