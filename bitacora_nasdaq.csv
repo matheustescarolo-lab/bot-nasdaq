@@ -482,3 +482,8 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-29 17:09:08,cancela,Rango 30 min,compra,10.0,27950.99,orden pendiente cancelada: se llenó la del otro lado
 2026-12-29 17:09:08,entrada,Rango 30 min,venta,10.0,27828.80,"se llenó la orden pendiente del rango de 30 min (27,828.81–27,950.98) · deslizamiento +0.01 pts · stop 27,950.98 · posición 409327521"
 2026-12-29 17:50:02,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-29 17:53:46,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-29 17:53:46,sombra,,,,,"ayer cerró en el 90% de su rango: zona de ruido sería ×1.5; en sombra, no cambia el tamaño"
+2026-12-29 17:53:46,tamaño,,,,,volatilidad 14 días 1.90% vs normal 1.51% → peso 0.79 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-29 17:53:46,inicio,,,,,"tramo de la tarde · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 55,832.94 · FTMO fase 1 · meta del día +2,649 · freno en equity 51,292 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-29 17:53:46,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 15.85
