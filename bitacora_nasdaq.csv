@@ -481,3 +481,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-29 15:00:05,pendiente,Rango 30 min,venta,10.0,27828.80,"venta si rompe abajo del rango de 30 min (27,828.81–27,950.98) · stop 27,950.98 · orden 409327521"
 2026-12-29 17:09:08,cancela,Rango 30 min,compra,10.0,27950.99,orden pendiente cancelada: se llenó la del otro lado
 2026-12-29 17:09:08,entrada,Rango 30 min,venta,10.0,27828.80,"se llenó la orden pendiente del rango de 30 min (27,828.81–27,950.98) · deslizamiento +0.01 pts · stop 27,950.98 · posición 409327521"
+2026-12-29 17:50:02,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
