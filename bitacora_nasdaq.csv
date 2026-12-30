@@ -502,3 +502,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 17:43:06,sombra50k,,,,,sombra 50K: meta del día +911 alcanzada → día fijo en +917.65
 2026-12-30 17:43:06,meta,,,,,"meta del día FTMO +1,823 alcanzada (+1,835)"
 2026-12-30 17:43:06,salida,Rango 30 min,compra,10.0,27578.90,"meta del día alcanzada (+1,835 USD) · entró a 27762.53 · resultado aprox. +1,836.30 USD · posición 410055920"
+2026-12-30 17:50:06,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
