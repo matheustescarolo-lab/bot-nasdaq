@@ -503,3 +503,7 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 17:43:06,meta,,,,,"meta del día FTMO +1,823 alcanzada (+1,835)"
 2026-12-30 17:43:06,salida,Rango 30 min,compra,10.0,27578.90,"meta del día alcanzada (+1,835 USD) · entró a 27762.53 · resultado aprox. +1,836.30 USD · posición 410055920"
 2026-12-30 17:50:06,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-30 17:54:01,sombra,,,,,"fondos apalancados recortaron fuerte (COT): sería ×0.5; en sombra, no cambia el tamaño"
+2026-12-30 17:54:01,tamaño,,,,,volatilidad 14 días 1.90% vs normal 1.51% → peso 0.80 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-30 17:54:01,inicio,,,,,"tramo de la tarde · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 58,554.84 · FTMO fase 1 · meta del día +1,823 · freno en equity 52,119 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-30 17:54:01,contexto,,,,,13:00 FOMC Meeting Minutes · reportaron ayer: [] · hoy: [] / [] · VIX 16.41
