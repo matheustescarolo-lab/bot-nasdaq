@@ -507,3 +507,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 17:54:01,tamaño,,,,,volatilidad 14 días 1.90% vs normal 1.51% → peso 0.80 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
 2026-12-30 17:54:01,inicio,,,,,"tramo de la tarde · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 58,554.84 · FTMO fase 1 · meta del día +1,823 · freno en equity 52,119 · cuenta demo · trabaja hasta las 15:58 NY"
 2026-12-30 17:54:01,contexto,,,,,13:00 FOMC Meeting Minutes · reportaron ayer: [] · hoy: [] / [] · VIX 16.41
+2026-12-30 20:55:09,resumen,,,,,"📊 Update del bot Nasdaq (reglas FTMO) — 30-12-2026 | 💰 Cuenta: $58,554.84 | • Rango 30 min: 1 operación(es) · +1,836.30 USD | • Zona de ruido: sin operaciones | 🧮 Total del día: +1,836.30 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🏆 FASE 1 APROBADA en 22 días (+$10,064). Mañana arranca la fase 2 (meta +5%). | 🪩 Sombra FTMO 50K (0.5×): FASE 1 APROBADA en 22 días (+$5,031) | ✅ Sin errores"

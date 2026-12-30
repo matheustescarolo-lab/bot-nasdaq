@@ -70,7 +70,8 @@
    "obj": 55000.0
   },
   "salidas_srv": [],
-  "meta_ok": true
+  "meta_ok": true,
+  "resumido": "2026-12-30"
  },
  "ftmo_50k": {
   "fase": 2,
