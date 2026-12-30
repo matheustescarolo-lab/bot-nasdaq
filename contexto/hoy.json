@@ -1,21 +1,84 @@
 {
- "fecha": "2026-12-29",
- "generado_ny": "2026-12-29 12:50",
+ "fecha": "2026-12-30",
+ "generado_ny": "2026-12-30 09:45",
  "errores": {},
- "calendario": [],
+ "calendario": [
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Meeting Minutes",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  }
+ ],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-  "Google says attacker stole code of Gemini AI models in cyber breach",
-  "Starbucks to test new food items in 2027 as turnaround gains steam",
-  "Amazon shares are doing something unusual",
-  "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
-  "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-  "2026 was a pivotal year for prediction markets. What awaits them in 2027",
-  "The housing market is still struggling, but prices keep rising. Here's why"
+  "Trump's Cuba strikes raise stakes for Rubio in 2028",
+  "Bombshell court ruling takes down one of crypto’s hottest trades",
+  "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
+  "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+  "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+  "What Trump’s Cuba strike could mean for China’s Taiwan plans",
+  "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
+  "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out"
  ],
  "trump": [
+  {
+   "hora": "Wed, 30 Dec 2026 13:49:53 +0000",
+   "texto": "I just spoke to President Vladimir Putin concerning the War with Russia and Ukraine. He has just released 1,000 prisoners, and will additionally be doing a prisoner swap of 1,404 prisoners, 702 on each side. I am happy to report that this will all be done, prior to the New Year, so that everyone, who has suffered so much, can be home with their families. It will take place tomorrow. I get the stro",
+   "enlace": "https://www.trumpstruth.org/statuses/44126",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 30 Dec 2026 04:19:11 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117873332616341920    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44124",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 30 Dec 2026 04:18:38 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44125",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 21:48:48 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44123",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:39 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44118",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:32 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44119",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:22 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44120",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:15 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44121",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:12 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44122",
+   "habla_de_mercado": false
+  },
   {
    "hora": "Tue, 29 Dec 2026 14:27:30 +0000",
    "texto": "Iran is desperate to make a Deal, which will be legendary for the United States and, indeed, the World, but they’re holding out based on the Democrats’ constantly threatening the Republican Party with all forms of retribution and scorn. This tremendous sign of Weakness and Disunity within the U.S.A. is a “Hope Certificate” that will make a Deal impossible to get until that “hope” is GONE from thei",
@@ -81,88 +144,34 @@
    "texto": "View image",
    "enlace": "https://www.trumpstruth.org/statuses/44107",
    "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:06:55 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44102",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:06:46 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44103",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:06:24 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44104",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:06:17 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44105",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:06:05 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44106",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:05:42 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44098",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:05:33 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44099",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:05:24 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44100",
-   "habla_de_mercado": false
-  },
-  {
-   "hora": "Mon, 28 Dec 2026 07:05:10 +0000",
-   "texto": "View image",
-   "enlace": "https://www.trumpstruth.org/statuses/44101",
-   "habla_de_mercado": false
   }
  ],
  "nasdaq_futuro": {
-  "precio": 28074.0,
-  "cierre_anterior": 28184.75,
-  "cambio": -0.003929429922209682
+  "precio": 28064.75,
+  "cierre_anterior": 28020.75,
+  "cambio": 0.0015702648929811769
  },
  "sp_futuro": {
-  "precio": 7450.75,
-  "cierre_anterior": 7480.25,
-  "cambio": -0.003943718458607637
+  "precio": 7454.0,
+  "cierre_anterior": 7455.0,
+  "cambio": -0.00013413816230722908
  },
  "vix": {
-  "precio": 15.85,
-  "cierre_anterior": 15.850000381469727,
-  "cambio": -2.4067490111967516e-08
+  "precio": 15.63,
+  "cierre_anterior": 15.630000114440918,
+  "cambio": -7.321875661325805e-09
  },
  "vix9d": {
-  "precio": 13.44,
-  "cierre_anterior": 13.369999885559082,
-  "cambio": 0.005235610698585358
+  "precio": 13.08,
+  "cierre_anterior": 13.079999923706055,
+  "cambio": 5.832870408895019e-09
  },
  "dealers": {
-  "fecha": "2026-12-28",
-  "dix": 0.4452,
-  "dix_pct": 0.39,
-  "gex": 4.66,
-  "gex_pct": 0.41
+  "fecha": "2026-12-29",
+  "dix": 0.4344,
+  "dix_pct": 0.22,
+  "gex": 4.04,
+  "gex_pct": 0.33
  },
  "fondos": {
   "reporte": "2026-12-21",
@@ -172,25 +181,25 @@
  },
  "reportes_filas": {},
  "reportes_fuente": {
-  "2026-12-28": "sec.gov",
-  "2026-12-29": "sec.gov"
+  "2026-12-29": "sec.gov",
+  "2026-12-30": "sec.gov"
  },
  "reportes_nasdaq_fallo": "TimeoutError: The read operation timed out",
  "marcas": {
   "decision_fed": false,
-  "minutas_fed": false,
+  "minutas_fed": true,
   "cpi": false,
   "empleo_nfp": false,
   "pce": false,
   "gigantes_reportaron_ayer_tras_cierre": [],
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
-  "gap_nasdaq_futuro": -0.003929429922209682,
-  "vix": 15.85,
-  "vix9d_vix": 0.844,
-  "dix_pct": 0.39,
-  "gex_pct": 0.41,
+  "gap_nasdaq_futuro": 0.0015702648929811769,
+  "vix": 15.63,
+  "vix9d_vix": 0.837,
+  "dix_pct": 0.22,
+  "gex_pct": 0.33,
   "fondos_semana": "recortaron fuerte",
-  "trump_posts_de_mercado": 2
+  "trump_posts_de_mercado": 3
  }
 }

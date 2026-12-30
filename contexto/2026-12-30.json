@@ -1,0 +1,205 @@
+{
+ "fecha": "2026-12-30",
+ "generado_ny": "2026-12-30 09:45",
+ "errores": {},
+ "calendario": [
+  {
+   "hora_mx": "13:00",
+   "hora_ny": "14:00",
+   "evento": "FOMC Meeting Minutes",
+   "impacto": "High",
+   "estimado": "",
+   "anterior": ""
+  }
+ ],
+ "reportes_ayer": [],
+ "reportes_hoy": [],
+ "titulares": [
+  "Trump's Cuba strikes raise stakes for Rubio in 2028",
+  "Bombshell court ruling takes down one of crypto’s hottest trades",
+  "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
+  "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+  "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+  "What Trump’s Cuba strike could mean for China’s Taiwan plans",
+  "The Saver’s Match starts in 2027. Here's who can get up to $1,000 for retirement",
+  "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out"
+ ],
+ "trump": [
+  {
+   "hora": "Wed, 30 Dec 2026 13:49:53 +0000",
+   "texto": "I just spoke to President Vladimir Putin concerning the War with Russia and Ukraine. He has just released 1,000 prisoners, and will additionally be doing a prisoner swap of 1,404 prisoners, 702 on each side. I am happy to report that this will all be done, prior to the New Year, so that everyone, who has suffered so much, can be home with their families. It will take place tomorrow. I get the stro",
+   "enlace": "https://www.trumpstruth.org/statuses/44126",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Wed, 30 Dec 2026 04:19:11 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117873332616341920    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44124",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Wed, 30 Dec 2026 04:18:38 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44125",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 21:48:48 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44123",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:39 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44118",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:32 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44119",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:22 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44120",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:15 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44121",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 19:23:12 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44122",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 14:27:30 +0000",
+   "texto": "Iran is desperate to make a Deal, which will be legendary for the United States and, indeed, the World, but they’re holding out based on the Democrats’ constantly threatening the Republican Party with all forms of retribution and scorn. This tremendous sign of Weakness and Disunity within the U.S.A. is a “Hope Certificate” that will make a Deal impossible to get until that “hope” is GONE from thei",
+   "enlace": "https://www.trumpstruth.org/statuses/44117",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 14:21:31 +0000",
+   "texto": "The final 1,400 Prisoners of War covered by the Agreement my Team negotiated in Abu Dhabi between Russia and Ukraine (700 from each side) will be exchanged and released in Belarus on December 30th and 31st, and are expected to be HOME in time for the New Year.   This will complete the LARGEST Prisoner Exchange of this terrible War, made possible through the Diplomatic Efforts of the United States,",
+   "enlace": "https://www.trumpstruth.org/statuses/44116",
+   "habla_de_mercado": true
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 12:00:46 +0000",
+   "texto": "RT: https://truthsocial.com/users/realDonaldTrump/statuses/117869486558353463    View image   Quoted  Donald J. Trump       View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44114",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 12:00:32 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44115",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Tue, 29 Dec 2026 01:23:38 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44113",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 21:48:44 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44112",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 18:23:45 +0000",
+   "texto": "The attack on Cuba was very popular within the United States, especially among the Hispanic Community. Emmanuel Macron, soon to be the former President of France, which has absolutely nothing to do with Cuba, and never will, was against the strike. Why would France care about something we're doing with respect to important United States Interests, in this case, 90 miles from our Border? Emmanuel s",
+   "enlace": "https://www.trumpstruth.org/statuses/44111",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 16:00:20 +0000",
+   "texto": "View video",
+   "enlace": "https://www.trumpstruth.org/statuses/44110",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 13:29:13 +0000",
+   "texto": "Press Conference at Mar-a-Lago, on CUBA, at 9:30! Thank you! President DJT",
+   "enlace": "https://www.trumpstruth.org/statuses/44109",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 07:08:03 +0000",
+   "texto": "A STATEMENT FROM THE PRESIDENT OF THE UNITED STATES  At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program, which program is significant. We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been building, a",
+   "enlace": "https://www.trumpstruth.org/statuses/44108",
+   "habla_de_mercado": false
+  },
+  {
+   "hora": "Mon, 28 Dec 2026 07:07:04 +0000",
+   "texto": "View image",
+   "enlace": "https://www.trumpstruth.org/statuses/44107",
+   "habla_de_mercado": false
+  }
+ ],
+ "nasdaq_futuro": {
+  "precio": 28064.75,
+  "cierre_anterior": 28020.75,
+  "cambio": 0.0015702648929811769
+ },
+ "sp_futuro": {
+  "precio": 7454.0,
+  "cierre_anterior": 7455.0,
+  "cambio": -0.00013413816230722908
+ },
+ "vix": {
+  "precio": 15.63,
+  "cierre_anterior": 15.630000114440918,
+  "cambio": -7.321875661325805e-09
+ },
+ "vix9d": {
+  "precio": 13.08,
+  "cierre_anterior": 13.079999923706055,
+  "cambio": 5.832870408895019e-09
+ },
+ "dealers": {
+  "fecha": "2026-12-29",
+  "dix": 0.4344,
+  "dix_pct": 0.22,
+  "gex": 4.04,
+  "gex_pct": 0.33
+ },
+ "fondos": {
+  "reporte": "2026-12-21",
+  "neto_apalancados": -0.0511,
+  "cambio_semana": -0.0741,
+  "lectura": "recortaron fuerte"
+ },
+ "reportes_filas": {},
+ "reportes_fuente": {
+  "2026-12-29": "sec.gov",
+  "2026-12-30": "sec.gov"
+ },
+ "reportes_nasdaq_fallo": "TimeoutError: The read operation timed out",
+ "marcas": {
+  "decision_fed": false,
+  "minutas_fed": true,
+  "cpi": false,
+  "empleo_nfp": false,
+  "pce": false,
+  "gigantes_reportaron_ayer_tras_cierre": [],
+  "gigantes_reportan_hoy_antes": [],
+  "gigantes_reportan_hoy_tras_cierre": [],
+  "gap_nasdaq_futuro": 0.0015702648929811769,
+  "vix": 15.63,
+  "vix9d_vix": 0.837,
+  "dix_pct": 0.22,
+  "gex_pct": 0.33,
+  "fondos_semana": "recortaron fuerte",
+  "trump_posts_de_mercado": 3
+ }
+}
