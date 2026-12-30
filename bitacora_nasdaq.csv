@@ -496,3 +496,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 14:48:16,contexto,,,,,13:00 FOMC Meeting Minutes · reportaron ayer: [] · hoy: [] / [] · VIX 15.63
 2026-12-30 15:00:08,pendiente,Rango 30 min,compra,10.0,27886.01,"compra si rompe arriba del rango de 30 min (27,762.54–27,886.00) · stop 27,762.54 · orden 410055915"
 2026-12-30 15:00:08,pendiente,Rango 30 min,venta,10.0,27762.53,"venta si rompe abajo del rango de 30 min (27,762.54–27,886.00) · stop 27,886.00 · orden 410055920"
+2026-12-30 15:30:43,cancela,Rango 30 min,compra,10.0,27886.01,orden pendiente cancelada: se llenó la del otro lado
+2026-12-30 15:30:43,entrada,Rango 30 min,venta,10.0,27762.53,"se llenó la orden pendiente del rango de 30 min (27,762.54–27,886.00) · deslizamiento +0.01 pts · stop 27,886.00 · posición 410055920"
