@@ -42,11 +42,11 @@
   }
  ],
  "ftmo": {
-  "fase": 1,
-  "inicio": "2026-11-19",
-  "base": 48491.1,
-  "cierre_prev": 56718.54,
-  "dias": 21,
+  "fase": 2,
+  "inicio": "2026-12-30",
+  "base": 58554.84,
+  "cierre_prev": 58554.84,
+  "dias": 0,
   "listo": false,
   "login": "d4b0cc700447",
   "etapa": "reto"
@@ -73,14 +73,31 @@
   "meta_ok": true
  },
  "ftmo_50k": {
-  "fase": 1,
-  "inicio": "2026-11-19",
-  "base": 50000.0,
-  "eq": 54113.72,
-  "cierre_prev": 54113.72,
-  "dias": 21,
+  "fase": 2,
+  "inicio": "2026-12-30",
+  "base": 55031.37,
+  "eq": 55031.37,
+  "cierre_prev": 55031.37,
+  "dias": 0,
   "listo": false,
-  "ultimo": "2026-12-29"
+  "ultimo": "2026-12-30"
  },
- "historial_ftmo_50k": []
+ "historial_ftmo_50k": [
+  {
+   "fase": 1,
+   "inicio": "2026-11-19",
+   "fin": "2026-12-30",
+   "resultado": "aprobada",
+   "dias": 22
+  }
+ ],
+ "historial_ftmo": [
+  {
+   "fase": 1,
+   "inicio": "2026-11-19",
+   "fin": "2026-12-30",
+   "resultado": "aprobada",
+   "dias": 22
+  }
+ ]
 }
