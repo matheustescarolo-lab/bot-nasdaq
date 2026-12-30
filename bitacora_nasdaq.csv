@@ -494,3 +494,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 14:48:16,tamaño,,,,,volatilidad 14 días 1.90% vs normal 1.51% → peso 0.80 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
 2026-12-30 14:48:16,inicio,,,,,"tramo de la mañana · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 56,718.54 · FTMO fase 1 · meta del día +1,823 · freno en equity 52,119 · cuenta demo · trabaja hasta las 12:50 NY"
 2026-12-30 14:48:16,contexto,,,,,13:00 FOMC Meeting Minutes · reportaron ayer: [] · hoy: [] / [] · VIX 15.63
+2026-12-30 15:00:08,pendiente,Rango 30 min,compra,10.0,27886.01,"compra si rompe arriba del rango de 30 min (27,762.54–27,886.00) · stop 27,762.54 · orden 410055915"
+2026-12-30 15:00:08,pendiente,Rango 30 min,venta,10.0,27762.53,"venta si rompe abajo del rango de 30 min (27,762.54–27,886.00) · stop 27,886.00 · orden 410055920"
