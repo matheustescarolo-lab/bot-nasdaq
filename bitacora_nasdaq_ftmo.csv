@@ -493,3 +493,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-30 19:19:33,meta,,,,,"meta del día FTMO +3,374 alcanzada (+3,401)"
 2026-12-30 19:19:33,salida,Rango 30 min,compra,10.0,27453.03,"meta del día alcanzada (+3,401 USD) · entró a 27761.03 · resultado aprox. +3,080.00 USD · posición 213341229"
 2026-12-30 19:19:33,salida,Zona de ruido,compra,10.0,27454.13,"meta del día alcanzada (+3,401 USD) · entró a 27485.13 · resultado aprox. +310.00 USD · posición 213405887"
+2026-12-30 20:55:06,resumen,,,,,"📊 Update del bot Nasdaq FTMO — 30-12-2026 | 💰 Cuenta: $110,049.02 | • Rango 30 min: 1 operación(es) · +3,069.00 USD | • Zona de ruido: 1 operación(es) · +304.00 USD | 🧮 Total del día: +3,373.00 USD (base 6 MNQ por estrategia, ajustado por volatilidad) | 🏆 FASE 1 APROBADA en 17 días (+$10,049). El bot deja de operar esta cuenta: pide la siguiente en FTMO, cambia los secretos FTMO_* y BOT_FTMO_ETAPA. | ✅ Sin errores"

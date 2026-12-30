@@ -3,11 +3,12 @@
   "fase": 1,
   "inicio": "2026-12-02",
   "base": 100000.0,
-  "cierre_prev": 106676.02,
-  "dias": 16,
-  "listo": false,
+  "cierre_prev": 110049.02,
+  "dias": 17,
+  "listo": true,
   "login": "d68984454eef",
-  "etapa": "fase1"
+  "etapa": "fase1",
+  "aprobada": true
  },
  "dia": {
   "fecha": "2026-12-30",
@@ -19,6 +20,16 @@
   "piso": 101676.02,
   "obj": 110000.0,
   "salidas_srv": [],
-  "meta_ok": true
- }
+  "meta_ok": true,
+  "resumido": "2026-12-30"
+ },
+ "historial_ftmo": [
+  {
+   "fase": 1,
+   "inicio": "2026-12-02",
+   "fin": "2026-12-30",
+   "resultado": "aprobada",
+   "dias": 17
+  }
+ ]
 }
