@@ -3,7 +3,7 @@
 import sys,os,re,io,contextlib; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from motor2 import *
 E=os.environ.get('ESTUDIO','/tmp/estudio'); R=os.environ.get('REPO',os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')))
-sys.path.insert(0,E); os.chdir(E)
+sys.path.append(E); os.chdir(E)
 with contextlib.redirect_stdout(io.StringIO()): import reglas as RG, auditoria_fomc as AF
 cal=open(f'{R}/investigacion/scripts/calendario.py').read(); F=set(pd.to_datetime(re.search(r'FOMC="""(.*?)"""',cal,re.S).group(1).split()))
 def correr(D,F,ini,MO,MR):
