@@ -54,21 +54,25 @@
  "dia": {
   "fecha": "2026-12-31",
   "eq_inicio": 58554.84,
-  "min_eq": 58554.84,
-  "cerrado": false,
+  "min_eq": 58298.44,
+  "cerrado": true,
   "quemado": false,
   "meta": 5050.0,
   "piso": 53554.84,
   "obj": 63554.84,
   "sombra_50k": {
    "eq_inicio": 55031.37,
-   "min_eq": 55031.37,
-   "fijo": null,
+   "min_eq": 54903.170000000006,
+   "fijo": 2529.45,
    "quemado": false,
    "meta": 2525.0,
    "piso": 52531.37,
    "obj": 57531.37
-  }
+  },
+  "salidas_srv": [
+   342379074
+  ],
+  "meta_ok": true
  },
  "ftmo_50k": {
   "fase": 2,
