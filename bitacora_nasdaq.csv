@@ -521,3 +521,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-31 15:43:44,salida,Zona de ruido,compra,10.0,27252.43,la cerró el servidor por stop · resultado +500.00 USD · deal 342379074
 2026-12-31 16:00:01,entrada,Zona de ruido,venta,10.0,27220.22,"cerró fuera de la zona de ruido · chequeo 11:00 NY: cierre 27,219.68 · zona 27,279.32–27,731.68 · VWAP 27,324.68 · stop 27,490.14 · deslizamiento -2.25 pts · vs cierre del chequeo 27,219.68: -0.54 pts · orden 410920087"
 2026-12-31 16:28:12,protege,Zona de ruido,venta,10.0,27170.22,"escalera: asegura +500 USD (+50 pts) · llegó a ir +1,019 USD (+101.9 pts) · stop de 27490.14 a 27170.22"
+2026-12-31 17:34:48,protege,Zona de ruido,venta,10.0,27120.22,"escalera: asegura +1,000 USD (+100 pts) · llegó a ir +1,502 USD (+150.2 pts) · stop de 27170.22 a 27120.22"
