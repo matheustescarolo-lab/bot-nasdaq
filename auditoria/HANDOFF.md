@@ -1,20 +1,25 @@
-# HANDOFF para Neon: prueba de los días de gigantes ×1.5 contra ×1
+# HANDOFF para Neon: días de relleno del reto pagado con el tamaño mínimo
 
-Rama `gigantes-enero` contra `main`. Pedido de Matheus (23-dic-2026). **No cambia el bot, ni `contexto.py`, ni los flujos de GitHub.** Trae investigación y una línea nueva en el informe semanal.
+Rama `relleno-minimo` contra `main`. Pedido de Matheus (31-dic-2026): que el bot siga autónomo en los días que faltan, arriesgando como máximo unos $10 al día.
 
-## 1. La prueba (`investigacion/gigantes_enero/`)
-- `PREREGISTRO.md`: el criterio se cambió antes de tener los datos, por una objeción de Matheus: 2011–18 se parece a hoy en movimiento, no en ventaja. Orden de los commits: 607562b (primera versión), db73644 (criterio final), 28d50f3 (descarga), y después los datos.
-- `prueba.py`: motor del proyecto para 2011–18 y 2019–26. Reproduce el control conocido (+3.40, t 2.3).
-- `reportes_sec.csv`: 1,317 presentaciones públicas de la SEC (`bajar_sec.py`; el proceso de descarga ya se quitó de la rama).
-- `recalculo.py`: segundo cálculo escrito aparte.
-- `RESULTADO.md`: **no decide**. Lista del bot −0.22 $/día (t −0.21, percentil 43%); lista de época +0.27 (t +0.35). Recomendación: sigue ×1.5.
+## Situación
+Cuenta FTMO 2-Step 100K, fase 2. El 31-dic (día 1 de 4) llegó a $105,056.50; la meta es $105,000. FTMO exige 4 días con al menos una posición abierta. Con el código de `main`, los días de relleno usan 2 lotes (1 MNQ) por estrategia: el colchón es de $56.50 y una pérdida normal lo borra.
 
-## 2. Regla del deslizamiento del ruido (`investigacion/monitoreo/`)
-Aprobada por Matheus el 23-dic. Mide la entrada contra el cierre de la vela del chequeo. Con 15 entradas y media > 3 pts, se revisa. Con 30, media > 3 y t ≥ 1.65, se propone bajar el ruido a la mitad. Se suavizó después de ver 14 entradas, y así queda escrito. El monitor solo escribe el informe: no opera.
+## Cambio (`bot_nasdaq.py`)
+1. `lotes_relleno`: con `CUENTA == 'ftmo'` y `ETAPA` en `fase1`/`fase2`, devuelve el mínimo del símbolo (`max(volume_min, volume_step)`, 0.01 lotes en US100.cash). Demo de Tickmill y etapa `reto`: igual que antes.
+2. `main`: `n_mnq` y `n_ruido` del texto de inicio salen de los lotes reales. No se usan para mandar órdenes en modo FTMO.
+
+No cambian: señales, stops, freno, cierre 15:55, meta del día (+$50), tamaño normal ni tamaño de la fondeada. Si la cuenta quedara debajo de la meta, `listo` pasa a falso y vuelve el tamaño normal, como hoy.
+
+## Evidencia
+- 0.01 lotes = $0.01 por punto. Sobre 1,944 días de 2019–26 a precio de hoy: peor momento de un día −$10.89, peor cierre −$7.82, peores 3 días seguidos −$12.58. En 2011–18 a precio de hoy: −$6.45, −$5.11 y −$7.73.
+- Con el tamaño de `main` simulado desde $105,056.50: pasa ~97%, y ~49% de las veces baja un rato de la meta.
+- `tests/test_bot.py`: prueba nueva `test_relleno_reto_pagado_usa_el_minimo`; 98 pruebas OK.
+- Secuencia de 3 cierres con −$10.89 cada uno: día 4, equity $105,023.83, FASE 2 APROBADA.
+- FTMO confirmó por escrito (15-dic) lote mínimo 0.01 en US100.cash. Sus prácticas prohibidas (ftmo.com, consultadas el 31-dic) hablan de posiciones sustancialmente más grandes y de muchas más o muchas menos posiciones; no mencionan operar más chico ni completar días mínimos. El número de operaciones del bot no cambia.
 
 ## Preguntas
-1. ¿Hay fuga de futuro o error en `calendario_sec`, en el emparejamiento con la sesión siguiente o en el placebo?
-2. ¿El criterio final se puede leer como hecho a la medida del resultado? El orden de los commits es la prueba en contra.
-3. ¿«No decide → sigue ×1.5» es una conclusión justa, o los datos piden bajar a ×1.25 o ×1?
-4. ¿La línea nueva del monitor lee bien el signo en compras y ventas?
-5. ¿Algo impide fusionar?
+1. ¿Alguna ruta (`tope_stop`, `_stop_por_usd`, `asegurar_tope`, `proteger`, `lotes_por_margen`, `anotar_salidas`, `hubo_operaciones`) falla o manda una orden inválida con 0.01 lotes?
+2. ¿Puede el cambio afectar el tamaño normal, la cuenta fondeada o el clon de Tickmill?
+3. ¿El segundo tramo del día (tarde) o un relanzamiento del vigía podrían usar otro tamaño?
+4. ¿Algo impide fusionar antes del lunes 4-ene, con la bolsa cerrada?

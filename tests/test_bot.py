@@ -1061,6 +1061,21 @@ class TestBotLogica(unittest.TestCase):
         self.assertEqual(bot_nasdaq.lotes_del_dia(info, 1.0, 2.0)[2:], (6.0, 12.0))   # = la mitad de 100K (12 y 24 lotes)
         self.assertEqual(bot_nasdaq.lotes_relleno(info), 1.0)
 
+    def test_relleno_reto_pagado_usa_el_minimo(self):
+        orig = (bot_nasdaq.CUENTA, bot_nasdaq.ETAPA, bot_nasdaq.ESCALA_FTMO)
+        self.addCleanup(lambda: setattr(bot_nasdaq, 'CUENTA', orig[0]) or setattr(bot_nasdaq, 'ETAPA', orig[1])
+                        or setattr(bot_nasdaq, 'ESCALA_FTMO', orig[2]))
+        bot_nasdaq.ESCALA_FTMO = 1.0; info = self._info()
+        for cuenta, etapa, lotes in (('ftmo', 'fase1', 0.01), ('ftmo', 'fase2', 0.01), ('ftmo', 'reto', 2.0), ('tickmill', 'fase2', 2.0)):
+            bot_nasdaq.CUENTA, bot_nasdaq.ETAPA = cuenta, etapa
+            self.assertEqual(bot_nasdaq.lotes_relleno(info), lotes, (cuenta, etapa))
+        bot_nasdaq.CUENTA, bot_nasdaq.ETAPA = 'ftmo', 'fase2'
+        self.assertEqual(bot_nasdaq.lotes_relleno(self._info(volume_min=0.1, volume_step=0.01)), 0.1)   # respeta el mínimo del bróker
+        self.assertEqual(bot_nasdaq.lotes_relleno(self._info(volume_min=0.01, volume_step=0.1)), 0.1)   # y el paso
+        # el tamaño normal no cambia
+        orig_c = bot_nasdaq.CONTRATOS; self.addCleanup(lambda: setattr(bot_nasdaq, 'CONTRATOS', orig_c)); bot_nasdaq.CONTRATOS = 6.0
+        self.assertEqual(bot_nasdaq.lotes_del_dia(info, 0.77, 0.77)[2:], (10.0, 10.0))
+
     def test_audit012_relleno_minimo_sombra_sin_historial_y_colchon(self):
         orig = (bot_nasdaq.ESCALA_FTMO, bot_nasdaq.SOMBRA_50K)
         self.addCleanup(lambda: setattr(bot_nasdaq, 'ESCALA_FTMO', orig[0]) or setattr(bot_nasdaq, 'SOMBRA_50K', orig[1]))

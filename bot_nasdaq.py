@@ -430,8 +430,11 @@ def lotes_del_dia(info, f_orb, f_ruido):
 
 
 def lotes_relleno(info):
-    """Tamaño de los días de relleno (meta lograda antes de los 4 días): 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K (1 lote)."""
+    """Tamaño de los días de relleno (meta lograda antes de los 4 días). Reto pagado de FTMO (fase1/fase2): el mínimo del símbolo (0.01 lotes),
+    porque ganar más ya no suma y perder puede bajar la cuenta de la meta. Demo y prueba gratis: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K (1 lote)."""
     paso = info.volume_step or 0.01
+    if CUENTA == 'ftmo' and ETAPA in ('fase1', 'fase2'):
+        return round(max(getattr(info, 'volume_min', 0.0) or 0.0, paso), 8)
     lt = round(round(lotes_por_mnq(info) * ESCALA_FTMO / paso) * paso, 8)
     lt = max(lt, getattr(info, 'volume_min', 0.0) or paso)        # AUDIT_012 A1: nunca 0 ni debajo del mínimo (100K: sin cambios)
     vmax = getattr(info, 'volume_max', None)
@@ -1726,9 +1729,9 @@ def main():
                     est['dia']['sombra_50k'] = s50_dia(est, hoy)
                 except Exception as ex:
                     log('aviso', detalle=f'sombra 50K: no pude iniciar el día ({ex})')
-        if est['ftmo']['listo'] and ETAPA != 'fondeada':                     # relleno hasta los 4 días: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K
-            n_mnq = 1 if ESCALA_FTMO == 1.0 else ESCALA_FTMO
+        if est['ftmo']['listo'] and ETAPA != 'fondeada':                     # relleno hasta los 4 días: ver lotes_relleno
             lotes = lotes_ruido = lotes_relleno(info)
+            n_mnq = n_ruido = lotes / lotes_por_mnq(info)              # solo para el texto del registro
         guardar_estado(est)
         dd = est['dia']
         meta_txt = f"FTMO {'fondeada · sin meta' if ETAPA == 'fondeada' else 'fase ' + str(est['ftmo']['fase']) + ' · meta del día +' + format(dd['meta'], ',.0f')} · " + ('MODO RESCATE: sin freno abajo, límite en ' + format(dd['piso'], ',.0f') if en_rescate() else 'freno en equity ' + format(dd['piso'] + FTMO_FRENO * FTMO_INICIAL, ',.0f'))
