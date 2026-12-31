@@ -1,5 +1,5 @@
 <!-- rama viernes-tarde · commit 5a61b6b · modelo gemini-3.8-flash · 2026-12-31 18:48 UTC -->
-# Auditoría 005
+# Auditoría 006 (la nube la numeró 005; se renombró porque la rama relleno-minimo ya tiene su 005)
 **Veredicto:** APROBADO CON CAMBIOS
 
 | ID | Severidad | Archivo:línea | Problema | Corrección sugerida |

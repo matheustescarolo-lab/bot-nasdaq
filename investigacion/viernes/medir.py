@@ -1,7 +1,9 @@
 # Costo de no abrir en viernes/vísperas de feriado desde la hora de corte. Motor: motor2.py (ronda 13) + capas activas de reglas.py
-import sys,os,re,io,contextlib; sys.path.insert(0,'/home/claude/r13')
+# ESTUDIO = carpeta con investigacion/scripts y los pickles regenerados (ver investigacion/congelado/MANIFIESTO.md)
+import sys,os,re,io,contextlib; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from motor2 import *
-sys.path.insert(0,'/tmp/estudio'); os.chdir('/tmp/estudio')
+E=os.environ.get('ESTUDIO','/tmp/estudio'); R=os.environ.get('REPO',os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')))
+sys.path.insert(0,E); os.chdir(E)
 with contextlib.redirect_stdout(io.StringIO()): import reglas as RG, auditoria_fomc as AF
 cal=open(f'{R}/investigacion/scripts/calendario.py').read(); F=set(pd.to_datetime(re.search(r'FOMC="""(.*?)"""',cal,re.S).group(1).split()))
 def correr(D,F,ini,MO,MR):
