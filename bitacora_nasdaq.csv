@@ -526,3 +526,4 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-31 17:41:55,meta,,,,,"meta del día FTMO +5,050 alcanzada (+5,059)"
 2026-12-31 17:41:55,salida,Rango 30 min,compra,10.0,27035.24,"meta del día alcanzada (+5,059 USD) · entró a 27305.53 · resultado aprox. +2,702.90 USD · posición 410856911"
 2026-12-31 17:41:55,salida,Zona de ruido,compra,10.0,27035.13,"meta del día alcanzada (+5,059 USD) · entró a 27220.22 · resultado aprox. +1,850.90 USD · posición 410920087"
+2026-12-31 17:50:06,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
