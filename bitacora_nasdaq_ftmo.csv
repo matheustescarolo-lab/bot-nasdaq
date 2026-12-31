@@ -510,3 +510,6 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-31 16:00:01,entrada,Zona de ruido,venta,10.0,27226.18,"cerró fuera de la zona de ruido · chequeo 11:00 NY: cierre 27,225.68 · zona 27,286.62–27,737.82 · VWAP 27,331.89 · stop 27,498.44 · deslizamiento -0.00 pts · vs cierre del chequeo 27,225.68: -0.50 pts · orden 117205736"
 2026-12-31 16:28:13,protege,Zona de ruido,venta,10.0,27175.58,"escalera: asegura +500 USD (+50 pts) · llegó a ir +1,025 USD (+102.5 pts) · stop de 27498.44 a 27175.58"
 2026-12-31 17:35:45,protege,Zona de ruido,venta,10.0,27125.58,"escalera: asegura +1,000 USD (+100 pts) · llegó a ir +1,513 USD (+151.3 pts) · stop de 27175.58 a 27125.58"
+2026-12-31 17:42:06,meta,,,,,"meta del día FTMO +5,050 alcanzada (+5,064)"
+2026-12-31 17:42:07,salida,Rango 30 min,compra,10.0,27038.73,"meta del día alcanzada (+5,064 USD) · entró a 27308.88 · resultado aprox. +2,701.50 USD · posición 117199050"
+2026-12-31 17:42:07,salida,Zona de ruido,compra,10.0,27038.83,"meta del día alcanzada (+5,064 USD) · entró a 27225.58 · resultado aprox. +1,867.50 USD · posición 117205736"
