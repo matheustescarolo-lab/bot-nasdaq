@@ -499,3 +499,5 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-31 14:47:31,aviso,,,,,"cuenta o etapa nueva (cuenta …684, etapa fase2) → reinicio el seguimiento FTMO con base 100,000.00"
 2026-12-31 14:47:31,inicio,,,,,"tramo de la mañana · US100.cash · 10 lotes por estrategia (≈5 MNQ) · equity 100,000.00 · FTMO fase 2 · meta del día +5,050 · freno en equity 95,400 · cuenta FTMO · trabaja hasta las 12:50 NY"
 2026-12-31 14:47:31,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 17.62
+2026-12-31 15:00:03,pendiente,Rango 30 min,compra,10.0,27536.34,"compra si rompe arriba del rango de 30 min (27,310.33–27,536.33) · stop 27,310.33 · orden 117199049"
+2026-12-31 15:00:04,pendiente,Rango 30 min,venta,10.0,27310.32,"venta si rompe abajo del rango de 30 min (27,310.33–27,536.33) · stop 27,536.33 · orden 117199050"
