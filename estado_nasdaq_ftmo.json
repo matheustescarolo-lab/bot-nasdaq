@@ -3,9 +3,9 @@
   "fase": 2,
   "inicio": "2026-12-31",
   "base": 100000.0,
-  "cierre_prev": 100000.0,
-  "dias": 0,
-  "listo": false,
+  "cierre_prev": 105056.5,
+  "dias": 1,
+  "listo": true,
   "login": "c6ccecd9d80e",
   "etapa": "fase2"
  },
@@ -30,6 +30,7 @@
   "salidas_srv": [
    109235203
   ],
-  "meta_ok": true
+  "meta_ok": true,
+  "resumido": "2026-12-31"
  }
 }
