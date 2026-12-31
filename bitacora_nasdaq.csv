@@ -527,3 +527,6 @@ hora_UTC,evento,estrategia,lado,lotes,precio,detalle
 2026-12-31 17:41:55,salida,Rango 30 min,compra,10.0,27035.24,"meta del día alcanzada (+5,059 USD) · entró a 27305.53 · resultado aprox. +2,702.90 USD · posición 410856911"
 2026-12-31 17:41:55,salida,Zona de ruido,compra,10.0,27035.13,"meta del día alcanzada (+5,059 USD) · entró a 27220.22 · resultado aprox. +1,850.90 USD · posición 410920087"
 2026-12-31 17:50:06,fin,,,,,termina el tramo de la mañana; el de la tarde sigue con las posiciones abiertas
+2026-12-31 17:53:14,tamaño,,,,,volatilidad 14 días 1.96% vs normal 1.52% → peso 0.77 · hoy: rango 30 min 5 MNQ (10 lotes) · zona de ruido 5 MNQ (10 lotes)
+2026-12-31 17:53:14,inicio,,,,,"tramo de la tarde · USTEC · 10 lotes por estrategia (≈5 MNQ) · equity 63,608.64 · FTMO fase 2 · meta del día +5,050 · freno en equity 53,955 · cuenta demo · trabaja hasta las 15:58 NY"
+2026-12-31 17:53:14,contexto,,,,,sin eventos · reportaron ayer: [] · hoy: [] / [] · VIX 18.87
