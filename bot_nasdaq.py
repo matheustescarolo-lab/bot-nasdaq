@@ -70,6 +70,9 @@ FOMC = {'2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2
 # Minutas de la Fed: 3 semanas después de cada decisión, a las 14:00 NY (respaldo si falla el calendario; AUDIT_019 A1)
 MINUTAS = {str(dt.date.fromisoformat(d) + dt.timedelta(days=21)) for d in FOMC}
 MEDIO_DIA = {'2026-11-27', '2026-12-24', '2027-11-26'}        # la bolsa cierra a las 13:00: el bot cierra todo a las 12:55
+# FTMO, «gap trading» (ftmo.com/en/forbidden-trading-practices): prohibido abrir 2 h o menos antes de que el mercado cierre 2 h o más.
+# US100.cash cierra a las 16:55 NY: en viernes y vísperas de feriado, la cuenta FTMO no abre nada desde las 14:00 (investigacion/viernes)
+CORTE_VISPERA = T('14:00')
 FILL = [mt5.ORDER_FILLING_FOK, mt5.ORDER_FILLING_IOC, mt5.ORDER_FILLING_RETURN]
 DESFASE = None
 CONTEXTO = {}                   # segundos que hay que restar a la hora del servidor para tener la de Nueva York
@@ -100,6 +103,13 @@ def cierre_por_noticias(contexto, hoy):
     if not c or sin_calendario or str(hoy) in FOMC or str(hoy) in MINUTAS or m.get('decision_fed') or m.get('minutas_fed'):
         return CIERRE_NOTICIAS
     return None
+
+
+def sin_aperturas(hoy, hora):
+    """True si es la cuenta FTMO, mañana no hay bolsa (fin de semana o feriado) y ya pasó CORTE_VISPERA: no se abre nada más hoy.
+    Lo que esté abierto se sigue administrando y se cierra como siempre."""
+    manana = hoy + dt.timedelta(days=1)
+    return CUENTA == 'ftmo' and (manana.weekday() >= 5 or str(manana) in FERIADOS) and hora >= CORTE_VISPERA
 
 
 def en_ventana_noticia(c_noticias, hora):
@@ -430,8 +440,11 @@ def lotes_del_dia(info, f_orb, f_ruido):
 
 
 def lotes_relleno(info):
-    """Tamaño de los días de relleno (meta lograda antes de los 4 días): 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K (1 lote)."""
+    """Tamaño de los días de relleno (meta lograda antes de los 4 días). Reto pagado de FTMO (fase1/fase2): el mínimo del símbolo (0.01 lotes),
+    porque ganar más ya no suma y perder puede bajar la cuenta de la meta. Demo y prueba gratis: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K (1 lote)."""
     paso = info.volume_step or 0.01
+    if CUENTA == 'ftmo' and ETAPA in ('fase1', 'fase2'):
+        return round(max(getattr(info, 'volume_min', 0.0) or 0.0, paso), 8)
     lt = round(round(lotes_por_mnq(info) * ESCALA_FTMO / paso) * paso, 8)
     lt = max(lt, getattr(info, 'volume_min', 0.0) or paso)        # AUDIT_012 A1: nunca 0 ni debajo del mínimo (100K: sin cambios)
     vmax = getattr(info, 'volume_max', None)
@@ -997,6 +1010,12 @@ def sincronizar(sym, df, hoy, ahora, lotes, cierre=CIERRE):
         lotes = {'orb': lotes, 'ruido': lotes}
     if mt5.positions_get(symbol=sym) is None or mt5.orders_get(symbol=sym) is None or not _terminal_ok():
         return                                     # MT5 no respondió: no se decide nada a ciegas (evita duplicados)
+    if sin_aperturas(hoy, ahora.time()):           # 0 lotes = no abre, pero sigue administrando lo abierto
+        lotes = {'orb': 0, 'ruido': 0}
+        log_cada(('vispera', str(hoy)), 'filtro', detalle=f'mañana no hay bolsa: desde las {CORTE_VISPERA:%H:%M} NY no abre más operaciones '
+                 '(regla de FTMO); lo abierto se administra igual', cada=86400)
+        for clave in MAGIC:
+            cancelar_pendientes(sym, clave, 'víspera de cierre largo: no se abre más hoy')
     hoy_df, previos = partir_dias(df, hoy)
     if len(hoy_df) == 0 or hoy_df.index[0].time() > T('09:35'):
         return
@@ -1726,9 +1745,9 @@ def main():
                     est['dia']['sombra_50k'] = s50_dia(est, hoy)
                 except Exception as ex:
                     log('aviso', detalle=f'sombra 50K: no pude iniciar el día ({ex})')
-        if est['ftmo']['listo'] and ETAPA != 'fondeada':                     # relleno hasta los 4 días: 1 MNQ en 100K (2 lotes), 0.5 MNQ en 50K
-            n_mnq = 1 if ESCALA_FTMO == 1.0 else ESCALA_FTMO
+        if est['ftmo']['listo'] and ETAPA != 'fondeada':                     # relleno hasta los 4 días: ver lotes_relleno
             lotes = lotes_ruido = lotes_relleno(info)
+            n_mnq = n_ruido = lotes / lotes_por_mnq(info)              # solo para el texto del registro
         guardar_estado(est)
         dd = est['dia']
         meta_txt = f"FTMO {'fondeada · sin meta' if ETAPA == 'fondeada' else 'fase ' + str(est['ftmo']['fase']) + ' · meta del día +' + format(dd['meta'], ',.0f')} · " + ('MODO RESCATE: sin freno abajo, límite en ' + format(dd['piso'], ',.0f') if en_rescate() else 'freno en equity ' + format(dd['piso'] + FTMO_FRENO * FTMO_INICIAL, ',.0f'))

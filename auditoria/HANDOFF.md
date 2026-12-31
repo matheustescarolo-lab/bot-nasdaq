@@ -1,20 +1,23 @@
-# HANDOFF para Neon: prueba de los días de gigantes ×1.5 contra ×1
+# HANDOFF para Neon: sin aperturas en viernes y vísperas de feriado por la tarde
 
-Rama `gigantes-enero` contra `main`. Pedido de Matheus (23-dic-2026). **No cambia el bot, ni `contexto.py`, ni los flujos de GitHub.** Trae investigación y una línea nueva en el informe semanal.
+Rama `viernes-tarde`. Sale de `relleno-minimo` (AUDIT_005, APROBADO), que se fusiona aparte: **aquí solo se audita lo nuevo**, `sin_aperturas`, `CORTE_VISPERA` y su uso en `sincronizar`. Pedido de Matheus (31-dic-2026) para llegar listos a la cuenta fondeada.
 
-## 1. La prueba (`investigacion/gigantes_enero/`)
-- `PREREGISTRO.md`: el criterio se cambió antes de tener los datos, por una objeción de Matheus: 2011–18 se parece a hoy en movimiento, no en ventaja. Orden de los commits: 607562b (primera versión), db73644 (criterio final), 28d50f3 (descarga), y después los datos.
-- `prueba.py`: motor del proyecto para 2011–18 y 2019–26. Reproduce el control conocido (+3.40, t 2.3).
-- `reportes_sec.csv`: 1,317 presentaciones públicas de la SEC (`bajar_sec.py`; el proceso de descarga ya se quitó de la rama).
-- `recalculo.py`: segundo cálculo escrito aparte.
-- `RESULTADO.md`: **no decide**. Lista del bot −0.22 $/día (t −0.21, percentil 43%); lista de época +0.27 (t +0.35). Recomendación: sigue ×1.5.
+## Por qué
+FTMO prohíbe el «gap trading»: abrir operaciones «two hours or less before a relevant financial market is closed for at least two hours». US100.cash cierra los viernes a las 16:55 NY. El bot podía abrir a las 15:00 y 15:30, y lo hizo el 18-dic a las 15:30.
 
-## 2. Regla del deslizamiento del ruido (`investigacion/monitoreo/`)
-Aprobada por Matheus el 23-dic. Mide la entrada contra el cierre de la vela del chequeo. Con 15 entradas y media > 3 pts, se revisa. Con 30, media > 3 y t ≥ 1.65, se propone bajar el ruido a la mitad. Se suavizó después de ver 14 entradas, y así queda escrito. El monitor solo escribe el informe: no opera.
+## Cambio (`bot_nasdaq.py`)
+- `sin_aperturas(hoy, hora)`: verdadero si `CUENTA == 'ftmo'`, mañana es fin de semana o está en `FERIADOS`, y la hora es ≥ 14:00 NY.
+- En `sincronizar`, cuando es verdadero: `lotes = {'orb': 0, 'ruido': 0}` (la ruta de 0 lotes ya existía: no abre pero administra) y cancela las órdenes pendientes. Lo anota una vez al día.
+
+No cambian señales, stops, salidas, freno, cierre 15:55, tamaños ni el clon de Tickmill.
+
+## Evidencia
+- `investigacion/viernes/PREREGISTRO.md` (commit de3dc67, antes de medir), `medir.py`, `RESULTADO.md`. Costo: −$0.52 al día por MNQ (t −0.66) en 2019–26 y −$0.53 (t −0.83) en 2011–18.
+- `tests/test_bot.py`: `test_sin_aperturas_solo_ftmo_en_visperas` y `test_viernes_tarde_no_abre_pero_administra`. 100 pruebas OK.
 
 ## Preguntas
-1. ¿Hay fuga de futuro o error en `calendario_sec`, en el emparejamiento con la sesión siguiente o en el placebo?
-2. ¿El criterio final se puede leer como hecho a la medida del resultado? El orden de los commits es la prueba en contra.
-3. ¿«No decide → sigue ×1.5» es una conclusión justa, o los datos piden bajar a ×1.25 o ×1?
-4. ¿La línea nueva del monitor lee bien el signo en compras y ventas?
-5. ¿Algo impide fusionar?
+1. ¿Queda alguna ruta que abra o llene una operación después de las 14:00 (pendiente que no se pudo cancelar, `sacudida`, relanzamiento del vigía, segundo tramo)?
+2. ¿Cancelar las pendientes puede dejar sin administrar una posición que se llenó en ese instante?
+3. ¿`FERIADOS` y `MEDIO_DIA` de 2027 están completos para este uso?
+4. ¿Se cruza mal con el cierre de las 13:50 en días de la Fed o con los días de relleno?
+5. ¿Algo impide fusionar con la bolsa cerrada?
