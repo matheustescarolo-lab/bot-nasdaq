@@ -1,19 +1,19 @@
 {
  "fecha": "2026-12-31",
- "generado_ny": "2026-12-31 09:45",
+ "generado_ny": "2026-12-31 12:50",
  "errores": {},
  "calendario": [],
  "reportes_ayer": [],
  "reportes_hoy": [],
  "titulares": [
-  "Copper prices surge as Trump puts 15% tariff on refined product",
   "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
   "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-  "Nike: Just buy it — for less, says Mike Khouw",
-  "Google says the Gemini hack was material. It hasn’t said why",
-  "This tiny Asian country is set to be the first to fly tourists in air taxis",
-  "You may qualify for more student loan assistance at work in 2027. Here's how",
-  "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs"
+  "Copper prices surge as Trump puts 15% tariff on refined product",
+  "Energy investing outlook for 2027: Four themes to watch",
+  "New Medicaid work requirements are about to go into effect. Many states are not ready",
+  "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+  "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+  "This tiny Asian country is set to be the first to fly tourists in air taxis"
  ],
  "trump": [
   {
@@ -138,24 +138,24 @@
   }
  ],
  "nasdaq_futuro": {
-  "precio": 27700.75,
+  "precio": 27394.0,
   "cierre_anterior": null,
   "cambio": null
  },
  "sp_futuro": {
-  "precio": 7364.75,
+  "precio": 7300.25,
   "cierre_anterior": null,
   "cambio": null
  },
  "vix": {
-  "precio": 17.62,
+  "precio": 18.87,
   "cierre_anterior": 16.81999969482422,
-  "cambio": 0.047562444690290695
+  "cambio": 0.12187873616945422
  },
  "vix9d": {
-  "precio": 14.8,
+  "precio": 17.21,
   "cierre_anterior": 14.800000190734863,
-  "cambio": -1.2887490519197797e-08
+  "cambio": 0.16283782285177617
  },
  "dealers": {
   "fecha": "2026-12-30",
@@ -186,7 +186,7 @@
   "gigantes_reportan_hoy_antes": [],
   "gigantes_reportan_hoy_tras_cierre": [],
   "gap_nasdaq_futuro": null,
-  "vix": 17.62,
+  "vix": 18.87,
   "vix9d_vix": 0.88,
   "dix_pct": 0.22,
   "gex_pct": 0.18,
