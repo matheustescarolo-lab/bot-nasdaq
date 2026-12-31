@@ -1,25 +1,23 @@
-# HANDOFF para Neon: días de relleno del reto pagado con el tamaño mínimo
+# HANDOFF para Neon: sin aperturas en viernes y vísperas de feriado por la tarde
 
-Rama `relleno-minimo` contra `main`. Pedido de Matheus (31-dic-2026): que el bot siga autónomo en los días que faltan, arriesgando como máximo unos $10 al día.
+Rama `viernes-tarde`. Sale de `relleno-minimo` (AUDIT_005, APROBADO), que se fusiona aparte: **aquí solo se audita lo nuevo**, `sin_aperturas`, `CORTE_VISPERA` y su uso en `sincronizar`. Pedido de Matheus (31-dic-2026) para llegar listos a la cuenta fondeada.
 
-## Situación
-Cuenta FTMO 2-Step 100K, fase 2. El 31-dic (día 1 de 4) llegó a $105,056.50; la meta es $105,000. FTMO exige 4 días con al menos una posición abierta. Con el código de `main`, los días de relleno usan 2 lotes (1 MNQ) por estrategia: el colchón es de $56.50 y una pérdida normal lo borra.
+## Por qué
+FTMO prohíbe el «gap trading»: abrir operaciones «two hours or less before a relevant financial market is closed for at least two hours». US100.cash cierra los viernes a las 16:55 NY. El bot podía abrir a las 15:00 y 15:30, y lo hizo el 18-dic a las 15:30.
 
 ## Cambio (`bot_nasdaq.py`)
-1. `lotes_relleno`: con `CUENTA == 'ftmo'` y `ETAPA` en `fase1`/`fase2`, devuelve el mínimo del símbolo (`max(volume_min, volume_step)`, 0.01 lotes en US100.cash). Demo de Tickmill y etapa `reto`: igual que antes.
-2. `main`: `n_mnq` y `n_ruido` del texto de inicio salen de los lotes reales. No se usan para mandar órdenes en modo FTMO.
+- `sin_aperturas(hoy, hora)`: verdadero si `CUENTA == 'ftmo'`, mañana es fin de semana o está en `FERIADOS`, y la hora es ≥ 14:00 NY.
+- En `sincronizar`, cuando es verdadero: `lotes = {'orb': 0, 'ruido': 0}` (la ruta de 0 lotes ya existía: no abre pero administra) y cancela las órdenes pendientes. Lo anota una vez al día.
 
-No cambian: señales, stops, freno, cierre 15:55, meta del día (+$50), tamaño normal ni tamaño de la fondeada. Si la cuenta quedara debajo de la meta, `listo` pasa a falso y vuelve el tamaño normal, como hoy.
+No cambian señales, stops, salidas, freno, cierre 15:55, tamaños ni el clon de Tickmill.
 
 ## Evidencia
-- 0.01 lotes = $0.01 por punto. Sobre 1,944 días de 2019–26 a precio de hoy: peor momento de un día −$10.89, peor cierre −$7.82, peores 3 días seguidos −$12.58. En 2011–18 a precio de hoy: −$6.45, −$5.11 y −$7.73.
-- Con el tamaño de `main` simulado desde $105,056.50: pasa ~97%, y ~49% de las veces baja un rato de la meta.
-- `tests/test_bot.py`: prueba nueva `test_relleno_reto_pagado_usa_el_minimo`; 98 pruebas OK.
-- Secuencia de 3 cierres con −$10.89 cada uno: día 4, equity $105,023.83, FASE 2 APROBADA.
-- FTMO confirmó por escrito (15-dic) lote mínimo 0.01 en US100.cash. Sus prácticas prohibidas (ftmo.com, consultadas el 31-dic) hablan de posiciones sustancialmente más grandes y de muchas más o muchas menos posiciones; no mencionan operar más chico ni completar días mínimos. El número de operaciones del bot no cambia.
+- `investigacion/viernes/PREREGISTRO.md` (commit de3dc67, antes de medir), `medir.py`, `RESULTADO.md`. Costo: −$0.52 al día por MNQ (t −0.66) en 2019–26 y −$0.53 (t −0.83) en 2011–18.
+- `tests/test_bot.py`: `test_sin_aperturas_solo_ftmo_en_visperas` y `test_viernes_tarde_no_abre_pero_administra`. 100 pruebas OK.
 
 ## Preguntas
-1. ¿Alguna ruta (`tope_stop`, `_stop_por_usd`, `asegurar_tope`, `proteger`, `lotes_por_margen`, `anotar_salidas`, `hubo_operaciones`) falla o manda una orden inválida con 0.01 lotes?
-2. ¿Puede el cambio afectar el tamaño normal, la cuenta fondeada o el clon de Tickmill?
-3. ¿El segundo tramo del día (tarde) o un relanzamiento del vigía podrían usar otro tamaño?
-4. ¿Algo impide fusionar antes del lunes 4-ene, con la bolsa cerrada?
+1. ¿Queda alguna ruta que abra o llene una operación después de las 14:00 (pendiente que no se pudo cancelar, `sacudida`, relanzamiento del vigía, segundo tramo)?
+2. ¿Cancelar las pendientes puede dejar sin administrar una posición que se llenó en ese instante?
+3. ¿`FERIADOS` y `MEDIO_DIA` de 2027 están completos para este uso?
+4. ¿Se cruza mal con el cierre de las 13:50 en días de la Fed o con los días de relleno?
+5. ¿Algo impide fusionar con la bolsa cerrada?

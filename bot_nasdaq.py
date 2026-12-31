@@ -70,6 +70,9 @@ FOMC = {'2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2
 # Minutas de la Fed: 3 semanas después de cada decisión, a las 14:00 NY (respaldo si falla el calendario; AUDIT_019 A1)
 MINUTAS = {str(dt.date.fromisoformat(d) + dt.timedelta(days=21)) for d in FOMC}
 MEDIO_DIA = {'2026-11-27', '2026-12-24', '2027-11-26'}        # la bolsa cierra a las 13:00: el bot cierra todo a las 12:55
+# FTMO, «gap trading» (ftmo.com/en/forbidden-trading-practices): prohibido abrir 2 h o menos antes de que el mercado cierre 2 h o más.
+# US100.cash cierra a las 16:55 NY: en viernes y vísperas de feriado, la cuenta FTMO no abre nada desde las 14:00 (investigacion/viernes)
+CORTE_VISPERA = T('14:00')
 FILL = [mt5.ORDER_FILLING_FOK, mt5.ORDER_FILLING_IOC, mt5.ORDER_FILLING_RETURN]
 DESFASE = None
 CONTEXTO = {}                   # segundos que hay que restar a la hora del servidor para tener la de Nueva York
@@ -100,6 +103,13 @@ def cierre_por_noticias(contexto, hoy):
     if not c or sin_calendario or str(hoy) in FOMC or str(hoy) in MINUTAS or m.get('decision_fed') or m.get('minutas_fed'):
         return CIERRE_NOTICIAS
     return None
+
+
+def sin_aperturas(hoy, hora):
+    """True si es la cuenta FTMO, mañana no hay bolsa (fin de semana o feriado) y ya pasó CORTE_VISPERA: no se abre nada más hoy.
+    Lo que esté abierto se sigue administrando y se cierra como siempre."""
+    manana = hoy + dt.timedelta(days=1)
+    return CUENTA == 'ftmo' and (manana.weekday() >= 5 or str(manana) in FERIADOS) and hora >= CORTE_VISPERA
 
 
 def en_ventana_noticia(c_noticias, hora):
@@ -1000,6 +1010,12 @@ def sincronizar(sym, df, hoy, ahora, lotes, cierre=CIERRE):
         lotes = {'orb': lotes, 'ruido': lotes}
     if mt5.positions_get(symbol=sym) is None or mt5.orders_get(symbol=sym) is None or not _terminal_ok():
         return                                     # MT5 no respondió: no se decide nada a ciegas (evita duplicados)
+    if sin_aperturas(hoy, ahora.time()):           # 0 lotes = no abre, pero sigue administrando lo abierto
+        lotes = {'orb': 0, 'ruido': 0}
+        log_cada(('vispera', str(hoy)), 'filtro', detalle=f'mañana no hay bolsa: desde las {CORTE_VISPERA:%H:%M} NY no abre más operaciones '
+                 '(regla de FTMO); lo abierto se administra igual', cada=86400)
+        for clave in MAGIC:
+            cancelar_pendientes(sym, clave, 'víspera de cierre largo: no se abre más hoy')
     hoy_df, previos = partir_dias(df, hoy)
     if len(hoy_df) == 0 or hoy_df.index[0].time() > T('09:35'):
         return

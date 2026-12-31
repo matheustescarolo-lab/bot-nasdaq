@@ -174,6 +174,49 @@ class TestBotLogica(unittest.TestCase):
             bot_nasdaq.poner_pendiente = orig_poner
         self.assertEqual(enviadas, [-1])
 
+    def test_sin_aperturas_solo_ftmo_en_visperas(self):
+        orig = bot_nasdaq.CUENTA; self.addCleanup(setattr, bot_nasdaq, 'CUENTA', orig)
+        f, h = bot_nasdaq.sin_aperturas, dt.time
+        bot_nasdaq.CUENTA = 'ftmo'
+        self.assertTrue(f(dt.date(2027, 1, 8), h(14, 0))); self.assertTrue(f(dt.date(2027, 1, 8), h(15, 30)))      # viernes
+        self.assertFalse(f(dt.date(2027, 1, 8), h(13, 59, 59)))                                                    # antes del corte
+        self.assertFalse(f(dt.date(2027, 1, 4), h(15, 30)))                                                        # lunes normal
+        self.assertTrue(f(dt.date(2027, 3, 25), h(14, 30)))                                                        # jueves, víspera de Viernes Santo
+        bot_nasdaq.CUENTA = 'tickmill'
+        self.assertFalse(f(dt.date(2027, 1, 8), h(15, 30)))                                                        # el clon sigue igual
+
+    def _viernes_tarde(self, cuenta, hora, posicion=None):
+        """Corre sincronizar un viernes con el precio rompiendo arriba el rango y la zona de ruido. Devuelve (abiertas, puestas, canceladas, cerradas)."""
+        orig = {k: getattr(bot_nasdaq, k) for k in ('CUENTA', 'DESFASE', 'CONTEXTO', 'abrir', 'poner_pendiente', 'cancelar_pendientes', 'cerrar', 'modelo_ruido', '_terminal_ok')}
+        self.addCleanup(lambda: [setattr(bot_nasdaq, k, v) for k, v in orig.items()])
+        n = int((dt.datetime(2027, 1, 8, *hora) - dt.datetime(2027, 1, 8, 9, 30)).total_seconds() // 300) + 1
+        def dia(f, k): return pd.DataFrame({'o': [105.0]*k, 'h': [110.0]*k, 'l': [100.0]*k, 'c': [105.0]*k, 'v': [100]*k},
+                                           index=pd.date_range(f'{f} 09:30', periods=k, freq='5min'))
+        df = pd.concat([dia('2027-01-06', 78), dia('2027-01-07', 78), dia('2027-01-08', n)])          # rango intacto: «esperando»
+        bot_nasdaq.CUENTA, bot_nasdaq.DESFASE, bot_nasdaq.CONTEXTO, bot_nasdaq._terminal_ok = cuenta, 7*3600, {}, lambda: True
+        bot_nasdaq.mt5.positions_get = MagicMock(return_value=[posicion] if posicion else [])
+        bot_nasdaq.mt5.orders_get = MagicMock(return_value=[])
+        bot_nasdaq.mt5.symbol_info = MagicMock(return_value=types.SimpleNamespace(point=0.01, digits=2, trade_stops_level=0))
+        bot_nasdaq.mt5.symbol_info_tick = MagicMock(return_value=types.SimpleNamespace(ask=105.5, bid=105.0))
+        ab, pu, ca, ce = [], [], [], []
+        bot_nasdaq.abrir = lambda sym, clave, *a, **k: ab.append(clave)
+        bot_nasdaq.poner_pendiente = lambda sym, clave, lado, *a, **k: pu.append(lado) or True
+        bot_nasdaq.cancelar_pendientes = lambda sym, clave, motivo: ca.append(clave)
+        bot_nasdaq.cerrar = lambda sym, clave, motivo: ce.append(clave) or True
+        bot_nasdaq.modelo_ruido = lambda *a: (1, 'x', dt.datetime(2027, 1, 8, *hora))
+        bot_nasdaq.sincronizar('X', df, dt.date(2027, 1, 8), dt.datetime(2027, 1, 8, *hora), {'orb': 6.0, 'ruido': 6.0})
+        return ab, pu, ca, ce
+
+    def test_viernes_tarde_no_abre_pero_administra(self):
+        self.assertEqual(self._viernes_tarde('ftmo', (13, 55))[:2], (['ruido'], [1, -1]))                # antes del corte: igual que siempre
+        ab, pu, ca, ce = self._viernes_tarde('ftmo', (15, 30))
+        self.assertEqual((ab, pu, ca, ce), ([], [], ['orb', 'ruido'], []))                              # no abre y cancela pendientes
+        self.assertEqual(self._viernes_tarde('tickmill', (15, 30))[0], ['ruido'])                        # el clon no cambia
+        corta = types.SimpleNamespace(magic=bot_nasdaq.MAGIC['ruido'], type=bot_nasdaq.mt5.POSITION_TYPE_SELL, ticket=9, volume=6.0,
+                                      price_open=104.0, sl=120.0, tp=0.0, time=0)
+        ab, pu, ca, ce = self._viernes_tarde('ftmo', (15, 30), corta)
+        self.assertEqual((ab, ce), ([], ['ruido']))                                                      # cierra la contraria y no voltea
+
     def test_activo_no_duplica_si_la_pendiente_se_lleno_al_cancelar(self):
         # El precio rompió el rango (modelo «activo») con una BUY STOP todavía viva: el bot la cancela, pero si en ese
         # instante se llenó (ya hay posición), NO debe entrar otra vez a mercado.
